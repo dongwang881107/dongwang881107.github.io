@@ -28,3 +28,7 @@
   url: /knowledge/
   summary: 电阻抗成像、逆问题与医学影像重建
   summary_en: Electrical impedance tomography, inverse problems, and image reconstruction
+- id: links
+  label: 常用网站
+  label_en: Links
+  url: /links/

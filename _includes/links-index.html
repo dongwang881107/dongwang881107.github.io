@@ -1,0 +1,22 @@
+{% include section-heading.html %}
+{% assign categories = site.data.useful_links %}
+<nav class="links-categories" aria-label="{% if page.lang == 'en' %}Website categories{% else %}网站分类{% endif %}">
+  {% for category in categories %}
+    <a href="#{{ category.id | escape }}">{{ category.title[page.lang] | escape }}</a>
+  {% endfor %}
+</nav>
+{% for category in categories %}
+  <section class="links-section" aria-labelledby="{{ category.id | escape }}">
+    <h2 id="{{ category.id | escape }}">{{ category.title[page.lang] | escape }}</h2>
+    <ul class="links-list" role="list">
+      {% for tool in category.tools %}
+        <li>
+          <a class="links-card" href="{{ tool.url | escape }}">
+            <span class="links-name">{{ tool.name | escape }} <span aria-hidden="true">↗</span></span>
+            <span class="links-description">{{ tool.description[page.lang] | escape }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

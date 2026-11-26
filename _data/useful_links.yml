@@ -1,0 +1,81 @@
+- id: images-video
+  title: { zh-CN: 图像与视频, en: Images and video }
+  tools:
+    - name: MagicEraser
+      url: https://magiceraser.org/ai-image-editor/
+      description:
+        zh-CN: 用文字指令编辑图片、移除物体或替换背景。
+        en: Edit images, remove objects, or replace backgrounds using text prompts.
+    - name: remove.bg
+      url: https://www.remove.bg/upload
+      description:
+        zh-CN: 自动去除图片背景，适合抠取人物和物品。
+        en: Remove backgrounds from portraits and product images.
+    - name: iLoveIMG
+      url: https://www.iloveimg.com/
+      description:
+        zh-CN: 批量压缩、裁剪图片和转换格式。
+        en: Compress, crop, and convert images in batches.
+    - name: Akool
+      url: https://www.akool.com/zh-cn
+      description:
+        zh-CN: 制作和编辑 AI 视频、图片与语音。
+        en: Create and edit AI-generated video, images, and voiceovers.
+
+- id: audio
+  title: { zh-CN: 语音与音频, en: Voice and audio }
+  tools:
+    - name: Vocu
+      url: https://www.vocu.ai/text-to-speech
+      description:
+        zh-CN: 把文本合成为语音，可切换语言和音色。
+        en: Turn text into speech with different voices and languages.
+    - name: Fish Audio
+      url: https://fish.audio/zh-CN/app/
+      description:
+        zh-CN: 合成配音，管理和试用不同音色。
+        en: Generate voiceovers and try different voices.
+    - name: MinEcho
+      url: https://minecho.com/zh/app/tts
+      description:
+        zh-CN: 从文本生成配音，选择不同音色与语气。
+        en: Generate spoken audio with a choice of voices and delivery styles.
+    - name: Vocal Remover
+      url: https://vocalremover.org/zh/
+      description:
+        zh-CN: 分离歌曲中的人声与伴奏。
+        en: Separate a song into vocal and instrumental tracks.
+    - name: AudioCleaner AI
+      url: https://audiocleaner.ai/zh/ai-text-to-speech
+      description:
+        zh-CN: 将文字转换为配音，试听不同音色。
+        en: Convert text into speech and preview different voices.
+    - name: MusicCreator
+      url: https://www.musiccreator.ai/zh/mp3-tag-editor-online
+      description:
+        zh-CN: 编辑 MP3 文件的标题、歌手和专辑等标签。
+        en: Edit metadata such as the title, artist, and album of MP3 files.
+    - name: Noiz
+      url: https://noiz.ai/
+      description:
+        zh-CN: 生成语音并调整配音的表达方式。
+        en: Generate speech and adjust the delivery for voiceovers.
+
+- id: documents
+  title: { zh-CN: 文档与文本, en: Documents and text }
+  tools:
+    - name: PDF24
+      url: https://tools.pdf24.org/en/
+      description:
+        zh-CN: 合并、拆分、压缩或转换 PDF。
+        en: Merge, split, compress, or convert PDF files.
+    - name: LingoService
+      url: https://lingoservice.com/zh/tools/word-counter
+      description:
+        zh-CN: 统计文章的字数、字符数和句子数。
+        en: Count words, characters, and sentences in a draft.
+    - name: MarkItDown Online
+      url: https://markitdown.online/
+      description:
+        zh-CN: 将 Word、PDF、表格或网页转换为 Markdown。
+        en: Convert Word files, PDFs, spreadsheets, or webpages to Markdown.
