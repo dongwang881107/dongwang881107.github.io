@@ -1,0 +1,142 @@
+{
+  "solverSha256": "df3ae9799c80db9047b16ed7152606010dfc7e789a90c860a8591a2b2738b5c8",
+  "parameters": {
+    "experiment": "drift",
+    "protocol": "adjacent",
+    "baseZ": 0.005,
+    "electrode": 4,
+    "driftZ": 0.02,
+    "x": 0.035,
+    "y": 0.0225,
+    "currentA": 0.001
+  },
+  "meshSweep": [
+    {
+      "nodes": 225,
+      "triangles": 384,
+      "finalContactImpedanceOhmM2": 0.02,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0.05259984534495185,
+      "voltageRmsInvolvingE4Mv": 0.09605350440875927,
+      "voltageRmsOmittingE4Mv": 0.02477027258663008,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0.004069379316649867,
+      "peakAbsoluteChangeB": {
+        "valueSm": -0.02597311960042495,
+        "locationM": [
+          0.03287192537938058,
+          0.08843537359233412
+        ],
+        "distanceToElectrodeM": 0.006689111424385969
+      }
+    },
+    {
+      "nodes": 833,
+      "triangles": 1536,
+      "finalContactImpedanceOhmM2": 0.02,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0.02908867053827678,
+      "voltageRmsInvolvingE4Mv": 0.0522054800476705,
+      "voltageRmsOmittingE4Mv": 0.01482330223814206,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0.0022344597132918443,
+      "peakAbsoluteChangeB": {
+        "valueSm": -0.015582415309746217,
+        "locationM": [
+          0.035584065310501616,
+          0.09044952665423849
+        ],
+        "distanceToElectrodeM": 0.0033110188244076413
+      }
+    },
+    {
+      "nodes": 1825,
+      "triangles": 3456,
+      "finalContactImpedanceOhmM2": 0.02,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0.024354220479534287,
+      "voltageRmsInvolvingE4Mv": 0.04366615159501254,
+      "voltageRmsOmittingE4Mv": 0.012460329390301757,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0.0018614619869439224,
+      "peakAbsoluteChangeB": {
+        "valueSm": -0.013247907949398341,
+        "locationM": [
+          0.03648209249691171,
+          0.09110401478846393
+        ],
+        "distanceToElectrodeM": 0.0021998158287960755
+      }
+    },
+    {
+      "nodes": 3201,
+      "triangles": 6144,
+      "finalContactImpedanceOhmM2": 0.02,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0.02244501572597196,
+      "voltageRmsInvolvingE4Mv": 0.04026390172032154,
+      "voltageRmsOmittingE4Mv": 0.011459103251895439,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0.0017101627041975144,
+      "peakAbsoluteChangeB": {
+        "valueSm": -0.012266643777123998,
+        "locationM": [
+          0.036929904870737836,
+          0.09142811911528681
+        ],
+        "distanceToElectrodeM": 0.0016470272697485828
+      }
+    }
+  ],
+  "controls": {
+    "lowerContactImpedance": {
+      "nodes": 1825,
+      "triangles": 3456,
+      "finalContactImpedanceOhmM2": 0.00125,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0.01612044783102068,
+      "voltageRmsInvolvingE4Mv": 0.028245307023865126,
+      "voltageRmsOmittingE4Mv": 0.00897548483775357,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0.0012573801790316825,
+      "peakAbsoluteChangeB": {
+        "valueSm": 0.009237369902886983,
+        "locationM": [
+          0.03648209249691171,
+          0.09110401478846393
+        ],
+        "distanceToElectrodeM": 0.0021998158287960755
+      }
+    },
+    "noIntervention": {
+      "nodes": 1825,
+      "triangles": 3456,
+      "finalContactImpedanceOhmM2": 0.005,
+      "channels": 208,
+      "channelsInvolvingE4": 52,
+      "channelsOmittingE4": 156,
+      "voltageRmsAMv": 0,
+      "voltageRmsBMv": 0,
+      "voltageRmsInvolvingE4Mv": 0,
+      "voltageRmsOmittingE4Mv": 0,
+      "reconstructedChangeRmsASm": 0,
+      "reconstructedChangeRmsBSm": 0,
+      "peakAbsoluteChangeB": null
+    }
+  }
+}
