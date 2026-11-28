@@ -1,0 +1,80 @@
+{% assign lab = site.data.eit_live[page.lang] %}
+{% assign prefix = '' %}
+{% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
+<div class="eit-live" data-live-lab>
+  <div class="eit-live-intro">
+    <p>{{ lab.intro | escape }}</p>
+    <a href="{{ '/group/research/eit-lab/reference/' | prepend: prefix | relative_url }}">{{ lab.reference | escape }}</a>
+  </div>
+  <form class="eit-live-form" data-live-form>
+    <h2>{{ lab.settings | escape }}</h2>
+    <div class="eit-live-fields eit-live-top">
+      <label class="eit-live-field"><span>{{ lab.experiment | escape }}</span>
+        <select name="experiment">
+          <option value="models">{{ lab.experiments.models | escape }}</option>
+          <option value="drift">{{ lab.experiments.drift | escape }}</option>
+        </select>
+      </label>
+      <label class="eit-live-field" data-live-models><span>{{ lab.mode | escape }}</span>
+        <select name="mode">
+          <option value="forward">{{ lab.comparisons.forward | escape }}</option>
+          <option value="inverse">{{ lab.comparisons.inverse | escape }}</option>
+        </select>
+      </label>
+      <label class="eit-live-field"><span>{{ lab.protocol | escape }}</span>
+        <select name="protocol">
+          {% for pair in lab.protocols %}<option value="{{ pair[0] }}">{{ pair[1] | escape }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <p class="eit-live-note" data-live-note>{{ lab.messages.forward | escape }}</p>
+    <div class="eit-live-fields">
+      <label class="eit-live-field" data-live-models><span>{{ lab.modelA | escape }}</span>
+        <select name="modelA">
+          {% for model in lab.models %}<option value="{{ model[0] }}"{% if model[0] == 'cem' %} selected{% endif %}>{{ model[1] | escape }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="eit-live-field" data-live-models><span>{{ lab.modelB | escape }}</span>
+        <select name="modelB">
+          {% for model in lab.models %}<option value="{{ model[0] }}"{% if model[0] == 'shunt' %} selected{% endif %}>{{ model[1] | escape }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="eit-live-field"><span>{{ lab.baseZ | escape }}</span>
+        <input name="baseZ" type="number" inputmode="decimal" min="0.0005" max="0.05" step="any" value="0.005" required>
+      </label>
+      <label class="eit-live-field" data-live-drift hidden><span>{{ lab.electrode | escape }}</span>
+        <select name="electrode">
+          {% for number in (1..16) %}<option value="{{ number }}"{% if number == 4 %} selected{% endif %}>E{{ number }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="eit-live-field" data-live-drift hidden><span>{{ lab.driftZ | escape }}</span>
+        <input name="driftZ" type="number" inputmode="decimal" min="0.0005" max="0.05" step="any" value="0.02" required>
+      </label>
+    </div>
+    <div class="eit-live-target">
+      <h3>{{ lab.target | escape }}</h3>
+      <div class="eit-live-axis">
+        <label for="eit-center-x">{{ lab.targetX | escape }}</label>
+        <input id="eit-center-x" name="x" type="range" min="-5" max="5" step="0.25" value="3.5">
+        <output for="eit-center-x" data-live-coordinate="x">3.5</output>
+      </div>
+      <div class="eit-live-axis">
+        <label for="eit-center-y">{{ lab.targetY | escape }}</label>
+        <input id="eit-center-y" name="y" type="range" min="-5" max="5" step="0.25" value="2.25">
+        <output for="eit-center-y" data-live-coordinate="y">2.25</output>
+      </div>
+      <button class="eit-live-reset" data-live-reset type="button">{{ lab.reset | escape }}</button>
+    </div>
+  </form>
+  <noscript><p>{{ lab.noScript | escape }}</p></noscript>
+  <div class="eit-live-result-bar">
+    <p class="eit-live-status" data-live-status role="status" aria-live="polite"></p>
+    <label class="eit-live-drive" data-live-drive-label hidden><span>{{ lab.drive | escape }}</span><select data-live-drive></select></label>
+  </div>
+  <div class="eit-live-results" data-live-results hidden>
+    {% include eit-live-results.html %}
+  </div>
+  {% include eit-live-method.html %}
+  <script type="application/json" data-live-text>{{ lab.messages | jsonify }}</script>
+</div>
+<script type="module" src="{{ '/assets/eit-lab/live.js' | relative_url }}"></script>

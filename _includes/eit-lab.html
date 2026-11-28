@@ -1,0 +1,36 @@
+{% assign english = false %}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+<div class="eit-lab" data-eit-lab data-source="{{ '/assets/eit-lab/contact-impedance.json' | relative_url }}">
+  <p class="eit-intro">{% if english %}Keep the phantom fixed and change electrode contact impedance. Compare the simulated voltage trace with the reference and see what the inverse solver recovers when it still assumes the original contact condition.{% else %}模体保持不变，只改变电极接触阻抗。对比当前仿真电压和参考电压，再看反演沿用原接触条件时会重建出什么。{% endif %}</p>
+
+  <fieldset class="eit-controls" hidden>
+    <legend>{% if english %}Simulated electrode contact impedance{% else %}仿真的电极接触阻抗{% endif %}</legend>
+    <div class="eit-cases" data-eit-cases></div>
+  </fieldset>
+  <p class="eit-status" data-eit-status role="status" aria-live="polite"></p>
+  <noscript><p>{% if english %}Enable JavaScript to switch between cases and view the plots. The simulation data can also be downloaded below.{% else %}启用 JavaScript 后可以切换实验条件并查看图表，也可以直接下载下方的仿真数据。{% endif %}</p></noscript>
+
+  <div class="eit-panels" data-eit-panels hidden>
+    <figure class="eit-panel">
+      <figcaption>{% if english %}True conductivity{% else %}真实电导率{% endif %}</figcaption>
+      <canvas data-eit-plot="truth" role="img" aria-label="{% if english %}Conductivity of the synthetic circular phantom with a conductive inclusion and sixteen boundary electrodes{% else %}含高电导率异常体的圆形仿真模体，边界布置十六个电极{% endif %}"></canvas>
+    </figure>
+    <figure class="eit-panel">
+      <figcaption>{% if english %}Boundary voltage{% else %}边界电压{% endif %}</figcaption>
+      <canvas data-eit-plot="voltage" role="img" aria-label="{% if english %}Current and reference voltage differences on adjacent electrode pairs{% else %}相邻电极对测得的当前电压差与参考电压差{% endif %}"></canvas>
+    </figure>
+    <figure class="eit-panel">
+      <figcaption>{% if english %}Reconstructed conductivity{% else %}重建电导率{% endif %}</figcaption>
+      <canvas data-eit-plot="reconstruction" role="img" aria-label="{% if english %}Conductivity recovered under a fixed contact assumption{% else %}固定接触阻抗假设下重建的电导率{% endif %}"></canvas>
+    </figure>
+  </div>
+  <div class="eit-scale" data-eit-scale></div>
+  <dl class="eit-metrics" data-eit-metrics></dl>
+
+  {% include eit-lab-method.html %}
+  <div class="group-links eit-downloads">
+    <a href="{{ '/assets/eit-lab/contact-impedance.json' | relative_url }}" download>{% if english %}Download mesh, parameters and results{% else %}下载网格、参数与结果{% endif %}</a>
+    <a href="{{ '/assets/eit-lab/generate.py' | relative_url }}" download>{% if english %}Download simulation code{% else %}下载仿真代码{% endif %}</a>
+  </div>
+</div>
+<script src="{{ '/assets/eit-lab/lab.js' | relative_url }}" defer></script>

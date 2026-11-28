@@ -37,3 +37,5 @@ The workflow reconstructs a closed curve from discrete boundary coordinates, pla
 A controlled tank experiment could vary electrode contact and target geometry separately, then compare candidate models on the same raw measurements. Reporting the residual on held-out voltages, localization error, and independently measured regional conductivity would help trace errors to geometry, contact modeling, or the inverse method. [Related research frontier]({{ '/en/group/frontiers/quantitative-eit/' | relative_url }})
 
 **Technical source**　Jijun Liu, Dong Wang, Min Zhong, and Kai Zhu, *On the fast detection of bio-tissue conductivity from complete EIT model*, research group technical report.
+
+[Open the EIT Interactive Lab]({{ '/en/group/research/eit-lab/' | relative_url }})

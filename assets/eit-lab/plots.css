@@ -1,0 +1,165 @@
+[data-live-lab] {
+  --eit-live-plot-paper: #f5f7fa;
+  --eit-live-plot-grid: #d9e1eb;
+  --eit-live-trace-a: #255b9b;
+  --eit-live-trace-b: #9b3f2e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-live-lab] {
+    --eit-live-plot-paper: #101a26;
+    --eit-live-plot-grid: #304154;
+    --eit-live-trace-a: #81afe7;
+    --eit-live-trace-b: #f7a791;
+  }
+}
+
+:root[data-theme="dark"] [data-live-lab] {
+  --eit-live-plot-paper: #101a26;
+  --eit-live-plot-grid: #304154;
+  --eit-live-trace-a: #81afe7;
+  --eit-live-trace-b: #f7a791;
+}
+
+.eit-live-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  background: var(--eit-live-plot-paper, #f5f7fa);
+  border-radius: .28rem;
+  min-inline-size: 0;
+}
+
+.eit-live-canvas--voltage,
+.eit-live-canvas--heatmap {
+  aspect-ratio: auto;
+  block-size: clamp(15.5rem, 37vw, 18.5rem);
+}
+
+.eit-live-canvas--clickable {
+  cursor: pointer;
+}
+
+[data-eit-live-scale]:not([hidden]),
+[data-eit-live-truth-scale]:not([hidden]),
+[data-eit-live-delta-scale]:not([hidden]),
+[data-eit-live-current-scale]:not([hidden]),
+[data-eit-live-voltage-key]:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .55rem;
+  margin-block: .45rem .25rem;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.eit-live-scale-label {
+  color: var(--ink);
+}
+
+.eit-live-scale-bar {
+  display: inline-block;
+  flex: 0 1 clamp(3.75rem, 14vw, 7.5rem);
+  height: .5rem;
+  border-radius: 3px;
+}
+
+.eit-live-scale-bound {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.eit-live-voltage-series {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  margin-inline-end: .28rem;
+}
+
+.eit-live-voltage-series::before {
+  content: "";
+  display: inline-block;
+  width: 1.1rem;
+  border-block-start: 2px solid currentColor;
+}
+
+.eit-live-voltage-series--a::before,
+.eit-live-voltage-series--fit-a::before {
+  color: var(--eit-live-trace-a);
+}
+
+.eit-live-voltage-series--b::before,
+.eit-live-voltage-series--fit-b::before {
+  color: var(--eit-live-trace-b);
+}
+
+.eit-live-voltage-series--b::before,
+.eit-live-voltage-series--fit-a::before {
+  border-block-start-style: dashed;
+}
+
+.eit-live-voltage-series--fit-b::before {
+  border-block-start-style: dotted;
+}
+
+.eit-live-metrics-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.eit-live-metrics-table caption {
+  caption-side: bottom;
+  color: var(--muted);
+  text-align: start;
+  font-size: .83rem;
+  margin-block-start: .52rem;
+}
+
+.eit-live-metrics-table th,
+.eit-live-metrics-table td {
+  padding: .5rem .42rem;
+  border-block-end: 1px solid var(--eit-live-plot-grid);
+  vertical-align: top;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.eit-live-metrics-table th:first-child {
+  width: 54%;
+  text-align: start;
+}
+
+.eit-live-metrics-table thead th {
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.eit-live-metrics-table tbody th {
+  font-weight: 500;
+}
+
+.eit-live-scale-range {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: .2rem .38rem;
+}
+
+.eit-live-scale-range .eit-live-scale-bar {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  inline-size: clamp(1.85rem, 10vw, 7.5rem);
+}
+
+.eit-live-metrics-table {
+  color: var(--ink);
+}

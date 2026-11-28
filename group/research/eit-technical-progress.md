@@ -37,3 +37,5 @@ alternate_url: /en/group/research/eit-technical-progress/
 后续可在可控水槽模体中分别改变电极接触状态和物体形状，使用同批原始测量比较边界建模与重建方法。评价时同时报告封存电压残差、目标定位误差和独立测得的区域电导率，以确定误差来自几何、接触建模还是反演本身。 [研究前沿专题]({{ '/group/frontiers/quantitative-eit/' | relative_url }})
 
 **技术来源**　Jijun Liu、Dong Wang、Min Zhong、Kai Zhu，*On the fast detection of bio-tissue conductivity from complete EIT model*，课题组技术报告。
+
+[打开 EIT 在线实验室]({{ '/group/research/eit-lab/' | relative_url }})

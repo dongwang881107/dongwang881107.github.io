@@ -1,0 +1,86 @@
+zh-CN:
+  intro: 用同一个圆形模体做两组对照。更改参数后，浏览器重新计算边界电压和重建结果。
+  reference: 查看预计算参考案例
+  settings: 实验设置
+  experiment: 实验
+  mode: 对照方式
+  protocol: 共同激励协议
+  modelA: A 组边界模型
+  modelB: B 组边界模型
+  baseZ: CEM 基准接触阻抗（Ω·m²）
+  electrode: 接触改变的电极
+  driftZ: B 组该电极的接触阻抗（Ω·m²）
+  target: 目标中心
+  targetX: 横坐标 x（cm）
+  targetY: 纵坐标 y（cm）
+  reset: 恢复默认参数
+  drive: 查看某次激励
+  noScript: 启用 JavaScript 以在浏览器中运行仿真。
+  experiments:
+    models: 比较边界模型
+    drift: 接触漂移会产生假目标吗？
+  comparisons:
+    forward: 改变生成电压的模型
+    inverse: 固定电压，改变反演模型
+  protocols:
+    adjacent: 相邻（E1 → E2）
+    opposite: 相对（E1 → E9）
+    skip4: 跳四（E1 → E6）
+  models:
+    gap: 连续边界 · 贴片均布通量
+    shunt: 短路／分流（Shunt）
+    cem: 完整电极模型（CEM）
+  messages:
+    forward: A、B 分别生成仿真电压，再用同一个 CEM 反演。其他参数共用。
+    inverse: 两组使用同一批 CEM 仿真电压，各自按所选边界模型反演。
+    drift: 模体保持不变。A 组接触保持稳定，B 组只改变一个电极的接触。两组均与同一参考帧做差分。
+    start: 正在计算正演与重建…
+    update: 正在重新计算。图表暂显示上一次结果。
+    ready: 本次求解已完成
+    invalid: 请输入有效的接触阻抗，范围为 0.0005 至 0.050 Ω·m²。
+    error: 本次参数下未能完成求解。试着恢复默认参数。
+    unavailable: 浏览器未能启动仿真。可重新打开页面或查看参考案例。
+    channels: 个电压对
+en:
+  intro: Compare two conditions on the same circular phantom. When a setting changes, the browser recalculates the boundary voltages and conductivity reconstructions.
+  reference: View precomputed reference cases
+  settings: Experiment settings
+  experiment: Experiment
+  mode: Comparison
+  protocol: Shared drive protocol
+  modelA: Boundary model A
+  modelB: Boundary model B
+  baseZ: Baseline CEM contact impedance (Ω·m²)
+  electrode: Electrode with contact drift
+  driftZ: Contact impedance on that electrode in B (Ω·m²)
+  target: Inclusion center
+  targetX: Horizontal x (cm)
+  targetY: Vertical y (cm)
+  reset: Restore defaults
+  drive: Inspect a drive pair
+  noScript: Enable JavaScript to run the simulation in your browser.
+  experiments:
+    models: Compare boundary models
+    drift: Can contact drift produce a false target?
+  comparisons:
+    forward: Change the model that generates the voltages
+    inverse: Keep voltages fixed and change the inverse model
+  protocols:
+    adjacent: Adjacent (E1 → E2)
+    opposite: Opposite (E1 → E9)
+    skip4: Skip four (E1 → E6)
+  models:
+    gap: Continuum · uniform flux over patches
+    shunt: Shunt model
+    cem: Complete electrode model (CEM)
+  messages:
+    forward: A and B generate their own simulated voltages. Both use the same CEM inverse model and share the other settings.
+    inverse: A and B share the same simulated CEM voltages. Each uses its own selected inverse model.
+    drift: The phantom stays fixed. Contact remains stable in A and changes at one electrode in B. Both reconstructions use the same reference frame.
+    start: Solving the forward and inverse problems…
+    update: Recalculating. The plots currently show the previous result.
+    ready: Solve complete
+    invalid: Enter a valid contact impedance between 0.0005 and 0.050 Ω·m².
+    error: The solver could not finish with these settings. Try restoring the defaults.
+    unavailable: The browser could not start the simulation. Reload the page or open the reference cases.
+    channels: voltage pairs

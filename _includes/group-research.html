@@ -5,8 +5,10 @@
 {% assign updates = site.group_updates | where: 'lang', page.lang | where_exp: 'item', 'item.sample != true' | sort: 'date' | reverse %}
 {% assign frontiers = site.pages | where: 'section', 'group' | where: 'group_kind', 'frontier' | where: 'lang', page.lang | sort: 'date' | reverse %}
 {% assign technical_report = site.data.group_progress.research[page.lang] %}
+{% assign lab = site.data.group_progress.lab %}
 
 <nav class="group-subnav" aria-label="{{ copy.research_contents | escape }}">
+  <a href="#online-experiment">{{ lab.title[page.lang] | escape }}</a>
   <a href="#directions">{{ copy.research | escape }}</a>
   <a href="#outputs">{{ copy.outputs | escape }}</a>
   <a href="#frontiers">{{ copy.frontiers | escape }}</a>
@@ -33,6 +35,15 @@
     </article>
   </section>
 {% endif %}
+
+<section class="group-section group-track" id="online-experiment" aria-labelledby="online-experiment-heading">
+  <article class="group-feature">
+    <div>
+      <h2 id="online-experiment-heading"><a href="{{ lab.path | prepend: prefix | relative_url }}">{{ lab.title[page.lang] | escape }}</a></h2>
+      <p>{{ lab.summary[page.lang] | escape }}</p>
+    </div>
+  </article>
+</section>
 
 <section class="group-section group-subsection" id="directions" aria-labelledby="research-heading">
   <h2 id="research-heading">{{ copy.research | escape }}</h2>

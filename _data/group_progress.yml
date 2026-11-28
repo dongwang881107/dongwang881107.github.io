@@ -29,10 +29,27 @@ research:
       height: 427
       alt: A reconstructed synthetic boundary, labeled electrodes, and a triangular mesh.
       caption: Irregular boundary, electrode tags, and finite-element mesh · Technical report Figure 14
+lab:
+  path: /group/research/eit-lab/
+  title: { zh-CN: EIT 在线实验室, en: EIT Interactive Lab }
+  summary:
+    zh-CN: 实时比较边界模型、激励协议和接触漂移，观察边界电压与电导率重建的变化。
+    en: Solve EIT simulations in the browser and compare models, drive protocols, and contact drift.
 industry:
   intro:
     zh-CN: 记录电阻抗成像原型展示、项目路演和创新创业活动。
     en: Prototype demonstrations, project pitches, and innovation events for electrical impedance tomography.
+  prototype_software:
+    url: https://ni203oz5116.vicp.fun/
+    title:
+      zh-CN: MIPP EIT · 原型机上位机
+      en: MIPP EIT · Prototype Host Software
+    summary:
+      zh-CN: MIPP EIT 配合课题组的电阻抗成像原型机使用，提供设备参数配置、数据采集控制和文件导入，支持绝对成像与差分成像。
+      en: MIPP EIT is the host software for the group’s electrical impedance tomography prototype. It supports device configuration, acquisition control, file import, and absolute and difference imaging.
+    open:
+      zh-CN: 打开 MIPP EIT（新标签页）
+      en: Open MIPP EIT (new tab)
   show_demo:
     zh-CN: 查看水槽实验演示
     en: Watch the tank demonstration
@@ -43,6 +60,18 @@ industry:
     zh-CN: 赛事报道
     en: Event report
   events:
+    - date: 2026-11-28
+      kind: { zh-CN: 软件发布, en: Software release }
+      title:
+        zh-CN: MIPP EIT 原型机上位机上线
+        en: MIPP EIT prototype host software launches online
+      summary:
+        zh-CN: 课题组发布了电阻抗成像原型机上位机的在线版。访问者可运行 Sim、KIT4 等演示，查看从测量数据到电导率重建的流程。
+        en: The group released the online version of its electrical impedance tomography prototype host software. Visitors can run demos such as Sim and KIT4 to explore how measurement data are used to reconstruct conductivity.
+      source: '#mipp-eit'
+      source_label:
+        zh-CN: 查看上位机与访问入口
+        en: View the host software and access link
     - date: 2026-11-09
       kind: { zh-CN: 路演筹备, en: Pitch preparation }
       title:

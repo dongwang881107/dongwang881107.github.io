@@ -1,0 +1,40 @@
+{% assign method_english = false %}
+{% if page.lang == 'en' %}{% assign method_english = true %}{% endif %}
+<details class="eit-method">
+  <summary>{% if method_english %}Model and reproducibility{% else %}模型与复现{% endif %}</summary>
+  <div class="eit-method-body">
+    {% if method_english %}
+      <h3>Phantom and measurements</h3>
+      <p>The disk has a radius of 10 cm and a uniform modeled depth of 5 cm. Its background conductivity is 0.25 S/m. The circular inclusion (radius 2.2 cm) has conductivity 0.55 S/m. Each of the 16 neighboring drive pairs injects and withdraws 1 mA. For each drive, the simulation records signed voltage differences on the 13 adjacent pairs that share neither drive electrode. The plot shows the E1–E2 drive. All 208 noiseless readings are used for reconstruction.</p>
+      <h3>Complete electrode model</h3>
+      <p>At electrode <span class="literature-math">ℓ</span>, the contact impedance <span class="literature-math">z<sub>ℓ</sub></span> relates the boundary potential <span class="literature-math">u</span> to the electrode voltage <span class="literature-math">U<sub>ℓ</sub></span>. The numerical model uses linear triangular finite elements.</p>
+    {% else %}
+      <h3>模体和测量</h3>
+      <p>圆形模体半径 10 cm，设定厚度为 5 cm。背景电导率为 0.25 S/m，半径 2.2 cm 的圆形异常体电导率为 0.55 S/m。16 对相邻电极轮流注入和流出 1 mA 电流。每次激励都记录 13 对不含驱动电极的相邻电极间的有符号电压差。图中显示 E1–E2 激励下的电压，反演使用全部 208 个无噪声读数。</p>
+      <h3>完整电极模型</h3>
+      <p>在电极 <span class="literature-math">ℓ</span> 上，接触阻抗 <span class="literature-math">z<sub>ℓ</sub></span> 将模体边界的电势 <span class="literature-math">u</span> 与电极电压 <span class="literature-math">U<sub>ℓ</sub></span> 联系起来。数值计算采用线性三角形有限元。</p>
+    {% endif %}
+    <div class="literature-equation">
+      <math display="block" aria-label="{% if method_english %}Electrode voltage equals boundary potential plus contact impedance times the normal conductivity flux{% else %}电极电压等于边界电势加上接触阻抗与法向导电通量的乘积{% endif %}">
+        <mi>u</mi><mo>+</mo><msub><mi>z</mi><mi>ℓ</mi></msub><mi>σ</mi><msub><mo>∂</mo><mi>ν</mi></msub><mi>u</mi><mo>=</mo><msub><mi>U</mi><mi>ℓ</mi></msub>
+      </math>
+    </div>
+    {% if method_english %}
+      <h3>Fixed inverse model</h3>
+      <p>All electrodes share the same forward contact impedance within each case. The inverse solver always assumes 0.005 Ω·m² and uses one linearized update from the homogeneous background. The update uses normalized Gaussian basis functions with bounded coefficients and an L² penalty on those coefficients. Forward and inverse calculations share the same mesh.</p>
+      <h3>Reading the metrics</h3>
+      <p>Voltage change is the relative Euclidean difference between all 208 readings and the matched-contact reference for the same phantom. The conductivity error is an area-weighted relative L² error against the true field. The voltage fit residual compares all 208 readings against a fresh forward calculation of the reconstruction under the assumed contact.</p>
+      <p>The higher-contact case shifts the voltages by 4.18% relative to the matched case. Across the three cases, the whole-domain conductivity errors range from 18.75% to 19.14%. The shared color scale lets you compare the recovered inclusion and changes near the boundary that a single whole-domain error can obscure.</p>
+      <p>Run <code>python generate.py --output contact-impedance.json</code> with NumPy and SciPy to regenerate the mesh, readings, reconstructions and numerical checks.</p>
+      <p><a href="https://doi.org/10.1137/0152060">Somersalo, Cheney and Isaacson’s complete electrode model</a> · <a href="{{ '/en/group/research/eit-technical-progress/' | relative_url }}">The group’s EIT research</a></p>
+    {% else %}
+      <h3>固定反演条件</h3>
+      <p>每组仿真采用相同的电极接触阻抗，而反演始终假定该值为 0.005 Ω·m²。算法在均匀背景处进行一次线性化更新，用归一化高斯基函数展开电导率变化，并对系数施加上下界和 L² 正则化。正演和反演共用同一套网格。</p>
+      <h3>如何读图与指标</h3>
+      <p>电压相对变化是当前 208 个读数相对同一模体、匹配接触条件下参考电压的欧氏范数差。电导率相对误差是重建场相对真值的面积加权 L² 误差。电压拟合残差则把重建场代回固定接触阻抗的完整电极模型，重新正演后与当前 208 个读数比较。</p>
+      <p>接触阻抗偏高时，电压比匹配组变化了 4.18%。三组的全域电导率误差在 18.75% 至 19.14% 之间。切换时可以用统一色标查看异常体的恢复程度和边缘区域的变化，补充全域误差提供的信息。</p>
+      <p>安装 NumPy 和 SciPy 后运行 <code>python generate.py --output contact-impedance.json</code>，可复算网格、电压、重建结果和数值校验。</p>
+      <p><a href="https://doi.org/10.1137/0152060">Somersalo、Cheney 与 Isaacson 的完整电极模型</a> · <a href="{{ '/group/research/eit-technical-progress/' | relative_url }}">课题组 EIT 科研进展</a></p>
+    {% endif %}
+  </div>
+</details>

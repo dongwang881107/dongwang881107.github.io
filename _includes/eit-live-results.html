@@ -1,0 +1,54 @@
+{% assign english = false %}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+<div class="eit-live-map-grid">
+  <figure class="eit-live-figure">
+    <figcaption data-eit-live-map-title="truth">{% if english %}True phantom{% else %}模体真值{% endif %}</figcaption>
+    <canvas class="eit-live-canvas" data-eit-live-plot="truth" role="img"></canvas>
+    <div data-eit-live-truth-scale></div>
+  </figure>
+  <figure class="eit-live-figure">
+    <figcaption data-eit-live-map-title="a">{% if english %}A · Absolute conductivity{% else %}A 组 · 绝对电导率{% endif %}</figcaption>
+    <canvas class="eit-live-canvas" data-eit-live-plot="a" role="img"></canvas>
+    <p class="eit-live-detail" data-eit-live-zero-note hidden>{% if english %}A is the reference frame. Every element has Δσ = 0 S/m.{% else %}A 组就是参考帧，所有单元的 Δσ 均为 0 S/m。{% endif %}</p>
+  </figure>
+  <figure class="eit-live-figure">
+    <figcaption data-eit-live-map-title="b">{% if english %}B · Absolute conductivity{% else %}B 组 · 绝对电导率{% endif %}</figcaption>
+    <canvas class="eit-live-canvas" data-eit-live-plot="b" role="img"></canvas>
+  </figure>
+  <figure class="eit-live-figure">
+    <figcaption>{% if english %}Reconstruction difference · B − A{% else %}重建差值 · B − A{% endif %}</figcaption>
+    <canvas class="eit-live-canvas" data-eit-live-plot="delta" role="img"></canvas>
+    <div data-eit-live-delta-scale></div>
+  </figure>
+</div>
+<div data-eit-live-scale></div>
+
+<div class="eit-live-voltage-grid">
+  <figure class="eit-live-figure">
+    <figcaption>{% if english %}Boundary voltage of the selected drive{% else %}所选激励的边界电压{% endif %}</figcaption>
+    <canvas class="eit-live-canvas eit-live-canvas--voltage" data-eit-live-plot="voltage" role="img"></canvas>
+    <div data-eit-live-voltage-key></div>
+  </figure>
+  <figure class="eit-live-figure">
+    <figcaption>{% if english %}Voltage comparison across all drives{% else %}全部激励的通道对照{% endif %}</figcaption>
+    <canvas class="eit-live-canvas eit-live-canvas--heatmap" data-eit-live-plot="heatmap" role="img"></canvas>
+  </figure>
+</div>
+<div data-eit-live-metrics></div>
+<details class="eit-live-method eit-live-current" data-live-current>
+  <summary>{% if english %}Current density for the selected drive{% else %}查看所选激励的电流密度{% endif %}</summary>
+  <div class="eit-live-current-grid">
+    <figure class="eit-live-figure">
+      <figcaption>A · |J|</figcaption>
+      <canvas class="eit-live-canvas" data-eit-live-plot="current-a" role="img"></canvas>
+    </figure>
+    <figure class="eit-live-figure">
+      <figcaption>B · |J|</figcaption>
+      <canvas class="eit-live-canvas" data-eit-live-plot="current-b" role="img"></canvas>
+    </figure>
+  </div>
+  <div data-eit-live-current-scale></div>
+</details>
+
+<p class="eit-live-detail" data-eit-live-summary></p>
+<button class="eit-live-reset" data-live-export type="button">{% if english %}Download settings and results (JSON){% else %}下载本次参数与结果（JSON）{% endif %}</button>

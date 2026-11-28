@@ -1,5 +1,13 @@
 {% assign industry = site.data.group_progress.industry %}
 {% assign industry_copy = site.data.group.copy[page.lang] %}
+{% assign prototype_software = industry.prototype_software %}
+<section class="group-section group-feature" id="mipp-eit" aria-labelledby="mipp-eit-heading">
+  <div>
+    <h2 id="mipp-eit-heading">{{ prototype_software.title[page.lang] | escape }}</h2>
+    <p>{{ prototype_software.summary[page.lang] | escape }}</p>
+    <a class="group-prototype-action" href="{{ prototype_software.url | escape }}" target="_blank" rel="noopener noreferrer">{{ prototype_software.open[page.lang] | escape }} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
 <section class="group-section group-track" id="industry" aria-labelledby="industry-heading">
   <h2 id="industry-heading">{{ industry_copy.industry_timeline | escape }}</h2>
   <p class="group-section-intro">{{ industry.intro[page.lang] | escape }}</p>
@@ -11,7 +19,10 @@
             <p class="group-output-meta muted"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%Y-%m-%d' }}</time>{% if event.kind[page.lang] %} · {{ event.kind[page.lang] | escape }}{% endif %}</p>
             <h3>{{ event.title[page.lang] | escape }}</h3>
             <p>{{ event.summary[page.lang] | escape }}</p>
-            {% if event.source %}<p class="group-links"><a href="{{ event.source | escape }}">{{ industry.source_label[page.lang] | escape }}</a></p>{% endif %}
+            {% if event.source %}
+              {% assign event_source_label = event.source_label[page.lang] | default: industry.source_label[page.lang] %}
+              <p class="group-links"><a href="{{ event.source | escape }}">{{ event_source_label | escape }}</a></p>
+            {% endif %}
           </div>
           {% if event.image or event.video %}
             <div class="group-industry-media">

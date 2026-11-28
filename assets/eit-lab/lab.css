@@ -1,0 +1,221 @@
+.eit-intro {
+  max-width: 47rem;
+  margin-block-end: 1.4rem;
+}
+
+.eit-lab {
+  margin-block-start: 1rem;
+  --eit-plot-paper: #f8fafc;
+  --eit-plot-grid: #dbe4ec;
+}
+
+@supports (color: light-dark(white, black)) {
+  .eit-lab {
+    --eit-plot-paper: light-dark(#f8fafc, #18222c);
+    --eit-plot-grid: light-dark(#dbe4ec, #405160);
+  }
+}
+
+.eit-controls {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .8rem 1rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  border-radius: .45rem;
+}
+
+.eit-controls legend {
+  padding-inline: .4rem;
+  font-weight: 650;
+}
+
+.eit-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.eit-case {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  cursor: pointer;
+  font-size: .9rem;
+}
+
+.eit-case:hover,
+.eit-case:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.eit-case:has(input:checked) {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.eit-case input {
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.eit-status {
+  margin-block: .65rem .9rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.eit-panels:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr) minmax(0, 1fr);
+  gap: .65rem;
+}
+
+.eit-panel {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.eit-panel figcaption {
+  margin-block-end: .45rem;
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 650;
+}
+
+.eit-panel canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: .25rem;
+}
+
+.eit-panel canvas[data-eit-plot="voltage"] {
+  aspect-ratio: 1.13;
+}
+
+.eit-scale:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .65rem;
+  margin-block: .65rem 1.1rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.eit-scale-bar {
+  display: inline-block;
+  inline-size: min(34vw, 8.5rem);
+  min-inline-size: 3.5rem;
+  block-size: .62rem;
+  border-radius: .12rem;
+}
+
+.eit-legend-line {
+  display: inline-block;
+  inline-size: 1.35rem;
+  border-top: 2px dashed var(--muted);
+  vertical-align: middle;
+  margin-inline-end: .35rem;
+}
+
+.eit-scale-legend {
+  margin-inline-start: .35rem;
+  white-space: nowrap;
+}
+
+.eit-metrics:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+  padding: .55rem .95rem;
+  column-gap: .95rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--soft);
+}
+
+.eit-metric {
+  min-width: 0;
+  padding-block: .35rem;
+}
+
+.eit-metric dt {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.eit-metric dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.eit-method {
+  max-width: 50rem;
+  margin-block-start: 1.5rem;
+  padding: .7rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+
+.eit-method > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.eit-method-body > * + * {
+  margin-block-start: .65rem;
+}
+
+.eit-method-body {
+  margin-block-start: .65rem;
+}
+
+.eit-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  margin-block-start: .85rem;
+}
+
+@media (max-width: 49rem) {
+  .eit-panels:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eit-panel:has([data-eit-plot="voltage"]) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .eit-panel canvas[data-eit-plot="voltage"] {
+    aspect-ratio: 2.15;
+  }
+}
+
+@media (max-width: 30rem) {
+  .eit-panel {
+    padding: .5rem;
+  }
+
+  .eit-panel figcaption {
+    font-size: .83rem;
+  }
+
+  .eit-panel canvas[data-eit-plot="voltage"] {
+    aspect-ratio: 1.6;
+  }
+}

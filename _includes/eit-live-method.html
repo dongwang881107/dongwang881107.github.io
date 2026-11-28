@@ -1,0 +1,14 @@
+<details class="eit-live-method">
+  <summary>{% if page.lang == 'en' %}Numerical model and how to read the results{% else %}数值模型与读图{% endif %}</summary>
+  {% if page.lang == 'en' %}
+    <p>The phantom is a circular cross-section with a radius of 10 cm and a modeled depth of 5 cm. Sixteen identical finite-width electrodes deliver a signed drive of ±1 mA. The background conductivity is 0.25 S/m. The movable disk inclusion has a radius of 2.2 cm and conductivity of 0.55 S/m. Each drive keeps adjacent voltage pairs that exclude the two active electrodes. Skip four leaves four intervening electrodes. Opposite drive includes each diametrical pair once.</p>
+    <p>All models solve the same interior conductivity equation with linear triangular finite elements. The continuum option distributes current uniformly over each finite patch and reads its average boundary potential. The shunt model makes each patch equipotential. The complete electrode model (CEM) allows a finite impedance drop between the domain boundary and the electrode voltage.</p>
+    <p>The inverse uses a single Tikhonov-regularized least-squares update, linearized about the uniform background and represented by 37 normalized Gaussian basis functions. In model comparisons, the update is added to the background to estimate absolute conductivity. In the drift experiment, A is the reference frame and already contains the target. The A and B frames each subtract that reference before inversion. A has zero reconstructed change. B shows how a fixed-contact inverse interprets the voltage change caused by contact drift.</p>
+    <p>These are noiseless two-dimensional simulations on a shared mesh with 225 nodes and 384 triangles. Displayed absolute conductivities are clipped to 0.05–1.0 S/m. The voltage residual uses all available channels. The field RMS error is area-weighted. In the drift experiment it measures the magnitude of the false conductivity change against the zero reference. The export contains settings, mesh, per-drive voltages and current densities, and reconstructed fields. <a href="https://doi.org/10.1137/0152060">Complete electrode model reference</a></p>
+  {% else %}
+    <p>模体半径 10 cm、设定厚度 5 cm，有 16 个等宽有限电极。每次注流为 ±1 mA。背景电导率为 0.25 S/m；圆形目标半径为 2.2 cm，电导率为 0.55 S/m。每次激励读取不含注流电极的相邻电压对。跳四指中间隔四个电极，相对激励的每个对径电极对只计一次。</p>
+    <p>三种模型使用线性三角形有限元求解同一域内电导方程。连续边界选项在有限贴片上施加均匀通量，并读取该段的平均边界电势。短路模型约束同一贴片等势。完整电极模型（CEM）允许域边界与电极电位之间产生有限接触压降。</p>
+    <p>反演在均匀背景处做一次线性化，使用 37 个归一化高斯基函数表示电导率更新，再求解带 Tikhonov 正则化的最小二乘问题。模型对照将更新量加到背景上，显示绝对电导率。接触漂移实验以 A 组为参考帧，目标已在参考模体中。两组均减去 A 组电压再做差分反演，因此 A 组的重建变化量为零。B 图显示固定接触反演如何解释由接触漂移产生的电压差。</p>
+    <p>本页为二维无噪声仿真，正反演共用 225 个节点、384 个三角形单元。绝对电导率结果限幅在 0.05–1.0 S/m。电压残差汇总全部有效通道，电导率均方根误差按网格单元面积加权。漂移实验中，它衡量相对于零真值的虚假电导率变化。下载的 JSON 包含参数、网格、逐激励电压和电流密度，以及重建场。<a href="https://doi.org/10.1137/0152060">完整电极模型原文</a></p>
+  {% endif %}
+</details>

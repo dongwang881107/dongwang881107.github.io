@@ -5,7 +5,9 @@
 {% assign research_url = '/group/research/' | prepend: prefix | relative_url %}
 {% assign industry_url = '/group/industry/' | prepend: prefix | relative_url %}
 {% assign latest_industry = site.data.group_progress.industry.events | sort: 'date' | last %}
+{% assign prototype_software = site.data.group_progress.industry.prototype_software %}
 {% assign feature = site.data.group_progress.research[page.lang] %}
+{% assign lab = site.data.group_progress.lab %}
 
 <header class="group-hero" id="group-top">
   <div class="group-hero-copy">
@@ -30,6 +32,7 @@
       <p><a href="{{ feature.path | prepend: prefix | relative_url }}">{{ feature.title | escape }}</a></p>
     {% endif %}
     <ul class="group-path-links" role="list">
+      <li><a href="{{ lab.path | prepend: prefix | relative_url }}">{{ lab.title[page.lang] | escape }}</a></li>
       <li><a href="{{ research_url }}#directions">{{ copy.research | escape }}</a></li>
       <li><a href="{{ research_url }}#outputs">{{ copy.outputs | escape }}</a></li>
       <li><a href="{{ research_url }}#publications">{{ copy.publications | escape }} <span class="group-path-count">({{ site.data.group_publications.size }})</span></a></li>
@@ -39,6 +42,9 @@
   <section class="group-path-card" aria-labelledby="industry-pathway-heading">
     <h2 id="industry-pathway-heading"><a href="{{ industry_url }}">{{ copy.industry_progress | escape }}</a></h2>
     <p>{{ site.data.group_progress.industry.intro[page.lang] | escape }}</p>
+    <ul class="group-path-links" role="list">
+      <li><a href="{{ industry_url }}#mipp-eit">{{ prototype_software.title[page.lang] | escape }}</a></li>
+    </ul>
     {% if latest_industry %}
       <div class="group-path-latest">
         <time datetime="{{ latest_industry.date | date: '%Y-%m-%d' }}">{{ latest_industry.date | date: '%Y-%m-%d' }}</time>

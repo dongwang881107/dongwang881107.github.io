@@ -194,6 +194,15 @@ html[lang="en"] .group-hero h1 { font-size: clamp(1.85rem, 4.25vw, 2.9rem); }
 }
 .group-feature h2 { font: 700 clamp(1.12rem, 2.2vw, 1.45rem)/1.36 var(--display); }
 .group-feature h2 + p, .group-industry-event h3 + p { margin-top: .4rem; }
+.group-prototype-action {
+  display: inline-block;
+  margin-top: .75rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--accent);
+  border-radius: .25rem;
+  background: var(--paper);
+  font-weight: 650;
+}
 .group-feature-points { padding-inline-start: 1.3rem; margin-block: .6rem; }
 .group-feature figcaption, .group-industry-event figcaption {
   margin-top: .4rem;
