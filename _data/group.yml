@@ -102,22 +102,38 @@ people:
     url: https://math.seu.edu.cn/_s256/zm/list.psp
     photo: { path: /assets/images/group/min-zhong.png, width: 296, height: 396 }
   - name: { zh-CN: 张嫱, en: Qiang Zhang }
-    role: { zh-CN: 科研合作 · 生物医学成像反问题, en: Research collaborator · Inverse problems in biomedical imaging }
-    affiliation: { zh-CN: 河海大学数学与统计学院, en: School of Mathematics and Statistics, Hohai University }
+    role: { zh-CN: 讲师, en: Lecturer }
+    affiliation: { zh-CN: 河海大学数学与统计学院, en: 'School of Mathematics and Statistics, Hohai University' }
+    research:
+      zh-CN: 生物医学成像反问题，包括介质电导率反演、荧光扩散光学层析、心脏电活动反演及不适定问题的正则化。
+      en: Inverse problems in biomedical imaging, including conductivity recovery, fluorescence diffuse optical tomography, inverse problems in cardiac electrophysiology, and regularization of ill-posed problems.
     focus:
-      zh-CN: 东南大学计算数学博士，师从刘继军教授，曾在东京大学联合培养。研究介质电导率反演、荧光扩散光学层析、心脏电活动反演及不适定问题的正则化。
-      en: Earned a Ph.D. in computational mathematics at Southeast University under Jijun Liu and was jointly trained at the University of Tokyo. Researches conductivity recovery, fluorescence diffuse optical tomography, cardiac electrophysiology inversion, and regularization.
+      zh-CN: 获东南大学计算数学博士学位，师从刘继军教授，曾在东京大学联合培养。
+      en: Earned a Ph.D. in computational mathematics at Southeast University under Jijun Liu, with part of her doctoral training at the University of Tokyo.
     url: https://doi.org/10.3934/ipi.2024008
     link_label: { zh-CN: 查看代表论文, en: Selected paper }
     photo: { path: /assets/images/group/qiang-zhang.jpg, width: 289, height: 405 }
   - name: { zh-CN: 王冬, en: Dong Wang }
-    role: { zh-CN: 南京中医药大学副教授, en: Associate Professor at Nanjing University of Chinese Medicine }
+    current_appointment: true
+    research:
+      zh-CN: 医学成像反问题。运用变分正则化、压缩感知和深度学习，发展电阻抗成像、快速 MRI 和低剂量 PET/CT 的重建算法。
+      en: Inverse problems in medical imaging, with reconstruction methods for electrical impedance tomography, fast MRI, and low-dose PET/CT using variational regularization, compressed sensing, and deep learning.
     focus:
-      zh-CN: 获南京理工大学控制科学与工程博士学位。曾在东南大学数学学院和丘成桐中心任至善博士后，合作导师为刘继军教授，后任南京应用数学中心助理研究员。主要研究医学成像反问题，运用变分正则化、压缩感知和深度学习发展电阻抗成像、快速 MRI 与低剂量 PET/CT 的重建算法。曾主持低剂量 PET 重建与病灶识别方向的国家自然科学基金青年项目。
-      en: Earned a Ph.D. in Control Science and Engineering at Nanjing University of Science and Technology. He was a Zhishan Postdoctoral Fellow with Jijun Liu at Southeast University’s School of Mathematics and S. T. Yau Center, then an Assistant Research Fellow at the Nanjing Center for Applied Mathematics. He studies inverse problems in medical imaging, using variational regularization, compressed sensing, and deep learning for electrical impedance tomography, fast MRI, and low-dose PET/CT reconstruction. He led an NSFC Young Scientists Fund project on low-dose PET reconstruction and lesion recognition.
+      zh-CN: 获南京理工大学控制科学与工程博士学位。曾在东南大学数学学院和丘成桐中心任至善博士后，合作导师为刘继军教授，后任南京应用数学中心助理研究员。曾主持低剂量 PET 重建与病灶识别方向的国家自然科学基金青年项目。
+      en: Earned a Ph.D. in Control Science and Engineering at Nanjing University of Science and Technology. He was a Zhishan Postdoctoral Fellow with Jijun Liu at Southeast University’s School of Mathematics and S. T. Yau Center, then an Assistant Research Fellow at the Nanjing Center for Applied Mathematics. He led an NSFC Young Scientists Fund project on low-dose PET reconstruction and lesion recognition.
     path: /cv/
     link_label: { zh-CN: 个人简历, en: Curriculum vitae }
     photo: { path: /assets/images/group/dong-wang.png, width: 399, height: 600 }
+  - name: { zh-CN: 贵鹿颖, en: Luying Gui }
+    role: { zh-CN: 副教授、博士生导师, en: Associate Professor and doctoral supervisor }
+    affiliation: { zh-CN: 南京理工大学数学与统计学院, en: 'School of Mathematics and Statistics, Nanjing University of Science and Technology' }
+    research:
+      zh-CN: 图像处理的数学模型与算法，包括数据和模型共同驱动的图像分割、病理图像分析。
+      en: Mathematical models and algorithms for image processing, including segmentation informed by both data and models, and pathology image analysis.
+    focus:
+      zh-CN: 主持国家自然科学基金青年项目，参与科技部重点专项及国家自然科学基金重点项目。
+      en: Leads a Young Scientists Fund project supported by the National Natural Science Foundation of China and contributes to key projects funded by the Ministry of Science and Technology and the foundation.
+    photo: { path: /assets/images/group/luying-gui.webp, width: 432, height: 576 }
 directions:
   - title: { zh-CN: 偏微分方程反问题与正则化, en: PDE inverse problems and regularization }
     description:

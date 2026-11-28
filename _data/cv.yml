@@ -23,6 +23,8 @@ sections:
     label: { zh-CN: 荣誉与奖项, en: Honors }
 appointments:
   - institution: { zh-CN: 南京中医药大学, en: Nanjing University of Chinese Medicine }
+    role: { zh-CN: 副教授, en: Associate Professor }
+    unit: { zh-CN: 人工智能与信息技术学院, en: School of Artificial Intelligence and Information Technology }
     dates: { zh-CN: 2026.11 至今, en: November 2026–present }
   - institution: { zh-CN: 南京应用数学中心, en: Nanjing Center for Applied Mathematics }
     role: { zh-CN: 助理研究员, en: Assistant Research Fellow }

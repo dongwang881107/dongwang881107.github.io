@@ -3,11 +3,10 @@ layout: default
 ---
 {% assign copy = site.data.home.zh %}
 {% assign locale_prefix = '' %}
-{% assign institution = site.data.profile.institution %}
+{% assign appointment = site.data.cv.appointments | first %}
 {% if page.lang == 'en' %}
   {% assign copy = site.data.home.en %}
   {% assign locale_prefix = '/en' %}
-  {% assign institution = site.data.profile.institution_en %}
 {% endif %}
 {% assign cv_url = locale_prefix | append: '/cv/' | relative_url %}
 {% assign group_url = locale_prefix | append: '/group/' | relative_url %}
@@ -23,7 +22,7 @@ layout: default
       {% else %}
         <h1 id="profile-name">王冬 <span lang="en">Dong Wang</span></h1>
       {% endif %}
-      <p class="profile-affiliation"><a href="{{ cv_url }}#Employment">{{ institution | escape }}</a></p>
+      <p class="profile-affiliation"><a href="{{ cv_url }}#Employment">{{ appointment.institution[page.lang] | escape }}<br>{{ appointment.unit[page.lang] | escape }}</a></p>
       <p class="profile-field">{{ copy.field | escape }}</p>
     </div>
     <div class="profile-contact">

@@ -107,6 +107,7 @@ html[lang="en"] .group-hero h1 { font-size: clamp(1.85rem, 4.25vw, 2.9rem); }
 .group-person h3 { font-size: 1.12rem; }
 .group-person h3 + p { margin-top: .25rem; }
 .group-person p + p, .group-outputs h4 + p, .group-frontier h3 + p { margin-top: .35rem; }
+.group-person-research strong { margin-inline-end: .25em; }
 .group-person-lead {
   grid-column: 1 / -1;
   gap: clamp(1rem, 2.7vw, 1.75rem);
