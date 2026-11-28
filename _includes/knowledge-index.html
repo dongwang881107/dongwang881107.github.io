@@ -5,10 +5,13 @@
 {% if notes.size > 0 %}
   {% assign topics = notes | group_by: 'topic' | sort: 'name' %}
   {% for topic in topics %}
+    {% assign series_notes = topic.items | where_exp: 'note', 'note.series_order != nil' | sort: 'series_order' %}
+    {% assign other_notes = topic.items | where_exp: 'note', 'note.series_order == nil' %}
+    {% assign visible_notes = series_notes | concat: other_notes %}
     <section class="content-section">
       <h2>{{ topic.name | default: copy.other_notes | escape }}</h2>
       <ul class="archive-list">
-        {% for note in topic.items %}
+        {% for note in visible_notes %}
           <li class="archive-item">
             <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
             {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}

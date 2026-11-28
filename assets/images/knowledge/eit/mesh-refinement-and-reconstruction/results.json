@@ -1,0 +1,119 @@
+{
+  "solverSha256": "df3ae9799c80db9047b16ed7152606010dfc7e789a90c860a8591a2b2738b5c8",
+  "settings": {
+    "centerM": [
+      0.035,
+      0.0225
+    ],
+    "radiusM": 0.022,
+    "backgroundSm": 0.25,
+    "targetSm": 0.55,
+    "currentA": 0.001,
+    "contactOhmM2": 0.005,
+    "thresholdSm": 0.4,
+    "protocol": "adjacent",
+    "samplingRadiusM": 0.0998,
+    "samplingStepM": 0.00075,
+    "referenceMesh": [
+      24,
+      16
+    ]
+  },
+  "basisParameters": 37,
+  "referenceNodes": 3201,
+  "referenceTriangles": 6144,
+  "observationCount": 208,
+  "sampleCount": 55625,
+  "configurations": [
+    {
+      "discretization": [
+        6,
+        4
+      ],
+      "nodes": 225,
+      "triangles": 384,
+      "entries": [
+        {
+          "factor": 0.04,
+          "lambda": 0.001477982660533152,
+          "rmseSm": 0.051219601888989524,
+          "peakSm": 0.3491663919732062,
+          "targetMeanSm": 0.33059961643506225,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.03614630630428144
+        },
+        {
+          "factor": 0.01,
+          "lambda": 0.000369495665133288,
+          "rmseSm": 0.04710565973132692,
+          "peakSm": 0.3831641252015787,
+          "targetMeanSm": 0.35361092188451076,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.026581322935128812
+        }
+      ]
+    },
+    {
+      "discretization": [
+        12,
+        8
+      ],
+      "nodes": 833,
+      "triangles": 1536,
+      "entries": [
+        {
+          "factor": 0.04,
+          "lambda": 0.001477982660533152,
+          "rmseSm": 0.051152224524739595,
+          "peakSm": 0.34752735267354584,
+          "targetMeanSm": 0.3298435710171006,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.034800870301436776
+        },
+        {
+          "factor": 0.01,
+          "lambda": 0.000369495665133288,
+          "rmseSm": 0.04715916259944074,
+          "peakSm": 0.381454632142567,
+          "targetMeanSm": 0.3515228099255317,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.025628705022114714
+        }
+      ]
+    },
+    {
+      "discretization": [
+        18,
+        12
+      ],
+      "nodes": 1825,
+      "triangles": 3456,
+      "entries": [
+        {
+          "factor": 0.04,
+          "lambda": 0.001477982660533152,
+          "rmseSm": 0.05116350267451506,
+          "peakSm": 0.3467894002029063,
+          "targetMeanSm": 0.3295661466113036,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.03450183525919078
+        },
+        {
+          "factor": 0.01,
+          "lambda": 0.000369495665133288,
+          "rmseSm": 0.047201552275286975,
+          "peakSm": 0.38108148118205565,
+          "targetMeanSm": 0.3509582082883544,
+          "dice": 0,
+          "targetSamples": 2706,
+          "voltageRmseMv": 0.02545266558262385
+        }
+      ]
+    }
+  ]
+}
