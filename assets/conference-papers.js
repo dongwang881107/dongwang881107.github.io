@@ -46,7 +46,7 @@
     return null;
   }
 
-  function paperRow([title, authors, source, abstract, archivalStatus]) {
+  function paperRow([title, authors, source, abstract, archivalStatus], authorCatalog) {
     const row = document.createElement('li');
     const titleNode = element('h3', title);
     titleNode.className = 'conference-paper-title';
@@ -57,13 +57,21 @@
     }
     row.append(titleNode);
 
+    const url = publicUrl(source);
+    const authorUrl = url || authorCatalog;
     if (authors) {
-      const authorLine = element('p', authors);
+      const authorLine = element('p', authorUrl ? '' : authors);
       authorLine.className = 'conference-paper-authors';
+      if (authorUrl) {
+        const authorLink = element('a', authors);
+        authorLink.href = authorUrl;
+        authorLink.title = url ? labels.authorLink : labels.authorCatalogLink;
+        authorLink.setAttribute('data-author-source', url ? 'paper' : 'edition');
+        authorLine.append(authorLink);
+      }
       row.append(authorLine);
     }
 
-    const url = publicUrl(source);
     if (url) {
       const link = element('a', labels.paperLink);
       link.href = url;
@@ -86,7 +94,8 @@
     const last = Math.min(first + pageSize, matches.length);
     const pages = Math.ceil(matches.length / pageSize);
     list.start = first + 1;
-    list.replaceChildren(...matches.slice(first, last).map(paperRow));
+    const authorCatalog = publicUrl(edition.selectedOptions[0]?.dataset.authorCatalog);
+    list.replaceChildren(...matches.slice(first, last).map((paper) => paperRow(paper, authorCatalog)));
     const template = query.value.trim() ? labels.results : labels.resultsAll;
     if (matches.length === 0) status.textContent = labels.empty;
     else if (matches.length === 1) status.textContent = labels.oneResult;

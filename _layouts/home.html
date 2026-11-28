@@ -4,6 +4,8 @@ layout: default
 {% assign copy = site.data.home.zh %}
 {% assign locale_prefix = '' %}
 {% assign appointment = site.data.cv.appointments | first %}
+{% assign home_institution = appointment.institution[page.lang] %}
+{% assign home_school = appointment.unit[page.lang] %}
 {% if page.lang == 'en' %}
   {% assign copy = site.data.home.en %}
   {% assign locale_prefix = '/en' %}
@@ -22,7 +24,10 @@ layout: default
       {% else %}
         <h1 id="profile-name">王冬 <span lang="en">Dong Wang</span></h1>
       {% endif %}
-      <p class="profile-affiliation"><a href="{{ cv_url }}#Employment">{{ appointment.institution[page.lang] | escape }}<br>{{ appointment.unit[page.lang] | escape }}</a></p>
+      <p class="profile-affiliation">
+        {% include entity-link.html text=home_institution %}<br>
+        {% include entity-link.html text=home_school %}
+      </p>
       <p class="profile-field">{{ copy.field | escape }}</p>
     </div>
     <div class="profile-contact">

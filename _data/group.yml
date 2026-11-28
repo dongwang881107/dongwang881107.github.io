@@ -78,7 +78,7 @@ people:
   - name: { zh-CN: 刘继军, en: Jijun Liu }
     lead: true
     role: { zh-CN: 课题组负责人 · 二级教授、博士生导师, en: Group lead · Professor and doctoral supervisor }
-    affiliation: { zh-CN: 东南大学数学学院, en: School of Mathematics, Southeast University }
+    affiliation: { zh-CN: 东南大学数学学院, en: 'School of Mathematics, Southeast University' }
     focus:
       zh-CN: 研究偏微分方程反问题与正则化，涵盖逆散射、介质与医学成像、分数阶扩散及数据同化。获第五届萧树铁应用数学奖，为 2017 年度教育部自然科学二等奖第一完成人。
       en: Researches PDE inverse problems and regularization, including inverse scattering, imaging of media, biomedical imaging, fractional diffusion, and data assimilation. Received the fifth Xiao Shutie Applied Mathematics Award and was the lead recipient of a 2017 Ministry of Education natural sciences second prize.
@@ -86,7 +86,7 @@ people:
     photo: { path: /assets/images/group/jijun-liu.jpg, width: 395, height: 480 }
   - name: { zh-CN: 王海兵, en: Haibing Wang }
     role: { zh-CN: 教授、博士生导师 · 计算数学系主任, en: Professor and doctoral supervisor · Head of Computational Mathematics }
-    affiliation: { zh-CN: 东南大学数学学院, en: School of Mathematics, Southeast University }
+    affiliation: { zh-CN: 东南大学数学学院, en: 'School of Mathematics, Southeast University' }
     focus:
       zh-CN: 2012 年获北海道大学与东南大学理学博士学位。研究偏微分方程反问题及其数值方法，涵盖波动方程源项反演、时域声散射与扩散方程反问题。以第二完成人获 2017 年度教育部自然科学二等奖，2024 年与刘继军合著《反问题的正则化理论和应用》。
       en: Earned doctoral degrees in science from Hokkaido University and Southeast University in 2012. He develops numerical methods for PDE inverse problems in wave source recovery, time-domain acoustic scattering, and diffusion. He was the second-listed contributor on a project that received a natural sciences second prize from China’s Ministry of Education in 2017. He coauthored a monograph on inverse problem regularization with Jijun Liu in 2024.
@@ -95,7 +95,7 @@ people:
     photo: { path: /assets/images/group/haibing-wang.png, width: 308, height: 410 }
   - name: { zh-CN: 钟敏, en: Min Zhong }
     role: { zh-CN: 教授、博士生导师, en: Professor and doctoral supervisor }
-    affiliation: { zh-CN: 东南大学数学学院, en: School of Mathematics, Southeast University }
+    affiliation: { zh-CN: 东南大学数学学院, en: 'School of Mathematics, Southeast University' }
     focus:
       zh-CN: 本科毕业于兰州大学，2014 年获复旦大学理学博士学位，曾赴澳大利亚联邦科学与工业研究组织（CSIRO）联合培养。研究数学物理反问题，发展多尺度反演与 Banach 空间迭代正则化方法，并应用于电阻抗成像和声电层析成像。主持国家自然科学基金面上项目，入选东南大学首批「至善青年学者」。
       en: Earned a bachelor’s degree from Lanzhou University and a Ph.D. from Fudan University in 2014, with part of her doctoral training at Australia’s CSIRO. She develops multiscale inversion and iterative regularization in Banach spaces for inverse problems in mathematical physics, including electrical impedance tomography and acousto-electric tomography. She leads general research projects funded by the National Natural Science Foundation of China and was named to Southeast University’s inaugural cohort of Zhishan Young Scholars.

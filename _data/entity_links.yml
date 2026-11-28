@@ -1,0 +1,191 @@
+# Keep ambiguous names scoped to the pages where their identities can be verified.
+institutions:
+  - names: [南京中医药大学, Nanjing University of Chinese Medicine]
+    url: https://www.njucm.edu.cn/
+    url_en: https://english.njucm.edu.cn/
+  - names: [人工智能与信息技术学院, School of Artificial Intelligence and Information Technology]
+    url: https://xxjs.njucm.edu.cn/
+    url_en: https://english.njucm.edu.cn/2019/0411/c5134a75524/page.htm
+  - names: [东南大学数学学院, 'School of Mathematics, Southeast University', Southeast University’s School of Mathematics]
+    url: https://math.seu.edu.cn/
+  - names: [东南大学, Southeast University]
+    url: https://www.seu.edu.cn/
+    url_en: https://www.seu.edu.cn/english/main.htm
+  - names: [丘成桐中心, 'S. T. Yau Center', 'S.T. Yau Center', Shing-Tung Yau Center]
+    url: https://yauc.seu.edu.cn/27628/list.htm
+  - names: [南京应用数学中心, Nanjing Center for Applied Mathematics]
+    url: https://yauc.seu.edu.cn/2022/0321/c27546a402123/page.htm
+  - names: [江苏国家应用数学中心, Jiangsu National Center of Applied Mathematics]
+    url: https://xxgk.seu.edu.cn/2022/0801/c10804a414987/page.htm
+  - names: [河海大学数学与统计学院, 'School of Mathematics and Statistics, Hohai University']
+    url: https://math.hhu.edu.cn/
+  - names: [河海大学, Hohai University]
+    url: https://www.hhu.edu.cn/
+    url_en: https://en.hhu.edu.cn/
+  - names: [南京理工大学数学与统计学院, 'School of Mathematics and Statistics, Nanjing University of Science and Technology']
+    url: https://zsb.njust.edu.cn/detail?id=860
+  - names: [南京理工大学理学院, 'School of Science, Nanjing University of Science and Technology']
+    url: https://zs.njust.edu.cn/fe/78/c4621a327288/page.htm
+  - names: [南京理工大学, Nanjing University of Science and Technology]
+    url: https://www.njust.edu.cn/
+    url_en: https://english.njust.edu.cn/
+  - names: [东京大学, University of Tokyo]
+    url: https://www.u-tokyo.ac.jp/ja/
+    url_en: https://www.u-tokyo.ac.jp/en/
+  - names: [北海道大学, Hokkaido University]
+    url: https://www.hokudai.ac.jp/
+    url_en: https://www.global.hokudai.ac.jp/
+  - names: [兰州大学, Lanzhou University]
+    url: https://www.lzu.edu.cn/
+    url_en: https://en.lzu.edu.cn/
+  - names: [复旦大学, Fudan University]
+    url: https://www.fudan.edu.cn/
+    url_en: https://www.fudan.edu.cn/en/
+  - names: [范德比尔特大学, Vanderbilt University]
+    url: https://www.vanderbilt.edu/
+  - names: [南京大学, Nanjing University]
+    url: https://www.nju.edu.cn/
+    url_en: https://www.nju.edu.cn/en/
+  - names: [南开大学, Nankai University]
+    url: https://www.nankai.edu.cn/
+    url_en: https://en.nankai.edu.cn/
+  - names: [南京鼓楼医院, Nanjing Drum Tower Hospital]
+    url: https://med.nju.edu.cn/10655/list7.htm
+  - names: [江苏省应用数学科学研究中心, Jiangsu Applied Mathematics Research Center, Jiangsu Provincial Scientific Research Center of Applied Mathematics]
+    url: https://jsamath.seu.edu.cn/zxjj/list.htm
+  - names: [澳大利亚联邦科学与工业研究组织, CSIRO]
+    url: https://www.csiro.au/
+  - names: [中国工业与应用数学学会, Chinese Society for Industrial and Applied Mathematics, China Society for Industrial and Applied Mathematics, CSIAM]
+    url: https://www.csiam.org.cn/
+    url_en: https://en.csiam.org.cn/
+  - names: [国家自然科学基金委员会, 国家自然科学基金, National Natural Science Foundation of China, NSFC]
+    url: https://www.nsfc.gov.cn/
+    url_en: https://www.nsfc.gov.cn/english/site_1/index.html
+  - names: [国家留学基金委, 中国留学基金委, China Scholarship Council]
+    url: https://www.csc.edu.cn/
+  - names: [中国计算机学会, China Computer Federation, CCF]
+    url: https://www.ccf.org.cn/
+  - names: [中国科学院, Chinese Academy of Sciences]
+    url: https://www.cas.cn/
+    url_en: https://english.cas.cn/
+  - names: [教育部, Ministry of Education]
+    url: https://www.moe.gov.cn/
+    url_en: https://en.moe.gov.cn/
+  - names: [科技部, Ministry of Science and Technology]
+    url: https://www.most.gov.cn/
+    url_en: https://en.most.gov.cn/
+  - names: [国家重点研发计划, National Key Research and Development Program]
+    url: https://service.most.gov.cn/xmtj/index.html
+  - names: [清华三亚国际数学论坛, Tsinghua Sanya International Mathematics Forum, TSIMF]
+    url: https://tsimf.tsinghua.edu.cn/about_tsimf/introduction/profile.htm
+  - names: [ISMRM, International Society for Magnetic Resonance in Medicine]
+    url: https://www.ismrm.org/
+
+people:
+  - names: [王冬, Dong Wang]
+    url: https://orcid.org/0000-0002-3606-5514
+  - names: [刘继军, Jijun Liu]
+    url: https://math.seu.edu.cn/_s256/ljj/list.psp
+  - names: [王海兵, Haibing Wang]
+    url: https://math.seu.edu.cn/whb/list.htm
+    url_en: https://math.seu.edu.cn/whb_en/list.psp
+  - names: [钟敏, Min Zhong]
+    url: https://math.seu.edu.cn/_s256/zm/list.psp
+  - names: [张嫱, Qiang Zhang]
+    url: https://doi.org/10.3934/ipi.2024008
+    source: paper
+  - names: [贵鹿颖, Luying Gui]
+    url: https://orcid.org/0000-0003-2349-7972
+  - names: [王丽艳, Liyan Wang]
+    url: https://math.seu.edu.cn/wly/list.htm
+  - names: [丘成桐, Shing-Tung Yau]
+    url: https://www.shawprize.org/zh/prizes-laureates/mathematical-sciences/2023/laureates-profile/shing-tung-yau
+    url_en: 'https://academicians.sinica.edu.tw/index.php?_lang=en&id=164&r=academician-n%2Fshow'
+  - names: [曹婉容, Wanrong Cao]
+    url: https://math.seu.edu.cn/_s256/cwr/list.psp
+  - names: [闫亮, Liang Yan]
+    url: https://math.seu.edu.cn/_s256/yl/list.psp
+  - names: [杨明, Ming Yang]
+    url: https://math.seu.edu.cn/ym/list.htm
+  - names: [杨孝平, Xiaoping Yang]
+    url: https://teacher.njust.edu.cn/lxy/yxp/list.htm
+  - names: [Akram Aldroubi]
+    url: https://math.vanderbilt.edu/aldroua/
+  - names: [David Smith, David S. Smith, David S Smith]
+    url: https://davidssmith.github.io/about/
+  - names: [秦厚荣, Hourong Qin]
+    url: https://math.nju.edu.cn/jzyg/apypl/20240321/i261814.html
+  - names: [Lori R. Arlinghaus]
+    url: https://www.vumc.org/vuiis/person/lori-arlinghaus-davis
+  - names: [Thomas E. Yankeelov]
+    url: https://www.oden.utexas.edu/people/directory/tom---yankeelov/
+  - names: [Jason Ostenson]
+    url: https://rad.uw.edu/people/ostenj
+  - names: [Bibo Lu]
+    url: https://dblp.org/pid/70/7486.html
+  - names: [Hairong Liu]
+    url: https://yauc.seu.edu.cn/2025/0508/c27831a527152/page.htm
+  - names: [Kai Zhu]
+    url: https://arxiv.org/abs/2608.25837v1
+    source: paper
+  - names: [Jinchao Pan]
+    url: https://doi.org/10.1137/24M1687066
+    source: paper
+  - names: [Shutong Hou]
+    url: https://doi.org/10.1137/24M1714873
+    source: paper
+
+# Short author names are only linked within the corresponding article.
+paper_authors:
+  10.1137/25M1762774:
+    - names: [Barbara Palumbo, Palumbo]
+      url: https://orcid.org/0009-0002-6039-8308
+    - names: [Paolo Massa, Massa]
+      url: https://orcid.org/0000-0002-0993-1974
+    - names: [Federico Benvenuto, Benvenuto]
+      url: https://orcid.org/0000-0002-4776-0256
+  10.48550/arXiv.2507.14760:
+    - names: [Cassandra Tong Ye, Shamus Li, Tyler King, Kristina Monakhova, Monakhova]
+  10.1038/s41592-026-03345-x:
+    - names: [Aaron T. Kuan, Kuan]
+      url: https://orcid.org/0000-0002-1908-7949
+    - names: [Sébastien Phan, Phan]
+  10.1088/1361-6420/aebb2c:
+    - names: [Miriam Löcke, Ahmed Attia, Dariusz Uciński, Cristóbal Bertoglio, Löcke]
+      url: https://arxiv.org/abs/2512.06712v1
+      source: paper
+  10.1038/s41592-026-03314-4:
+    - names: [Nabil Haidour, Haidour]
+  10.1016/j.aicoj.2026.100210:
+    - names: [Vincent Joussellin, Joussellin]
+  10.1186/s43074-026-00297-5:
+    - names: [Mingyu Tian, Haoyu Gong, Tian, Gong]
+  10.1038/s41746-026-03462-z:
+    - names: [Yingpeng Xie, Xinyu Zhao, Zhenquan Wu, Xie, Zhao, Wu]
+  10.1088/1361-6420/aec045:
+    - names: [Xiang Cao, Qiaoqiao Ding, Xinliang Liu, Lei Zhang, Xiaoqun Zhang, Cao]
+      url: https://arxiv.org/abs/2507.16344v2
+      source: paper
+
+knowledge_eit:
+  - names: [Kolehmainen, Ehrhardt, Arridge]
+    url: https://doi.org/10.3934/ipi.2019015
+    source: paper
+  - names: [Wang]
+    url: https://doi.org/10.1016/j.neunet.2025.107419
+    source: paper
+  - names: [Asfaw, Adler]
+    url: https://doi.org/10.1088/0967-3334/26/2/017
+    source: paper
+  - names: [Harrach]
+    url: https://doi.org/10.1088/0266-5611/31/11/115008
+    source: paper
+  - names: [Denker]
+    url: https://doi.org/10.1016/bs.hna.2025.09.003
+    source: paper
+  - names: [Mohammadi Masiri, Masiri]
+    url: https://doi.org/10.1186/s13677-026-01000-6
+    source: paper
+  - names: [Hong]
+    url: https://doi.org/10.1002/mp.70774
+    source: paper

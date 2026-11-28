@@ -1,0 +1,23 @@
+{%- assign entity_records = site.data.entity_links.institutions -%}
+{%- if include.kind == 'person' -%}{%- assign entity_records = site.data.entity_links.people -%}{%- endif -%}
+{%- assign entity_url = include.url -%}
+{%- assign entity_source = nil -%}
+{%- unless entity_url -%}
+  {%- for record in entity_records -%}
+    {%- if record.names contains include.text -%}
+      {%- assign entity_url = record.url -%}
+      {%- assign entity_source = record.source -%}
+      {%- if page.lang == 'en' -%}{%- assign entity_url = record.url_en | default: entity_url -%}{%- endif -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+{%- if entity_url == nil and include.fallback -%}
+  {%- assign entity_url = include.fallback -%}
+  {%- assign entity_source = 'paper' -%}
+{%- endif -%}
+{%- if entity_url -%}
+  <a href="{{ entity_url | escape }}"{% if entity_source == 'paper' %} data-author-source="paper" title="{% if page.lang == 'en' %}Author information in the paper{% else %}在论文原文中查看作者信息{% endif %}"{% endif %}>{{ include.text | escape }}</a>
+{%- else -%}
+  {{- include.text | escape -}}
+{%- endif -%}

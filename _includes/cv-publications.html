@@ -1,7 +1,22 @@
 <ol class="cv-publication-list">
   {% for item in include.items %}
     <li class="cv-citation">
-      <span lang="en">{{ item.citation }}</span>
+      <span lang="en">
+        {%- if item.authors -%}
+          {%- assign author_source = item.paper | default: item.abstract -%}
+          {%- for author in item.authors -%}
+            {%- unless forloop.first -%}
+              {%- if forloop.last -%}{{ ', and ' }}{%- else -%}{{ ', ' }}{%- endif -%}
+            {%- endunless -%}
+            {%- if author.highlight -%}<strong>{%- endif -%}
+            {%- include entity-link.html text=author.name kind='person' url=author.url fallback=author_source -%}
+            {%- if author.corresponding -%}*{%- endif -%}
+            {%- if author.highlight -%}</strong>{%- endif -%}
+          {%- endfor -%}
+          {{- '. ' -}}
+        {%- endif -%}
+        {{- item.citation -}}
+      </span>
       {% if item.paper or item.abstract or item.code or item.supplement %}
         <span class="cv-citation-links">
           {% if item.paper %}<a href="{{ item.paper | escape }}">{% if include.english %}Paper{% else %}论文{% endif %}</a>{% endif %}

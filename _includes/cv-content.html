@@ -33,11 +33,13 @@
         {% when 'Employment' %}
           <ul class="cv-records" role="list">
             {% for item in cv.appointments %}
+              {% assign institution_name = item.institution[cv_lang] %}
+              {% assign unit_name = item.unit[cv_lang] %}
               <li class="cv-record">
                 <div class="cv-record-body">
-                  <strong>{{ item.institution[cv_lang] | escape }}</strong>
+                  <strong>{% include entity-link.html text=institution_name %}</strong>
                   {% if item.role %}<div>{{ item.role[cv_lang] | escape }}</div>{% endif %}
-                  {% if item.unit %}<div>{{ item.unit[cv_lang] | escape }}</div>{% endif %}
+                  {% if item.unit %}<div>{% include entity-link.html text=unit_name %}</div>{% endif %}
                 </div>
                 <span class="cv-record-date muted">{{ item.dates[cv_lang] | escape }}</span>
               </li>

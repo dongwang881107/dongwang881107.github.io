@@ -8,7 +8,7 @@ layout: default
   {% assign article_parent_url = article_parent_url | prepend: '/en' %}
   {% assign article_parent_label = section_link.label_en %}
 {% endif %}
-<article class="article-page">
+<article class="article-page"{% if page.paper.doi and page.paper.url %} data-entity-paper="{{ page.paper.doi | escape }}" data-entity-paper-url="{{ page.paper.url | escape }}"{% endif %}>
   <header class="page-header">
     {% if page.parent_url or section_link %}
       <p class="breadcrumbs"><a href="{{ page.parent_url | default: article_parent_url | relative_url }}">{{ page.parent_label | default: article_parent_label | escape }}</a></p>

@@ -83,6 +83,8 @@ zh-CN:
         next: 下一页
         retry: 重新加载
         paper_link: 论文来源
+        author_link: 查看论文来源中的作者署名
+        author_catalog_link: 查看会议日程或录用目录中的作者署名
         abstract: 摘要
         retracted: 已撤稿
         nonresearch: 非研究材料
@@ -190,6 +192,8 @@ en:
         next: Next
         retry: Retry loading
         paper_link: Paper source
+        author_link: View author credits in the paper source
+        author_catalog_link: View author credits in the conference programme or accepted-paper catalogue
         abstract: Abstract
         retracted: Retracted
         nonresearch: Non-research material

@@ -1,5 +1,7 @@
 {% assign publications = site.data.group_publications %}
 {% assign publication_copy = include.copy %}
+{% assign author_source_label = '查看出版记录中的署名' %}
+{% if page.lang == 'en' %}{% assign author_source_label = 'View credits in the publication record' %}{% endif %}
 {% if publications.size > 0 %}
   {% assign publication_years = publications | group_by: 'year' | sort: 'name' | reverse %}
   <section class="group-publications" id="publications" aria-labelledby="group-publications-heading">
@@ -22,7 +24,13 @@
               </p>
               <p class="group-publication-meta">
                 {% if publication.editors %}{{ publication_copy.publication_editors | escape }} · {% endif %}
-                <span lang="{{ publication.language | escape }}">{{ publication.creators | join: ', ' | escape }}</span>
+                <span lang="{{ publication.language | escape }}">
+                  {%- if publication.url and publication.creators.size > 0 -%}
+                    <a href="{{ publication.url | escape }}" data-author-source title="{{ author_source_label | escape }}">{{ publication.creators | join: ', ' | escape }}</a>
+                  {%- else -%}
+                    {{- publication.creators | join: ', ' | escape -}}
+                  {%- endif -%}
+                </span>
               </p>
               <p class="group-publication-meta">
                 {% if publication_copy.publication_types[publication.kind] %}{{ publication_copy.publication_types[publication.kind] | escape }} · {% endif %}
@@ -33,7 +41,13 @@
                 <p class="group-publication-meta">
                   {{ publication_copy.publication_chapter | escape }} ·
                   <a href="{{ publication.chapter.url | escape }}" lang="{{ publication.language | escape }}">{{ publication.chapter.title | escape }}</a>
-                  <span lang="{{ publication.language | escape }}">({{ publication.chapter.creators | join: ', ' | escape }})</span>
+                  <span lang="{{ publication.language | escape }}">(
+                    {%- if publication.chapter.url and publication.chapter.creators.size > 0 -%}
+                      <a href="{{ publication.chapter.url | escape }}" data-author-source title="{{ author_source_label | escape }}">{{ publication.chapter.creators | join: ', ' | escape }}</a>
+                    {%- else -%}
+                      {{- publication.chapter.creators | join: ', ' | escape -}}
+                    {%- endif -%}
+                  )</span>
                 </p>
               {% endif %}
             </li>

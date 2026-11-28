@@ -1,6 +1,8 @@
 {% assign group = site.data.group %}
 {% assign copy = group.copy[page.lang] %}
 {% assign current_appointment = site.data.cv.appointments | first %}
+{% assign current_school = current_appointment.unit[page.lang] %}
+{% assign current_institution = current_appointment.institution[page.lang] %}
 {% assign prefix = '' %}
 {% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
 {% assign research_url = '/group/research/' | prepend: prefix | relative_url %}
@@ -60,16 +62,18 @@
   <p class="group-section-intro muted">{{ copy.team_context | escape }} <a href="{{ group.team_source | escape }}">{{ copy.team_source | escape }}</a></p>
   <ul class="group-team" role="list">
     {% for person in group.people %}
+      {% assign person_name = person.name[page.lang] %}
+      {% assign person_affiliation = person.affiliation[page.lang] %}
       <li class="group-person{% if person.lead %} group-person-lead{% endif %}">
         {% if person.photo %}
           <img src="{{ person.photo.path | relative_url }}" width="{{ person.photo.width }}" height="{{ person.photo.height }}" alt="" loading="lazy" decoding="async">
         {% endif %}
         <div>
-          <h3>{{ person.name[page.lang] | escape }}</h3>
+          <h3>{% include entity-link.html text=person_name kind='person' %}</h3>
           {% if person.current_appointment %}
-            <p class="muted">{{ current_appointment.role[page.lang] | escape }} · {% if page.lang == 'en' %}{{ current_appointment.unit.en | escape }}, {{ current_appointment.institution.en | escape }}{% else %}{{ current_appointment.institution[page.lang] | escape }}{{ current_appointment.unit[page.lang] | escape }}{% endif %}</p>
+            <p class="muted">{{ current_appointment.role[page.lang] | escape }} · {% if page.lang == 'en' %}{% include entity-link.html text=current_school %}, {% include entity-link.html text=current_institution %}{% else %}{% include entity-link.html text=current_institution %}{% include entity-link.html text=current_school %}{% endif %}</p>
           {% else %}
-            <p class="muted">{{ person.role[page.lang] | escape }}{% if person.affiliation[page.lang] %} · {{ person.affiliation[page.lang] | escape }}{% endif %}</p>
+            <p class="muted">{{ person.role[page.lang] | escape }}{% if person_affiliation %} · {% include entity-link.html text=person_affiliation %}{% endif %}</p>
           {% endif %}
           {% if person.research[page.lang] %}<p class="group-person-research"><strong>{{ copy.research | escape }}</strong> {{ person.research[page.lang] | escape }}</p>{% endif %}
           {% if person.focus[page.lang] %}<p>{{ person.focus[page.lang] | escape }}</p>{% endif %}

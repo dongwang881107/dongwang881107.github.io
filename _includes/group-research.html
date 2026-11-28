@@ -91,7 +91,23 @@
       <li>
         <p class="group-output-meta muted">{{ output.year }} · {{ copy.output_types[output.kind] | escape }}</p>
         <h4>{{ output.title[page.lang] | escape }}</h4>
-        {% if output.credit %}<p class="muted" lang="en">{{ output.credit | escape }}</p>{% endif %}
+        {% if output.credit %}
+          {% assign credit_parts = output.credit | split: ' · ' %}
+          {% assign credit_names = credit_parts | first %}
+          {% assign credit_context = credit_parts | slice: 1, credit_parts.size | join: ' · ' %}
+          {% assign credit_source = output.url %}
+          {% if credit_source == nil and output.path %}
+            {% assign credit_source = output.path | prepend: prefix | relative_url %}
+          {% endif %}
+          <p class="muted" lang="en">
+            {%- if credit_source -%}
+              <a href="{{ credit_source | escape }}" data-author-source title="{% if page.lang == 'en' %}View the source record for these credits{% else %}查看署名来源{% endif %}">{{ credit_names | escape }}</a>
+            {%- else -%}
+              {{- credit_names | escape -}}
+            {%- endif -%}
+            {%- if credit_context != '' %} · {{ credit_context | escape }}{% endif -%}
+          </p>
+        {% endif %}
         <p>{{ output.description[page.lang] | escape }}</p>
         <div class="group-links">
           {% if output.url %}<a href="{{ output.url | escape }}">{{ copy.output_source[output.kind] | escape }}</a>{% endif %}

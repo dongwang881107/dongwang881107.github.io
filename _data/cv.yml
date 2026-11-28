@@ -37,8 +37,8 @@ appointments:
   - institution: { zh-CN: 东南大学, en: Southeast University }
     role: { zh-CN: 至善博士后（出站考核优秀）, en: Zhishan Postdoctoral Fellow (rated excellent on completion) }
     unit:
-      zh-CN: 数学学院、丘成桐中心，合作导师刘继军教授
-      en: School of Mathematics and S.T. Yau Center. Supervisor Prof. Jijun Liu.
+      zh-CN: 东南大学数学学院、丘成桐中心，合作导师刘继军教授
+      en: School of Mathematics, Southeast University, and S. T. Yau Center. Supervisor Prof. Jijun Liu.
     dates: { zh-CN: 2020.08–2023.07, en: August 2020–July 2023 }
   - institution: { zh-CN: 南京应用数学中心, en: Nanjing Center for Applied Mathematics }
     role: { zh-CN: 兼职博士后, en: Part-time Postdoctoral Fellow }
@@ -120,51 +120,123 @@ projects:
       en: Doctoral research · January 2014–December 2019
 publications:
   journals:
-    - citation: >-
-        Yanan Gu, Chenchen Liu, Qing Li, Yingxu Qiao, Fenglu Zhu, and <strong>Dong Wang*</strong>. BRFNet: Bandwise Rectangle Attention Fusion Network for Image Dehazing. <cite>Circuits, Systems, and Signal Processing</cite>, 2026, 45, 6753–6777.
+    - authors:
+        - { name: "Yanan Gu" }
+        - { name: "Chenchen Liu" }
+        - { name: "Qing Li" }
+        - { name: "Yingxu Qiao" }
+        - { name: "Fenglu Zhu" }
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+      citation: >-
+        BRFNet: Bandwise Rectangle Attention Fusion Network for Image Dehazing. <cite>Circuits, Systems, and Signal Processing</cite>, 2026, 45, 6753–6777.
       paper: https://doi.org/10.1007/s00034-026-03504-7
-    - citation: >-
-        Yiming Gao, Luying Gui, and <strong>Dong Wang*</strong>. Spatially adaptive oscillation total generalized variation for image restoration with structured textures. <cite>Applied Mathematical Modelling</cite>, 2025, 138, 115784.
+    - authors:
+        - { name: "Yiming Gao" }
+        - { name: "Luying Gui" }
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+      citation: >-
+        Spatially adaptive oscillation total generalized variation for image restoration with structured textures. <cite>Applied Mathematical Modelling</cite>, 2025, 138, 115784.
       paper: https://doi.org/10.1016/j.apm.2024.115784
-    - citation: >-
-        Jing Chen, Xin Fan, Qiao-Liang Chen, Wei Ren, Qi Li, <strong>Dong Wang*</strong>, and Jian He*. Research status and progress of deep learning in automatic esophageal cancer detection. <cite>World Journal of Gastrointestinal Oncology</cite>, 2025, 17(5), 104410.
+    - authors:
+        - { name: "Jing Chen" }
+        - { name: "Xin Fan", url: 'https://orcid.org/0000-0002-9825-7909' }
+        - { name: "Qiao-Liang Chen" }
+        - { name: "Wei Ren" }
+        - { name: "Qi Li", url: 'https://orcid.org/0000-0003-2087-3610' }
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+        - { name: "Jian He", corresponding: true, url: 'https://orcid.org/0000-0001-8140-4610' }
+      citation: >-
+        Research status and progress of deep learning in automatic esophageal cancer detection. <cite>World Journal of Gastrointestinal Oncology</cite>, 2025, 17(5), 104410.
       paper: https://doi.org/10.4251/wjgo.v17.i5.104410
-    - citation: >-
-        Heming Chen, <strong>Dong Wang</strong>, Jiayi Li, Qingqiang Yao, Nicola Pugno, Zhiyong Li, and Qiang Chen*. A simple projection method to correlate the principal mechanical direction with the principal microstructural direction of human osteoporotic femoral heads. <cite>Medical &amp; Biological Engineering &amp; Computing</cite>, 2024.
+    - authors:
+        - { name: "Heming Chen" }
+        - { name: "Dong Wang", highlight: true }
+        - { name: "Jiayi Li" }
+        - { name: "Qingqiang Yao" }
+        - { name: "Nicola Pugno", url: 'https://pugno.dicam.unitn.it/' }
+        - { name: "Zhiyong Li", url: 'https://www.qut.edu.au/about/our-people/academic-profiles/zhiyong.li' }
+        - { name: "Qiang Chen", corresponding: true, url: 'https://bme.seu.edu.cn/cq/main.htm' }
+      citation: >-
+        A simple projection method to correlate the principal mechanical direction with the principal microstructural direction of human osteoporotic femoral heads. <cite>Medical &amp; Biological Engineering &amp; Computing</cite>, 2024.
       paper: https://doi.org/10.1007/s11517-024-03162-4
-    - citation: >-
-        Yanan Gu, Yiming Gao, <strong>Dong Wang</strong>, Chunyang Wang, and Bibo Lu*. Low-Light Image Deraining Based on Higher Order Variational Model. <cite>Circuits, Systems, and Signal Processing</cite>, 2024, 43, 7714–7728.
+    - authors:
+        - { name: "Yanan Gu" }
+        - { name: "Yiming Gao" }
+        - { name: "Dong Wang", highlight: true }
+        - { name: "Chunyang Wang" }
+        - { name: "Bibo Lu", corresponding: true }
+      citation: >-
+        Low-Light Image Deraining Based on Higher Order Variational Model. <cite>Circuits, Systems, and Signal Processing</cite>, 2024, 43, 7714–7728.
       paper: https://doi.org/10.1007/s00034-024-02762-7
-    - citation: >-
-        Weijia Hou, Liwen Zou, and <strong>Dong Wang*</strong>. Tumor Segmentation in Intraoperative Fluorescence Images Based on Transfer Learning and Convolutional Neural Networks. <cite>Surgical Innovation</cite>, 2024, 31(3), 291–306.
+    - authors:
+        - { name: "Weijia Hou", url: 'https://orcid.org/0009-0001-4016-9420' }
+        - { name: "Liwen Zou" }
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+      citation: >-
+        Tumor Segmentation in Intraoperative Fluorescence Images Based on Transfer Learning and Convolutional Neural Networks. <cite>Surgical Innovation</cite>, 2024, 31(3), 291–306.
       paper: https://doi.org/10.1177/15533506241246576
-    - citation: >-
-        <strong>Dong Wang</strong>, Chong Jiang, Yue Teng, Hourong Qin, Jijun Liu, and Xiaoping Yang*. M<sup>3</sup>S-Net: Multi-Modality Multi-Branch Multi-Self-Attention Network with Structure-Promoting Loss for Low-Dose PET/CT Reconstruction. <cite>Physics in Medicine &amp; Biology</cite>, 2024, 69, 025001.
+    - authors:
+        - { name: "Dong Wang", highlight: true }
+        - { name: "Chong Jiang" }
+        - { name: "Yue Teng" }
+        - { name: "Hourong Qin" }
+        - { name: "Jijun Liu" }
+        - { name: "Xiaoping Yang", corresponding: true }
+      citation: >-
+        M<sup>3</sup>S-Net: Multi-Modality Multi-Branch Multi-Self-Attention Network with Structure-Promoting Loss for Low-Dose PET/CT Reconstruction. <cite>Physics in Medicine &amp; Biology</cite>, 2024, 69, 025001.
       paper: https://doi.org/10.1088/1361-6560/ad14c5
       code: https://github.com/dongwang881107/DeepPETCT
-    - citation: >-
-        Yanan Gu, Ruyi Cao, <strong>Dong Wang</strong>, and Bibo Lu*. CMP-UNet: A Retinal Vessel Segmentation Network Based on Multi-Scale Feature Fusion. <cite>Electronics</cite>, 2023, 12(23), 4743.
+    - authors:
+        - { name: "Yanan Gu" }
+        - { name: "Ruyi Cao" }
+        - { name: "Dong Wang", highlight: true }
+        - { name: "Bibo Lu", corresponding: true }
+      citation: >-
+        CMP-UNet: A Retinal Vessel Segmentation Network Based on Multi-Scale Feature Fusion. <cite>Electronics</cite>, 2023, 12(23), 4743.
       paper: https://doi.org/10.3390/electronics12234743
-    - citation: >-
-        Yanan Gu, Yiming Gao, Hairong Liu, and <strong>Dong Wang*</strong>. Multi-Directional Rain Streak Removal Based on Infimal Convolution of Oscillation TGV. <cite>Neurocomputing</cite>, 2022, 486, 61–76.
+    - authors:
+        - { name: "Yanan Gu" }
+        - { name: "Yiming Gao" }
+        - { name: "Hairong Liu" }
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+      citation: >-
+        Multi-Directional Rain Streak Removal Based on Infimal Convolution of Oscillation TGV. <cite>Neurocomputing</cite>, 2022, 486, 61–76.
       paper: https://doi.org/10.1016/j.neucom.2022.02.059
       code: https://github.com/dongwang881107/ICTGV_deraining
-    - citation: >-
-        <strong>Dong Wang</strong>, David S. Smith, and Xiaoping Yang*. Dynamic MR Image Reconstruction using TGV and Low-Rank Decomposition. <cite>Magnetic Resonance in Medicine</cite>, 2020, 83(6), 2064–2076.
+    - authors:
+        - { name: "Dong Wang", highlight: true }
+        - { name: "David S. Smith" }
+        - { name: "Xiaoping Yang", corresponding: true }
+      citation: >-
+        Dynamic MR Image Reconstruction using TGV and Low-Rank Decomposition. <cite>Magnetic Resonance in Medicine</cite>, 2020, 83(6), 2064–2076.
       paper: https://doi.org/10.1002/mrm.28064
       code: https://github.com/dongwang881107/tgvnn
       supplement: https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Fmrm.28064&file=mrm28064-sup-0001-FigS1-S2.pdf
-    - citation: >-
-        <strong>Dong Wang*</strong>, Jason Ostenson, and David S. Smith. snapMRF: GPU-Accelerated Magnetic Resonance Fingerprinting Dictionary Generation and Matching using Extended Phase Graphs. <cite>Magnetic Resonance Imaging</cite>, 2020, 66, 248–256.
+    - authors:
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+        - { name: "Jason Ostenson" }
+        - { name: "David S. Smith" }
+      citation: >-
+        snapMRF: GPU-Accelerated Magnetic Resonance Fingerprinting Dictionary Generation and Matching using Extended Phase Graphs. <cite>Magnetic Resonance Imaging</cite>, 2020, 66, 248–256.
       paper: https://doi.org/10.1016/j.mri.2019.11.015
       code: https://github.com/dongwang881107/snapMRF
-    - citation: >-
-        <strong>Dong Wang*</strong>, Lori R. Arlinghaus, Thomas E. Yankeelov, and David S. Smith. Quantitative Evaluation of Temporal Regularizers in Compressed Sensing Dynamic Contrast Enhanced MRI of the Breast. <cite>International Journal of Biomedical Imaging</cite>, 2017, 1–11.
+    - authors:
+        - { name: "Dong Wang", highlight: true, corresponding: true }
+        - { name: "Lori R. Arlinghaus" }
+        - { name: "Thomas E. Yankeelov" }
+        - { name: "David S. Smith" }
+      citation: >-
+        Quantitative Evaluation of Temporal Regularizers in Compressed Sensing Dynamic Contrast Enhanced MRI of the Breast. <cite>International Journal of Biomedical Imaging</cite>, 2017, 1–11.
       paper: https://doi.org/10.1155/2017/7835749
       code: https://github.com/dongwang881107/qetsr
   conferences:
-    - citation: >-
-        <strong>Dong Wang</strong>, Lori R. Arlinghaus, Thomas E. Yankeelov, and David S. Smith. Quantitative Evaluation of Temporal Sparse Regularizers for Compressed Sensing Breast DCE-MRI. <cite>Proceedings of the 25th Annual Meeting of ISMRM</cite>, Honolulu, 2017.
+    - authors:
+        - { name: "Dong Wang", highlight: true }
+        - { name: "Lori R. Arlinghaus" }
+        - { name: "Thomas E. Yankeelov" }
+        - { name: "David S. Smith" }
+      citation: >-
+        Quantitative Evaluation of Temporal Sparse Regularizers for Compressed Sensing Breast DCE-MRI. <cite>Proceedings of the 25th Annual Meeting of ISMRM</cite>, Honolulu, 2017.
       abstract: https://ismrm.gitlab.io/2017/1428.html
 patents:
   - title:

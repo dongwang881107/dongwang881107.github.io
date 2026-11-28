@@ -11,6 +11,8 @@
   data-empty="{{ papers_copy.empty | escape }}"
   data-page="{{ papers_copy.page | escape }}"
   data-paper-link="{{ papers_copy.paper_link | escape }}"
+  data-author-link="{{ papers_copy.author_link | escape }}"
+  data-author-catalog-link="{{ papers_copy.author_catalog_link | escape }}"
   data-abstract-label="{{ papers_copy.abstract | escape }}"
   data-retracted="{{ papers_copy.retracted | escape }}"
   data-nonresearch="{{ papers_copy.nonresearch | escape }}"
@@ -27,7 +29,11 @@
         {% for group in include.groups %}
           <optgroup label="{{ group.name | escape }}">
             {% for edition in group.items %}
-              <option value="{{ edition.id | escape }}">{{ edition.series | escape }} {{ edition.year | escape }}</option>
+              {% assign author_catalog = edition.sources | where: 'kind', 'program' | first %}
+              {% unless author_catalog %}
+                {% assign author_catalog = edition.sources | where: 'kind', 'catalog' | first %}
+              {% endunless %}
+              <option value="{{ edition.id | escape }}"{% if author_catalog.url %} data-author-catalog="{{ author_catalog.url | escape }}"{% endif %}>{{ edition.series | escape }} {{ edition.year | escape }}</option>
             {% endfor %}
           </optgroup>
         {% endfor %}
@@ -47,4 +53,4 @@
   <noscript><p>{{ papers_copy.no_script | escape }} <a href="#conference-catalog">{{ papers_copy.edition_sources | escape }}</a></p></noscript>
   {% include conference-top-link.html label=include.top_label return_label=papers_copy.edition_sources %}
 </section>
-<script src="{{ '/assets/conference-papers.js?v=2' | relative_url }}" defer></script>
+<script src="{{ '/assets/conference-papers.js?v=3' | relative_url }}" defer></script>

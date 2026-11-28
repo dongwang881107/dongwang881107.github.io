@@ -53,7 +53,7 @@
       </div>
     </div>
   </header>
-  <main id="main-content" class="site-width{% if page.section == 'home' %} home{% else %} interior{% endif %}">
+  <main id="main-content" class="site-width{% if page.section == 'home' %} home{% else %} interior{% endif %}" data-entity-section="{{ page.section | escape }}" data-entity-path="{{ page.url | escape }}">
     {{ content }}
   </main>
   <footer class="site-footer">
@@ -66,6 +66,8 @@
       </div>
     </div>
   </footer>
+  <script id="entity-link-data" type="application/json">{{ site.data.entity_links | jsonify }}</script>
+  <script src="{{ '/assets/entity-links.js' | relative_url }}" defer></script>
   {% if page.section == 'home' %}<script src="{{ '/assets/legacy-links.js' | relative_url }}" defer></script>{% endif %}
 </body>
 </html>
