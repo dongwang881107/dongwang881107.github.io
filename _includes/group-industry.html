@@ -13,6 +13,8 @@
   <p class="group-section-intro">{{ industry.intro[page.lang] | escape }}</p>
   <ol class="group-industry-events" role="list">
     {% for event in industry.events %}
+      {% assign images = event.images %}
+      {% if event.image and images == nil %}{% assign images = '' | split: '' | push: event.image %}{% endif %}
       <li>
         <article class="group-industry-event">
           <div>
@@ -24,18 +26,22 @@
               <p class="group-links"><a href="{{ event.source | escape }}">{{ event_source_label | escape }}</a></p>
             {% endif %}
           </div>
-          {% if event.image or event.video %}
+          {% if images or event.video %}
             <div class="group-industry-media">
-              {% if event.image %}
-                <figure>
-                  <img src="{{ event.image.path | relative_url }}" width="{{ event.image.width }}" height="{{ event.image.height }}" alt="{{ event.image.alt[page.lang] | escape }}" loading="lazy" decoding="async">
-                  <figcaption>{{ event.image.caption[page.lang] | escape }}</figcaption>
-                </figure>
+              {% if images.size > 0 %}
+                <div class="group-industry-gallery">
+                  {% for photo in images %}
+                    <figure{% if photo.height > photo.width %} class="group-portrait"{% endif %}>
+                      <a href="{{ photo.path | relative_url }}"><img src="{{ photo.path | relative_url }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt[page.lang] | escape }}" loading="lazy" decoding="async"></a>
+                      <figcaption>{{ photo.caption[page.lang] | escape }}</figcaption>
+                    </figure>
+                  {% endfor %}
+                </div>
               {% endif %}
               {% if event.video %}
-                {% if event.image %}
+                {% if images.size > 0 %}
                   <details>
-                    <summary>{{ industry.show_demo[page.lang] | escape }}</summary>
+                    <summary>{{ event.video.label[page.lang] | default: industry.show_demo[page.lang] | escape }}</summary>
                 {% endif %}
                 <figure>
                   <video controls playsinline preload="none" poster="{{ event.video.poster | relative_url }}" width="{{ event.video.width }}" height="{{ event.video.height }}" aria-label="{{ event.video.alt[page.lang] | escape }}">
@@ -47,7 +53,7 @@
                   </video>
                   <figcaption>{{ event.video.caption[page.lang] | escape }}</figcaption>
                 </figure>
-                {% if event.image %}</details>{% endif %}
+                {% if images.size > 0 %}</details>{% endif %}
               {% endif %}
             </div>
           {% endif %}

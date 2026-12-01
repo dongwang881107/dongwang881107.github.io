@@ -72,6 +72,16 @@ industry:
       source_label:
         zh-CN: 查看上位机与访问入口
         en: View the host software and access link
+      image:
+        path: /assets/images/group/mipp-eit-interface.webp
+        width: 1898
+        height: 1025
+        alt:
+          zh-CN: MIPP EIT 界面上方并列显示参考波形与实时波形，下方显示有限元网格、水槽目标的重建结果和对象照片。
+          en: The MIPP EIT interface shows reference and live waveforms above the finite-element mesh and reconstruction, with a photo of the tank on the right.
+        caption:
+          zh-CN: MIPP EIT 上位机使用 Sciospec 演示数据展示波形、16 电极网格和重建结果。
+          en: MIPP EIT displaying waveforms, a 16-electrode mesh and a reconstruction from the Sciospec demo.
     - date: 2026-11-09
       kind: { zh-CN: 路演筹备, en: Pitch preparation }
       title:
@@ -80,16 +90,25 @@ industry:
       summary:
         zh-CN: 11 月整理项目商业计划书和逐页讲稿，围绕 EIT 原型、测量与重建流程，以及后续验证安排准备项目展示。
         en: The November business plan and speaker notes prepared a demonstration of the EIT prototype, the measurement-to-reconstruction workflow, and planned validation.
-      image:
-        path: /assets/images/group/eit-prototype.jpg
-        width: 1100
-        height: 826
-        alt:
-          zh-CN: 桌面上的白色 EIT 实验原型机外壳和连接口。
-          en: A white tabletop EIT prototype enclosure with a connector.
-        caption:
-          zh-CN: EIT 实验原型 · 项目资料
-          en: Experimental EIT prototype · Project materials
+      images:
+        - path: /assets/images/group/qilin-eit-pitch.jpg
+          width: 1706
+          height: 1279
+          alt:
+            zh-CN: 麒麟项目对接现场，会议室屏幕展示 EIT 设备商业计划书。
+            en: A meeting-room screen displays the EIT equipment business plan at the Qilin project meeting.
+          caption:
+            zh-CN: 麒麟项目对接现场
+            en: EIT presentation at the Qilin project meeting
+        - path: /assets/images/group/eit-prototype.jpg
+          width: 1100
+          height: 826
+          alt:
+            zh-CN: 桌面上的白色 EIT 实验原型机外壳和连接口。
+            en: A white tabletop EIT prototype enclosure with a connector.
+          caption:
+            zh-CN: EIT 实验原型 · 项目资料
+            en: Experimental EIT prototype · Project materials
       video:
         path: /assets/videos/group/eit-water-tank-demo.mp4
         poster: /assets/images/group/eit-water-tank-poster.jpg
@@ -110,7 +129,18 @@ industry:
         zh-CN: 电阻抗智能成像与设备研发项目参加决赛路演，获得团队组二等奖。
         en: The intelligent electrical impedance imaging and equipment project reached the final pitch and received second prize in the team division.
       source: https://tzcredit.taizhou.gov.cn/xydt/art/2026/art_6ad8ba94b4d54ef9abf343d9cdeb519c.html
+      image:
+        path: /assets/images/group/taizhou-final-team.jpg
+        width: 1702
+        height: 1276
+        alt:
+          zh-CN: 两位团队成员在「智创泰州」决赛背景板前手持荣誉证书和奖杯合影。
+          en: Two team members hold their certificate and trophy in front of the Taizhou competition backdrop.
+        caption:
+          zh-CN: 「智创泰州」决赛颁奖后，团队成员与二等奖奖杯合影。
+          en: Team members with their second-prize trophy at the Taizhou final.
       video:
+        label: { zh-CN: 观看泰州颁奖视频, en: Watch the Taizhou awards ceremony }
         path: /assets/videos/group/taizhou-award.mp4
         poster: /assets/images/group/taizhou-award-poster.jpg
         width: 1024
@@ -140,3 +170,32 @@ industry:
         caption:
           zh-CN: 「人工智能·靖江未来」大赛颁奖现场 · 上海
           en: Awards ceremony for the AI for Jingjiang’s Future competition · Shanghai
+    - date: 2026-03-27
+      kind: { zh-CN: 概念验证 · 评审路演, en: Proof-of-concept review }
+      title:
+        zh-CN: 南京理工大学概念验证项目评审路演
+        en: Proof-of-concept project review at Nanjing University of Science and Technology
+      summary:
+        zh-CN: 长三角智能制造与装备创新港在南京理工大学学术交流中心第一报告厅举行第一季度概念验证项目评审。王冬代表贵鹿颖团队汇报了「模型和数据双驱动的电阻抗智能成像及设备研发」项目。
+        en: At the Yangtze River Delta Intelligent Manufacturing and Equipment Innovation Hub’s first-quarter review, Dong Wang presented Luying Gui’s team project on model- and data-driven electrical impedance imaging and equipment development. The review took place in Lecture Hall 1 of the university’s Academic Exchange Center.
+      source: https://mp.weixin.qq.com/s/XsZZV_A8JauuFzmep6Orxw
+      source_label: { zh-CN: 阅读活动报道, en: Read the event report (in Chinese) }
+      images:
+        - path: /assets/images/group/njust-proof-of-concept-sign.jpg
+          width: 1279
+          height: 2481
+          alt:
+            zh-CN: 第一季度概念验证项目评审活动指示牌，标有 3 月 27 日的日期和第一报告厅的位置。
+            en: A sign directs attendees to Lecture Hall 1 for the March 27 proof-of-concept review.
+          caption:
+            zh-CN: 概念验证项目评审现场指示牌
+            en: Sign at the proof-of-concept review
+        - path: /assets/images/group/njust-proof-of-concept-slide.webp
+          width: 2010
+          height: 1126
+          alt:
+            zh-CN: 电阻抗智能成像及设备研发项目的汇报封面，署名贵鹿颖团队，汇报人为王冬。
+            en: Opening slide for the electrical impedance imaging and equipment project, naming Luying Gui’s team and presenter Dong Wang.
+          caption:
+            zh-CN: 王冬在专场路演中使用的项目汇报封面
+            en: Opening slide from Dong Wang’s project presentation

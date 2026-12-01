@@ -214,6 +214,11 @@ html[lang="en"] .group-hero h1 { font-size: clamp(1.85rem, 4.25vw, 2.9rem); }
 .group-industry-events { margin: 0; padding: 0; list-style: none; }
 .group-industry-events > li { border-top: 1px solid var(--line); padding-block: 1rem; }
 .group-industry-events > li:last-child { border-bottom: 1px solid var(--line); }
+.group-industry-gallery { display: grid; gap: .85rem; }
+.group-industry-gallery:has(> figure + figure) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+.group-industry-gallery figure > a { display: block; cursor: zoom-in; }
 .group-industry-media details { margin-top: .65rem; }
 .group-industry-media summary { color: var(--accent); cursor: pointer; }
 .group-industry-media details figure { margin-top: .6rem; }
@@ -231,6 +236,14 @@ html[lang="en"] .group-hero h1 { font-size: clamp(1.85rem, 4.25vw, 2.9rem); }
   .group-person { gap: .75rem; }
 }
 
+@media (min-width: 481px) {
+  .group-industry-gallery:has(> .group-portrait + figure) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
 @media (max-width: 480px) {
+  .group-industry-gallery:has(> figure + figure) { grid-template-columns: minmax(0, 1fr); }
+  .group-industry-gallery .group-portrait img { width: auto; max-height: 18rem; }
   html[lang="en"] .group-hero h1 { font-size: clamp(1.55rem, 6vw, 1.8rem); }
 }
