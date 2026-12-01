@@ -1,0 +1,120 @@
+zh-CN:
+  heading: 论文库
+  intro: 跨会议查找题名和作者，或输入“磁共振”“重建”等中文主题词。标签来自会议追踪项目对题名和已收录摘要的分类。
+  local: 结果中的摘要可展开阅读。勾选摘要检索后，可跨会议搜索摘要正文。
+  search: 题名或作者
+  abstracts_search: 同时搜索本地摘要
+  search_local: 题名、作者或摘要
+  placeholder: 题名、作者或中文主题词
+  go: 搜索
+  series: 会议
+  year: 年份
+  all_series: 所有会议
+  all_years: 所有年份
+  all_editions: 所有选中届次
+  scope: 范围
+  all: 论文库
+  saved: 我的阅读清单
+  filters: 更多检索条件
+  theme: 研究主题
+  any_theme: 全部主题
+  tag: 添加分类标签
+  any_tag: 选择标签（可组合）
+  evidence: 分类依据
+  any_evidence: 全部依据
+  abstract: 有摘要
+  title_only: 仅题名
+  medical: 只看医学相关
+  ccf: CCF 等级
+  any_grade: 全部等级
+  include_excluded: 包含撤稿与非研究材料
+  reset: 清除筛选
+  save: 加入清单
+  remove: 移出清单
+  remove_tag: 移除标签
+  empty_saved: 阅读清单为空。点击论文下方的“加入清单”，即可在此浏览。
+  saved_hint: 阅读清单保存在当前浏览器，中英文页面共用。
+  unsaved: 浏览器未能保存这次清单更改。
+  loading: 正在检索选定的论文集…
+  unavailable: 论文集未完整加载，请重试或查看各届的公开来源。
+  progress: 阅读进度
+  any_progress: 所有进度
+  unread: 未读
+  queue: 待读
+  read: 已读
+  favorite: 重点关注
+  irrelevant: 暂不相关
+  custom_filter: 我的标签
+  any_custom: 全部个人标签
+  annotation: 阅读记录
+  notes: 我的笔记
+  custom_tags: 我的标签（多个标签用逗号分隔）
+  save_annotation: 保存记录
+  note_saved: 阅读记录已保存至此浏览器。
+  backup: 阅读数据与备份
+  export: 导出备份
+  import: 导入备份
+  backup_hint: 文件包含本机清单、进度、笔记和个人标签。导入时合并清单和标签，有冲突时保留已有笔记与进度。
+  imported: 已导入并合并阅读记录。
+  invalid: 无法导入。请选择此论文库导出的有效 JSON 备份。
+  tags_limit: 最多 24 个标签，每个标签最多 80 个字符。
+en:
+  heading: Paper library
+  intro: Search titles and authors across conferences, or enter Chinese topic terms. Tags come from the tracker’s classification of titles and available abstracts.
+  local: Expand any available abstract. Include abstracts to search their text across conferences.
+  search: Title or author
+  abstracts_search: Include local abstracts in search
+  search_local: Title, author or abstract
+  placeholder: Enter a title, keyword or author
+  go: Search
+  series: Conference
+  year: Year
+  all_series: All conferences
+  all_years: All years
+  all_editions: All matching editions
+  scope: Collection
+  all: Paper library
+  saved: My reading list
+  filters: More filters
+  theme: Research theme
+  any_theme: All themes
+  tag: Add a classification tag
+  any_tag: Choose a tag (combine multiple)
+  evidence: Classification evidence
+  any_evidence: Any evidence
+  abstract: Abstract available
+  title_only: Title only
+  medical: Medical scope only
+  ccf: CCF rank
+  any_grade: All ranks
+  include_excluded: Include retractions and non-research material
+  reset: Clear filters
+  save: Add to reading list
+  remove: Remove from reading list
+  remove_tag: Remove tag
+  empty_saved: Your reading list is empty. Use “Add to reading list” below a paper to save it here.
+  saved_hint: Saved in this browser and shared between the Chinese and English pages.
+  unsaved: The browser could not save this change to your reading list.
+  loading: Searching the selected proceedings…
+  unavailable: The selected proceedings could not be loaded in full. Retry or browse the public sources by edition.
+  progress: Reading status
+  any_progress: All statuses
+  unread: Unread
+  queue: To read
+  read: Read
+  favorite: Favourite
+  irrelevant: Not relevant
+  custom_filter: My tag
+  any_custom: All personal tags
+  annotation: Reading record
+  notes: My notes
+  custom_tags: My tags (comma-separated)
+  save_annotation: Save reading record
+  note_saved: Reading record saved in this browser.
+  backup: Reading data and backups
+  export: Export backup
+  import: Import backup
+  backup_hint: Back up this browser’s list, statuses, notes and tags. Import merges bookmarks and tags. Existing notes and statuses take precedence in conflicts.
+  imported: Reading records imported and merged.
+  invalid: Could not import this file. Select a valid JSON backup exported by this library.
+  tags_limit: Use up to 24 tags, each 80 characters or fewer.

@@ -1,0 +1,38 @@
+<section class="conference-series-directory" aria-labelledby="conference-series-heading">
+  <h3 id="conference-series-heading">{{ wb.directory }}</h3>
+  <p class="conference-date-note">{{ wb.directory_note }}</p>
+  {% for item in include.series %}
+    <details class="conference-archive-year" id="future-{{ item.id | escape }}">
+      <summary>
+        <strong>{{ item.name | escape }} {% if item.year %}{{ item.year }}{% else %}· {{ wb.next }}{% endif %}</strong>
+        <span class="conference-series-phase">{{ wb.phases[item.phase] | escape }}</span>
+        {% if item.next %}<span class="conference-series-next">{{ item.next.start }}{% if item.next.end and item.next.end != item.next.start %} – {{ item.next.end }}{% endif %} · {% if page.lang == 'en' %}{{ item.next.en | escape }}{% else %}{{ item.next.zh | escape }}{% endif %}</span>{% endif %}
+      </summary>
+      <div class="conference-series-body">
+        <p>{% if item.cfp == 'published' %}{{ wb.announcement }}{% else %}{{ wb.no_cfp }}{% endif %} · {{ wb.reviews[item.reviews] }}</p>
+        <nav class="conference-series-links" aria-label="{{ item.name | escape }}">
+          <a href="{{ item.home | escape }}">{{ wb.website }}</a>
+          {% if item.portal %}<a href="{{ item.portal | escape }}">{{ wb.portal }}</a>{% endif %}
+          <a href="#series-{{ item.id | escape }}">{{ wb.archives }}</a>
+          <a href="#profile-{{ item.id | escape }}">{{ wb.profile }}</a>
+        </nav>
+        {% if item.milestones.size > 0 %}
+          <ul class="conference-milestones">
+            {% for event in item.milestones %}
+              <li><span><time datetime="{{ event.start }}">{{ event.start }}</time>{% if event.end and event.end != event.start %} – <time datetime="{{ event.end }}">{{ event.end }}</time>{% endif %}{% if event.clock %} {{ event.clock }} · {{ copy.beijing }}{% elsif event.timezone %} · {{ event.timezone | escape }}{% endif %}</span>
+                <a href="{{ event.url | escape }}">{% if page.lang == 'en' %}{{ event.en | escape }}{% else %}{{ event.zh | escape }}{% endif %}</a>{% if event.confidence != 'verified' %}<small>{{ wb.tentative }}</small>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>{{ wb.no_dates }}</p>
+        {% endif %}
+        {% if item.alternatives %}
+          <details class="conference-date-note">
+            <summary>{{ wb.conflicting }}</summary>
+            <ul>{% for source in item.alternatives %}<li><a href="{{ source.url | escape }}">{{ source.start | escape }}{% if source.end %} – {{ source.end | escape }}{% endif %}</a></li>{% endfor %}</ul>
+          </details>
+        {% endif %}
+      </div>
+    </details>
+  {% endfor %}
+</section>

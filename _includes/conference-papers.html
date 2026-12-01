@@ -1,50 +1,79 @@
 {% assign papers_copy = include.labels %}
+{% assign workbench = site.data.ccf_paper_labels[page.lang] %}
+{% assign taxonomy = site.data.conference_taxonomy %}
 {% assign papers_path = site.conference_papers_path | default: '/assets/conference-papers/' %}
-<section class="conference-papers" id="conference-papers" aria-labelledby="conference-papers-heading" data-conference-view data-papers-root
+<section class="conference-papers" id="conference-papers" aria-labelledby="view-papers" data-conference-view data-papers-root
   data-papers-base="{{ papers_path | relative_url | escape }}"
-  data-no-selection="{{ papers_copy.no_selection | escape }}"
-  data-loading="{{ papers_copy.loading | escape }}"
-  data-unavailable="{{ papers_copy.unavailable | escape }}"
-  data-one-result="{{ papers_copy.one_result | escape }}"
-  data-results="{{ papers_copy.results | escape }}"
-  data-results-all="{{ papers_copy.results_all | escape }}"
-  data-empty="{{ papers_copy.empty | escape }}"
-  data-page="{{ papers_copy.page | escape }}"
-  data-paper-link="{{ papers_copy.paper_link | escape }}"
-  data-author-link="{{ papers_copy.author_link | escape }}"
-  data-author-catalog-link="{{ papers_copy.author_catalog_link | escape }}"
-  data-abstract-label="{{ papers_copy.abstract | escape }}"
-  data-retracted="{{ papers_copy.retracted | escape }}"
-  data-nonresearch="{{ papers_copy.nonresearch | escape }}"
-  data-query-with-abstract="{{ papers_copy.query_with_abstract | escape }}"
-  data-query-metadata="{{ papers_copy.query_metadata | escape }}">
-  <h2 id="conference-papers-heading" class="conference-view-heading" tabindex="-1">{{ papers_copy.heading | escape }}</h2>
-  <p class="conference-papers-intro">{% if site.conference_papers_has_abstracts %}{{ papers_copy.intro_abstracts | escape }}{% else %}{{ papers_copy.intro | escape }}{% endif %}</p>
-
-  <div class="conference-papers-controls" data-papers-controls hidden>
-    <div class="conference-archive-field">
-      <label for="conference-papers-edition">{{ papers_copy.edition | escape }}</label>
-      <select id="conference-papers-edition">
-        <option value="">{{ papers_copy.choose | escape }}</option>
-        {% for group in include.groups %}
-          <optgroup label="{{ group.name | escape }}">
-            {% for edition in group.items %}
-              {% assign author_catalog = edition.sources | where: 'kind', 'program' | first %}
-              {% unless author_catalog %}
-                {% assign author_catalog = edition.sources | where: 'kind', 'catalog' | first %}
-              {% endunless %}
-              <option value="{{ edition.id | escape }}"{% if author_catalog.url %} data-author-catalog="{{ author_catalog.url | escape }}"{% endif %}>{{ edition.series | escape }} {{ edition.year | escape }}</option>
-            {% endfor %}
-          </optgroup>
-        {% endfor %}
-      </select>
+  data-public-base="{{ '/assets/conference-papers/' | relative_url }}"
+  data-facets="{{ '/assets/conference-paper-facets.json' | relative_url }}"
+  data-local="{{ site.conference_papers_has_abstracts | default: false }}">
+  <h2 id="view-papers" class="conference-view-heading" tabindex="-1">{{ workbench.heading }}</h2>
+  <p class="conference-papers-intro">{{ workbench.intro }} {% if site.conference_papers_has_abstracts %}{{ workbench.local }}{% endif %}</p>
+  <script type="application/json" data-paper-labels>{"workbench":{{ workbench | jsonify }},"papers":{{ papers_copy | jsonify }}}</script>
+  <form class="paper-finder" role="search" data-paper-form hidden>
+    <div class="paper-query">
+      <label for="conference-papers-query">{{ workbench.search }}</label>
+      <div><input type="search" id="conference-papers-query" name="q" placeholder="{{ workbench.placeholder }}" autocomplete="off"><button type="submit">{{ workbench.go }}</button></div>
     </div>
-    <div class="conference-archive-field">
-      <label for="conference-papers-query">{{ papers_copy.search | escape }}</label>
-      <input type="search" id="conference-papers-query" autocomplete="off" placeholder="{{ papers_copy.query_metadata | escape }}" disabled>
+    {% if site.conference_papers_has_abstracts %}<div class="paper-checks paper-abstract-switch"><label><input type="checkbox" name="abstracts" value="1"> {{ workbench.abstracts_search }}</label></div>{% endif %}
+    <div class="paper-grid">
+      <label>{{ workbench.scope }}<select name="reading"><option value="">{{ workbench.all }}</option><option value="saved">{{ workbench.saved }}</option></select></label>
+      <label>{{ workbench.series }}<select name="series"><option value="">{{ workbench.all_series }}</option>
+        {% assign series_list = site.data.conference_archive.editions | map: 'series' | uniq | sort %}
+        {% for series in series_list %}<option value="{{ series | escape }}">{{ series | escape }}</option>{% endfor %}
+      </select></label>
+      <label>{{ workbench.year }}<select name="year"><option value="">{{ workbench.all_years }}</option>
+        {% for group in include.groups %}<option value="{{ group.name | escape }}">{{ group.name }}</option>{% endfor %}
+      </select></label>
+      <label>{{ papers_copy.edition }}<select name="edition" id="conference-papers-edition">
+        <option value="">{{ workbench.all_editions }}</option>
+        {% for group in include.groups %}{% for edition in group.items %}
+          {% assign author_catalog = edition.sources | where: 'kind', 'program' | first %}
+          {% unless author_catalog %}{% assign author_catalog = edition.sources | where: 'kind', 'catalog' | first %}{% endunless %}
+          <option value="{{ edition.id | escape }}" data-series="{{ edition.series | escape }}" data-year="{{ edition.year }}" data-rank="{{ edition.ccf | escape }}" data-count="{{ edition.records }}"{% if author_catalog.url %} data-author-catalog="{{ author_catalog.url | escape }}"{% endif %}>{{ edition.series | escape }} {{ edition.year }}</option>
+        {% endfor %}{% endfor %}
+      </select></label>
     </div>
-  </div>
-
+    <details data-paper-extra>
+      <summary>{{ workbench.filters }}</summary>
+      <div class="paper-grid">
+        <label>{{ workbench.theme }}<select name="theme"><option value="">{{ workbench.any_theme }}</option>
+          {% for theme in taxonomy.themes %}<option value="{{ theme.id }}">{{ theme[page.lang] | escape }}</option>{% endfor %}
+        </select></label>
+        <label>{{ workbench.tag }}<select name="tag"><option value="">{{ workbench.any_tag }}</option>
+          {% for axis in taxonomy.axes %}<optgroup label="{{ axis[page.lang] | escape }}">
+            {% assign tags = taxonomy.tags | where: 'axis', axis.id %}
+            {% for tag in tags %}<option value="{{ tag.id }}">{{ tag[page.lang] | escape }}</option>{% endfor %}
+          </optgroup>{% endfor %}
+        </select></label>
+        <label>{{ workbench.progress }}<select name="progress"><option value="">{{ workbench.any_progress }}</option>
+          {% assign statuses = 'unread,queue,read,favorite,irrelevant' | split: ',' %}
+          {% for value in statuses %}<option value="{{ value }}">{{ workbench[value] | escape }}</option>{% endfor %}
+        </select></label>
+        <label>{{ workbench.custom_filter }}<select name="custom"><option value="">{{ workbench.any_custom }}</option></select></label>
+        <label>{{ workbench.evidence }}<select name="evidence"><option value="">{{ workbench.any_evidence }}</option>
+          <option value="abstract">{{ workbench.abstract }}</option><option value="title_only">{{ workbench.title_only }}</option>
+        </select></label>
+        <label>{{ workbench.ccf }}<select name="ccf"><option value="">{{ workbench.any_grade }}</option>
+          <option>A</option><option>B</option><option>C</option>
+        </select></label>
+      </div>
+      <div class="paper-checks">
+        <label><input type="checkbox" name="scope" value="medical"> {{ workbench.medical }}</label>
+        <label><input type="checkbox" name="include" value="excluded"> {{ workbench.include_excluded }}</label>
+      </div>
+    </details>
+    <div class="paper-actions"><div data-selected-tags></div><button type="button" data-paper-reset>{{ workbench.reset }}</button></div>
+  </form>
+  <details class="paper-backup" data-paper-backup hidden>
+    <summary>{{ workbench.backup }}</summary>
+    <p>{{ workbench.backup_hint }}</p>
+    <button type="button" data-backup-export>{{ workbench.export }}</button>
+    <button type="button" data-backup-import>{{ workbench.import }}</button>
+    <input type="file" data-backup-file accept=".json,application/json" hidden>
+    <span role="status" data-backup-status></span>
+  </details>
+  <p class="muted" data-reading-hint hidden>{{ workbench.saved_hint }}</p>
   <p class="conference-papers-status" role="status" data-papers-status></p>
   <button type="button" data-papers-retry hidden>{{ papers_copy.retry | escape }}</button>
   {% include conference-pagination.html copy=papers_copy label=papers_copy.pagination %}
@@ -53,4 +82,4 @@
   <noscript><p>{{ papers_copy.no_script | escape }} <a href="#conference-catalog">{{ papers_copy.edition_sources | escape }}</a></p></noscript>
   {% include conference-top-link.html label=include.top_label return_label=papers_copy.edition_sources %}
 </section>
-<script src="{{ '/assets/conference-papers.js?v=3' | relative_url }}" defer></script>
+<script src="{{ '/assets/conference-papers.js?v=4' | relative_url }}" defer></script>

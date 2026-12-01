@@ -76,13 +76,15 @@ EIT 在线实验室在浏览器的计算线程内重新求解。实验界面和�
 
 ## 刷新 CCF 会议日程
 
+中英文 CCF 页共用五个栏目：研究分析、统一论文库、未来会议、历年论文集和会议画像。可通过与原工作台一致的锚点（如 `/conferences/#view-papers`）直接进入一栏。
+
 网站的会议日程从会议追踪项目的 `配置/watchlist.json` 导出。源项目更新后，在网站仓库执行以下命令，并重新运行 Jekyll 构建或预览。
 
 ```sh
 python3 tools/export_conference_schedule.py "/path/to/meeting-tracker/配置/watchlist.json"
 ```
 
-生成的 `_data/conference_schedule.json` 由中英文会议页共用。默认从源快照的核对日期起显示未来 180 天，也可用 `--as-of YYYY-MM-DD` 和 `--days N` 指定窗口。精确时刻换算为北京时间并保留原时区。官网只给日期时，页面保留原日期。暂定和尚待公布的会议单独列出。
+生成的 `_data/conference_schedule.json` 由中英文会议页共用。默认从源快照的核对日期起显示未来 180 天，也可用 `--as-of YYYY-MM-DD` 和 `--days N` 指定窗口。精确时刻换算为北京时间并保留原时区。官网只给日期时，页面保留原日期。暂定和尚待公布的会议单独列出。各会议详情保留来源快照中的完整日程、投稿系统与有分歧的官方日期。当届阶段和下一项节点使用所选展示起始日推算；改变窗口不改变来源核验日期。
 
 ## 刷新 CCF 往期回顾
 
@@ -98,11 +100,15 @@ python3 tools/export_conference_archive.py "/path/to/meeting-tracker"
 
 ### 同步逐篇论文
 
-刷新往期回顾后，运行下列命令从相同的核验版本同步题名、作者、论文来源和已知的撤稿或非研究类型标记。每届各有一份 JSON，网站在选中届次时加载对应文件。
+刷新往期回顾后，运行下列命令从相同的核验版本同步题名、作者、论文来源和已知的撤稿或非研究类型标记。每届各有一份 JSON。网站按需读取题录并将研究主题、任务及方法标签对应到同一批论文。源库刷新后依次执行：
 
 ```sh
 python3 -B tools/export_conference_papers.py "/path/to/meeting-tracker"
+python3 -B tools/export_conference_topics.py "/path/to/meeting-tracker"
+python3 -B tools/export_conference_research_stats.py "/path/to/meeting-tracker"
 ```
+
+各研究主题的篇数以研究索引标记为可分析的记录为分母。源库摘要总数同时包含历史撤稿记录。会议画像的中文来源及英文译文集中在 `_data/conference_profiles.json`，中英文 CSV 随页面生成。阅读进度、笔记和自定义标签保存在访问者自己的浏览器内，可在论文库中备份。
 
 GitHub Pages 构建使用 `assets/conference-papers/` 下的题录。需要在本机阅读与检索已收录的摘要时，将摘要版本导出到仓库外的预览目录。
 

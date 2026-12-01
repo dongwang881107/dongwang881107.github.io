@@ -1,35 +1,169 @@
 {% assign review = include.review %}
+{% assign research = site.data.conference_research_copy[page.lang] %}
+{% assign stats = site.data.conference_research_stats %}
+{% assign taxonomy = site.data.conference_taxonomy %}
+{% assign readings = site.data.conference_research_readings %}
 <section id="conference-review" aria-labelledby="conference-review-heading" data-conference-view>
-  <div class="conference-review-heading">
+  <div class="conference-review-heading" id="view-research">
     <h2 class="conference-view-heading" id="conference-review-heading" tabindex="-1">{{ review.title | escape }}</h2>
-    <time datetime="{{ site.data.conference_review.date | escape }}">{{ site.data.conference_review.date | escape }}</time>
+    <time datetime="{{ site.data.conference_review.date }}">{{ site.data.conference_review.date }}</time>
   </div>
-  <div class="conference-review">
-    <dl class="conference-review-findings">
-      {% for finding in review.findings %}
-        <div>
-          <dt>{{ finding.title | escape }}</dt>
-          <dd>{{ finding.text | escape }}</dd>
-        </div>
+  <p>{{ research.lead | escape }}</p>
+  <div class="conference-research">
+    <details>
+      <summary>{{ research.report | escape }}</summary>
+      <p class="conference-review-scope">{{ review.scope | escape }}</p>
+      <dl class="conference-review-findings">
+        {% for finding in review.findings %}
+          <div><dt>{{ finding.title | escape }}</dt><dd>{{ finding.text | escape }}</dd></div>
+        {% endfor %}
+      </dl>
+      <details>
+        <summary>{{ research.trends | escape }}</summary>
+        {% for cohort in site.data.conference_research_cohorts %}
+          <div class="research-scroll" tabindex="0" role="region" aria-label="{{ cohort[page.lang] | escape }}">
+            <table class="research-table">
+              <caption>{{ cohort[page.lang] | escape }}</caption>
+              <thead><tr>
+                <th scope="col">{{ research.theme | escape }}</th>
+                {% for year in cohort.years %}<th scope="col">{{ year }}</th>{% endfor %}
+                <th scope="col">{{ research.final_count | escape }}</th>
+              </tr></thead>
+              <tbody>
+                {% for row in cohort.rows %}
+                  <tr><th scope="row">{{ row[page.lang] | escape }}</th>
+                    {% for rate in row.rates %}<td>{{ rate }}</td>{% endfor %}
+                    <td>{{ row.final_count }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot><tr><th scope="row">{{ research.denominator | escape }}</th>
+                {% for n in cohort.denominators %}<td>{{ n }}</td>{% endfor %}<td>—</td>
+              </tr></tfoot>
+            </table>
+          </div>
+        {% endfor %}
+      </details>
+      {% for route in research.routes %}
+        <h3>{{ route.title | escape }}</h3>
+        <p>{{ route.text | escape }}</p>
+        <ul class="research-references">
+          {% for ref in readings[route.id] %}
+            <li>{{ ref.venue | escape }} · <a lang="en" href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
       {% endfor %}
-    </dl>
-    <p class="conference-review-scope">{{ review.scope | escape }}</p>
-    {% if review.outlook %}
-      <p class="conference-review-outlook"><strong>{{ review.outlook.title | escape }}</strong> {{ review.outlook.text | escape }}</p>
-    {% endif %}
-    {% if review.papers.size > 0 %}
-      <details class="conference-review-papers">
-        <summary>{{ include.papers_label | escape }} <span class="conference-count">{{ review.papers.size }}</span></summary>
-        <ul>
+      <p><strong>{{ review.outlook.title | escape }}</strong> {{ review.outlook.text | escape }}</p>
+      <details>
+        <summary>{{ include.papers_label | escape }}</summary>
+        <ul class="research-references">
           {% for paper in review.papers %}
-            <li>
-              <a href="{{ paper.url | escape }}" lang="en">{{ paper.title | escape }}</a>
-              <p>{{ paper.conference | escape }} · {{ paper.note | escape }}</p>
-            </li>
+            <li>{{ paper.conference | escape }} · <a href="{{ paper.url | escape }}" lang="en">{{ paper.title | escape }}</a><p>{{ paper.note | escape }}</p></li>
           {% endfor %}
         </ul>
       </details>
-    {% endif %}
+    </details>
+
+    <h3>{{ research.topics | escape }}</h3>
+    <p class="research-corpus">{{ stats.date }} · {{ research.abstracts | escape }} {{ stats.abstracts }} · {{ research.titles | escape }} {{ stats.title_only }}</p>
+    <p class="research-corpus">{{ research.corpus | escape }}</p>
+    <ul class="research-topics">
+      {% for theme in taxonomy.themes %}
+        <li><a href="?theme={{ theme.id | url_encode }}&amp;evidence=abstract#view-papers">
+          <span>{{ theme[page.lang] | escape }}</span><strong>{{ stats.theme_counts[theme.id] | default: 0 }}</strong>
+        </a></li>
+      {% endfor %}
+    </ul>
+
+    <details>
+      <summary>{{ research.tags | escape }}</summary>
+      {% for axis in taxonomy.axes %}
+        <h4>{{ axis[page.lang] | escape }}</h4>
+        <ul class="research-tags">
+          {% assign axis_tags = taxonomy.tags | where: 'axis', axis.id %}
+          {% for tag in axis_tags %}
+            <li><a href="?topic={{ tag.id | url_encode }}&amp;evidence=abstract#view-papers">{{ tag[page.lang] | escape }} <span>{{ stats.tag_counts[tag.id] | default: 0 }}</span></a></li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    </details>
+
+    <details>
+      <summary>{{ research.matrix | escape }}</summary>
+      <p>{{ research.matrix_note | escape }}</p>
+      <div class="research-scroll" tabindex="0" role="region" aria-label="{{ research.matrix | escape }}">
+        <table class="research-table">
+          <thead><tr>
+            <th scope="col">{{ research.method_task | escape }}</th>
+            {% for id in stats.tasks %}
+              {% assign tag = taxonomy.tags | where: 'id', id | first %}
+              <th scope="col">{{ tag[page.lang] | escape }}</th>
+            {% endfor %}
+          </tr></thead>
+          <tbody>
+            {% for method in stats.matrix %}
+              {% assign tag = taxonomy.tags | where: 'id', method[0] | first %}
+              <tr><th scope="row">{{ tag[page.lang] | escape }}</th>
+                {% for id in stats.tasks %}
+                  <td><a href="?topic={{ method[0] | url_encode }},{{ id | url_encode }}&amp;scope=medical&amp;evidence=abstract#view-papers">{{ method[1][id] }}</a></td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    {% assign initial_id = 'medical_multimodal' %}
+    {% assign initial_theme = taxonomy.themes | where: 'id', initial_id | first %}
+    <details data-research-years>
+      <summary>{{ research.year_data | escape }}</summary>
+      <p>{{ research.year_note | escape }}</p>
+      <label class="research-picker" hidden>{{ research.choose | escape }}
+        <select data-research-theme>
+          {% for theme in taxonomy.themes %}
+            <option value="{{ theme.id | escape }}"{% if theme.id == initial_id %} selected{% endif %}>{{ theme[page.lang] | escape }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="research-scroll" tabindex="0" role="region" aria-label="{{ research.year_data | escape }}">
+        <table class="research-table">
+          <caption><strong data-research-theme-name>{{ initial_theme[page.lang] | escape }}</strong> · {{ research.coverage | escape }}</caption>
+          <thead><tr><th scope="col">{{ research.year | escape }}</th><th scope="col">{{ research.venues | escape }}</th><th scope="col">{{ research.denominator | escape }}</th><th scope="col">{{ research.hits | escape }}</th><th scope="col">{{ research.rate | escape }}</th></tr></thead>
+          <tbody>
+            {% for pair in stats.years %}
+              {% assign counts = pair[1] %}
+              {% assign hits = counts.themes[initial_id] | default: 0 %}
+              <tr data-year="{{ pair[0] }}" data-denominator="{{ counts.papers }}" data-hits="{{ counts.themes | jsonify | escape }}">
+                <th scope="row">{{ pair[0] }}</th><td>{{ counts.venues }}</td><td>{{ counts.papers }}</td>
+                <td><a data-year-papers href="?theme={{ initial_id }}&amp;year={{ pair[0] }}&amp;evidence=abstract#view-papers">{{ hits }}</a></td>
+                <td>
+                  <span class="research-rate-chart" hidden aria-hidden="true"><span></span></span>
+                  <span data-year-rate>{% if counts.papers > 0 %}{{ hits | times: 1000.0 | divided_by: counts.papers | round: 2 }}{% else %}—{% endif %}</span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary>{{ research.ideas | escape }}</summary>
+      <p>{{ research.ideas_note | escape }}</p>
+      {% for idea in research.ideas_cards %}
+        <details>
+          <summary>{{ idea.title | escape }}</summary>
+          <p>{{ idea.text | escape }}</p>
+          <ul class="research-references">
+            {% for ref in readings[idea.id] %}
+              <li>{{ ref.venue | escape }} · <a lang="en" href="{{ ref.url | escape }}">{{ ref.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </details>
+      {% endfor %}
+    </details>
   </div>
   {% include conference-top-link.html label=include.top_label %}
 </section>
+<script defer src="{{ '/assets/conference-research.js' | relative_url }}"></script>

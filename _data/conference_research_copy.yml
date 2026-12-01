@@ -1,0 +1,96 @@
+zh-CN:
+  lead: 在 MICCAI 主会和 MIDL Full 中，多模态、基础模型或融合相关论文的占比从 2022 年的 7.0% 升至 2026 年的 32.5%。同期分割论文从 235 篇增至 422 篇，占比从 35.0% 变为 30.4%。这些变化在具体研究中怎样体现？
+  report: 固定会议组的观察与代表论文
+  routes:
+    - id: undersampling
+      title: 医学成像 · 采样条件改变后还能恢复什么？
+      text: 快速 MRI 的两个难点是实际采样图案会变，以及目标设备很少采集全采样对照。CVPR 的工作在图像域和测量域使用神经算子，比较不同欠采样图案；MIDL 的工作用目标域欠采样数据做自监督，并从有参考图像的其他数据中学习。比较这两类路线时，要分开检验采样变化造成的误差与训练参考不足造成的误差。
+    - id: transfer
+      title: 医学图像处理 · 模型在哪些检查和中心容易失效？
+      text: KiD-Seg 按实际检查方式模拟多个 MRI 序列成组缺失，考察肝肿瘤分割。另一项肝 CT 研究把失败检测方法从内部测试移到外部中心，其中一种方法的平衡准确率从 0.94 降至 0.88。MIDL 的研究进一步指出，结构大小会同时影响 Dice 和预测不确定性，质控效果需要按病灶大小分层核对。
+  topics: 从研究主题进入论文库
+  corpus: 规则归类来自题名和可用摘要。同一篇论文可属于多个主题，计数仅涵盖有摘要且已排除已知撤稿及非研究材料的记录。
+  abstracts: 有摘要
+  titles: 仅题名
+  trends: 两组会议的逐年对照
+  theme: 研究主题
+  final_count: 2026 篇数
+  tags: 按领域、模态、任务和方法找论文
+  matrix: 哪些方法用于哪些医学任务？
+  matrix_note: 每格统计医学相关记录（含医学会议背景）中，一篇有摘要的论文同时命中方法和任务标签的次数。点击篇数可查看对应论文。
+  method_task: 方法 / 任务
+  year_data: 历年研究主题覆盖
+  year_note: 每千篇命中数 = 当年主题命中篇数 ÷ 当年有摘要的可分析篇数 × 1,000。各年的会议覆盖不同，例如 2017 年只有 ICCV，2026 年有 14 个会议系列。
+  choose: 研究主题
+  coverage: 每千篇有摘要论文中的主题命中篇数
+  year: 年份
+  venues: 会议系列数
+  denominator: 可分析篇数
+  hits: 命中篇数
+  rate: 每千篇
+  ideas: 往期选题与验证设想
+  ideas_note: 这些问题来自 2026 年 11 月的专题选题卡。每张卡给出一个可检验的比较和相邻研究；卡片同时引用会议论文、期刊论文和预印本。
+  ideas_cards:
+    - id: observation_routes
+      title: EIT 缺失电压该先补全还是直接反演？
+      text: 在相同电导率样本、缺失掩膜、噪声和反演器下，对比直接反演、先补全电压差、先恢复电极电位三条路径。分别看留出测量误差和电导率重建误差，检验较好的电压拟合能否带来较好的图像。
+    - id: uncertainty_path
+      title: 补全的误差能否沿反演传递到不确定性估计？
+      text: 固定同一反演器，改变缺失率和噪声，记录高不确定性区域是否对应较大重建误差。在独立仿真样本上检验区间覆盖率，并与重复噪声扰动和简单集成比较。
+    - id: robust_completion
+      title: EIT 补全在哪些测量偏差下失效？
+      text: 先在训练与测试条件一致时复现基线，再依次改变接触阻抗、电极位置或边界几何。对比直接反演、插值或低秩补全、生成式补全的测量残差、重建误差与计算时间。
+    - id: selfsupervised_measurement
+      title: 实测数据缺少完整真值时怎样评价自监督重建？
+      text: 分开训练样本与测试样本，并预留独立测量检验数据一致性。让仿真监督、目标域自监督和联合学习共享一个反演器。仿真用电导率真值评分，实测用留出测量及重复采集稳定性评分。
+    - id: tcm_reliability
+      title: 舌像模型在不同设备和人群中有多可靠？
+      text: 先核对舌征定义和标注一致性。在相同设备和跨设备两种测试下，比较标准化图像基线、局部舌征及多模态信息的增益，并分层报告模型校准和错误。
+en:
+  lead: Among MICCAI main-track and MIDL Full papers, the share matching multimodal, foundation-model or fusion terms grew from 7.0% in 2022 to 32.5% in 2026. Segmentation grew from 235 to 422 papers while its share fell from 35.0% to 30.4%. What research questions sit behind these numbers?
+  report: Trends and representative papers from fixed conference cohorts
+  routes:
+    - id: undersampling
+      title: Medical image formation · What survives a change in sampling?
+      text: In accelerated MRI, sampling patterns vary and fully sampled references can be scarce on the target scanner. The CVPR study used neural operators in image and measurement space across undersampling patterns. The MIDL study combined self-supervision on target measurements with supervision from a separate domain with references. These approaches address different sources of error that can be tested separately.
+    - id: transfer
+      title: Medical image analysis · Which examinations and sites expose failures?
+      text: KiD-Seg tested liver tumour segmentation when MRI sequences were missing in clinically plausible groups. A liver CT study evaluated failure detection on an external dataset, where one method's balanced accuracy fell from 0.94 to 0.88. A MIDL analysis identified structure size as a confounder for both Dice and estimated uncertainty, motivating size-stratified quality assessments.
+  topics: Explore the paper library by research theme
+  corpus: Classification rules use titles and available abstracts. Counts cover papers with abstracts after known retractions and non-research material are excluded. A paper may match multiple themes.
+  abstracts: With abstracts
+  titles: Title only
+  trends: Compare annual shares within each cohort
+  theme: Research theme
+  final_count: 2026 papers
+  tags: Find papers by field, modality, task or method
+  matrix: Which methods appear alongside which medical tasks?
+  matrix_note: Each cell counts papers with abstracts that match both tags in the medically relevant subset, including records identified by conference scope. Select a count to inspect the papers.
+  method_task: Method / task
+  year_data: Research theme coverage by year
+  year_note: The rate per 1,000 is the number of theme matches divided by the year's eligible abstracts, multiplied by 1,000. Coverage varies from ICCV alone in 2017 to 14 conference series in 2026.
+  choose: Research theme
+  coverage: Theme matches per 1,000 eligible abstracts
+  year: Year
+  venues: Series
+  denominator: Eligible abstracts
+  hits: Matches
+  rate: Per 1,000
+  ideas: Research questions and proposed comparisons
+  ideas_note: These November 2026 research notes pair open questions with testable comparisons. References include conference papers, journal articles and preprints.
+  ideas_cards:
+    - id: observation_routes
+      title: Should missing EIT voltages be completed before inversion?
+      text: Compare direct inversion, voltage-difference completion and electrode-potential recovery with the same conductivity samples, masks, noise and solver. Score held-out voltages and conductivity separately to see whether a better voltage fit improves reconstruction.
+    - id: uncertainty_path
+      title: Does uncertainty in completed data locate errors in the image?
+      text: Vary missingness and noise while keeping the inverse solver fixed. Compare uncertainty against true reconstruction errors and test interval coverage on independent simulations, with repeated noise perturbations and simple ensembles as controls.
+    - id: robust_completion
+      title: Which measurement mismatches cause EIT completion to fail?
+      text: Reproduce a matched-model baseline, then vary contact impedance, electrode positions or boundary geometry one factor at a time. Compare direct, interpolated or low-rank, and generative approaches on measurement residuals, reconstruction errors and runtime.
+    - id: selfsupervised_measurement
+      title: How can self-supervised reconstruction be evaluated without complete ground truth?
+      text: Split training and test subjects and reserve independent measurements for evaluation. Compare simulation supervision, target-domain self-supervision and joint learning with a common solver. Score simulations against known conductivity, and experimental data against held-out measurements and repeatability.
+    - id: tcm_reliability
+      title: How reliable are tongue-image models across devices and populations?
+      text: Establish label definitions and annotation agreement. Compare a standardised image baseline, local tongue signs and multimodal inputs on same-device and cross-device tests. Report calibration and errors within each subgroup.

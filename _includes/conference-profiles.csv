@@ -1,0 +1,6 @@
+{%- assign labels = site.data.conference_profiles_labels[page.lang] -%}
+{{ labels.acronym }},{{ labels.name }},{{ labels.tier }},{{ labels.match }},{{ labels.scope }},{{ labels.research }},{{ labels.topics }},{{ labels.note }},{{ labels.guide }},{{ labels.catalogue }},{{ labels.checked }}
+{% for profile in site.data.conference_profiles.series -%}
+{%- assign text = profile.copy[page.lang] -%}
+"{{ profile.name | replace: '"', '""' }}","{{ profile.full_name | replace: '"', '""' }}","{% if profile.tier == 'unlisted' %}{{ labels.unlisted }}{% else %}CCF {{ profile.tier }}{% endif %}","{{ labels.levels[profile.match] }}","{{ text.scope | replace: '"', '""' }}","{{ text.fit | replace: '"', '""' }}","{{ text.topics | join: ' / ' | replace: '"', '""' }}","{{ text.note | replace: '"', '""' }}","{{ profile.scope_url }}","{{ profile.ccf_url }}","{{ site.data.conference_profiles.verified }}"
+{% endfor -%}

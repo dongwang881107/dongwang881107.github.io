@@ -1,0 +1,174 @@
+[
+  {
+    "zh-CN": "CVPR、ICML、ICLR 主会 · 题名匹配",
+    "en": "CVPR, ICML and ICLR main tracks · title matches",
+    "denominators": [
+      4399,
+      5761,
+      7586,
+      9904,
+      15945
+    ],
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "rows": [
+      {
+        "zh-CN": "基础模型或大模型",
+        "en": "Foundation or large models",
+        "rates": [
+          "0.1%",
+          "0.9%",
+          "7.2%",
+          "12.2%",
+          "13.8%"
+        ],
+        "final_count": 2200
+      },
+      {
+        "zh-CN": "视觉语言或多模态",
+        "en": "Vision-language or multimodal models",
+        "rates": [
+          "2.0%",
+          "2.5%",
+          "4.2%",
+          "6.4%",
+          "8.3%"
+        ],
+        "final_count": 1325
+      },
+      {
+        "zh-CN": "扩散模型、先验或流匹配",
+        "en": "Diffusion models, priors or flow matching",
+        "rates": [
+          "0.5%",
+          "2.3%",
+          "4.7%",
+          "4.8%",
+          "3.6%"
+        ],
+        "final_count": 574
+      },
+      {
+        "zh-CN": "三维场景表示与新视角合成",
+        "en": "3D scenes and novel views",
+        "rates": [
+          "0.5%",
+          "0.9%",
+          "1.0%",
+          "1.4%",
+          "1.2%"
+        ],
+        "final_count": 193
+      },
+      {
+        "zh-CN": "自监督、半监督或弱监督",
+        "en": "Self-, semi- or weak supervision",
+        "rates": [
+          "4.5%",
+          "3.9%",
+          "2.0%",
+          "1.6%",
+          "1.0%"
+        ],
+        "final_count": 165
+      }
+    ]
+  },
+  {
+    "zh-CN": "MICCAI 主会、MIDL Full · 题名或摘要匹配",
+    "en": "MICCAI main track and MIDL Full · title or abstract matches",
+    "denominators": [
+      671,
+      842,
+      973,
+      1136,
+      1386
+    ],
+    "years": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "rows": [
+      {
+        "zh-CN": "多模态、基础模型或融合",
+        "en": "Multimodal, foundation or fusion methods",
+        "rates": [
+          "7.0%",
+          "9.6%",
+          "20.7%",
+          "28.9%",
+          "32.5%"
+        ],
+        "final_count": 451
+      },
+      {
+        "zh-CN": "分割",
+        "en": "Segmentation",
+        "rates": [
+          "35.0%",
+          "34.7%",
+          "34.5%",
+          "30.6%",
+          "30.4%"
+        ],
+        "final_count": 422
+      },
+      {
+        "zh-CN": "重建",
+        "en": "Reconstruction",
+        "rates": [
+          "9.8%",
+          "11.3%",
+          "11.5%",
+          "11.6%",
+          "14.1%"
+        ],
+        "final_count": 196
+      },
+      {
+        "zh-CN": "跨域泛化或适配",
+        "en": "Domain generalisation or adaptation",
+        "rates": [
+          "10.4%",
+          "9.1%",
+          "9.2%",
+          "9.0%",
+          "9.4%"
+        ],
+        "final_count": 130
+      },
+      {
+        "zh-CN": "扩散方法（不限任务）",
+        "en": "Diffusion methods across tasks",
+        "rates": [
+          "1.3%",
+          "6.4%",
+          "9.0%",
+          "9.9%",
+          "4.5%"
+        ],
+        "final_count": 62
+      },
+      {
+        "zh-CN": "物理、展开或变分方法与重建或逆问题共现",
+        "en": "Physical, unrolled or variational methods with reconstruction or inversion",
+        "rates": [
+          "2.1%",
+          "2.3%",
+          "2.0%",
+          "2.4%",
+          "3.8%"
+        ],
+        "final_count": 52
+      }
+    ]
+  }
+]

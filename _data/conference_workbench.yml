@@ -1,0 +1,112 @@
+zh-CN:
+  series: 会议系列
+  editions: 历年目录
+  records: 题录
+  abstracts: 源库已存摘要
+  jump: 快速跳转到会议
+  research: 研究分析
+  papers: 统一论文库
+  future: 未来会议
+  archives: 历年论文集
+  profiles: 会议画像
+  calendar: 近期节点
+  directory: 各会议的完整日程
+  next: 下一届待官宣
+  directory_note: 展开会议可查看已记录的投稿、评审与会期节点。注明时刻的日期已换算为北京时间，其余保留来源日期。
+  more_filters: 按关注分组、研究匹配或当届阶段筛选
+  group: 关注分组
+  all: 全部
+  groups:
+    CCF-A: CCF-A 重点会议
+    医学影像核心: 医学影像核心
+    方法与交叉会议: 方法与交叉会议
+  phase_label: 日程阶段
+  phases:
+    held: 会期已过
+    meeting: 会议进行中
+    preconference: 通知后筹备
+    reviewing: 投稿截止后
+    discussion: 回应或评审期
+    cfp: 已发布征稿
+    waiting: 等待公告
+  closed: 已过会期
+  announcement: 征稿公告已发布
+  no_cfp: 征稿公告待核实
+  website: 会议官网
+  portal: 投稿系统
+  reviews:
+    unverified: 评审公开范围待核实
+    private: 评审意见不公开
+    public: 评审意见公开
+  tentative: 暂定
+  conflicting: 官方来源中的日期差异
+  no_dates: 暂无已公布的日程。
+  rank: CCF 类别
+  any_rank: 全部类别
+  unlisted: 本版目录未收录
+  quality: 题录状态
+  any_quality: 全部状态
+  pending: 有研究论文待补摘要
+  data_status: 目录数据状态
+  pending_count: 篇研究论文待补摘要
+  nonresearch_count: 条材料无需摘要
+  records_label: 条题录
+  browse_papers: 查看本系列论文
+  profile: 会议画像
+  timetable: 当届日程
+en:
+  series: Conference series
+  editions: Catalogued editions
+  records: Catalogue records
+  abstracts: Abstracts in source library
+  jump: Jump to a conference
+  research: Research trends
+  papers: Paper library
+  future: Upcoming meetings
+  archives: Proceedings
+  profiles: Venue profiles
+  calendar: Upcoming milestones
+  directory: Schedules by conference
+  next: Next edition unannounced
+  directory_note: Expand a meeting for its submission, review and conference dates. Exact times use Beijing time. Date-only entries retain the source calendar date.
+  more_filters: Filter by tracking group, research fit or calendar stage
+  group: Tracking group
+  all: All
+  groups:
+    CCF-A: CCF-A focus
+    医学影像核心: Medical imaging focus
+    方法与交叉会议: Methods and interdisciplinary venues
+  phase_label: Calendar stage
+  phases:
+    held: Meeting ended
+    meeting: Meeting in progress
+    preconference: After decisions
+    reviewing: After submission deadline
+    discussion: Response or review period
+    cfp: Call published
+    waiting: Awaiting announcement
+  closed: Meeting ended
+  announcement: Call for papers published
+  no_cfp: Call for papers unconfirmed
+  website: Conference website
+  portal: Submission platform
+  reviews:
+    unverified: Review visibility unverified
+    private: Reviews are private
+    public: Reviews are public
+  tentative: Tentative
+  conflicting: Dates that differ across official sources
+  no_dates: No announced dates in the source.
+  rank: CCF class
+  any_rank: All classes
+  unlisted: Unlisted in this edition
+  quality: Catalogue status
+  any_quality: All records
+  pending: Research abstracts pending
+  data_status: Catalogue coverage
+  pending_count: research abstracts pending
+  nonresearch_count: records for which abstracts do not apply
+  records_label: records
+  browse_papers: Browse this series
+  profile: Venue profile
+  timetable: Edition schedule

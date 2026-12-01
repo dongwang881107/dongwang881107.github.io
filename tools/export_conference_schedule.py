@@ -43,6 +43,31 @@ ENGLISH_LABELS = {
     "Paris卫星整体活动": "Paris satellite programme",
 }
 
+# Additional lifecycle milestones shown in the detailed series directory.
+MILESTONES = {
+    "author_registration": "Author registration deadline",
+    "author_response": "Author response window",
+    "author_response_deadline": "Author response deadline",
+    "author_response_start": "Author response opens",
+    "camera_ready": "Camera-ready deadline",
+    "discussion": "Author–reviewer discussion",
+    "early_registration": "Early registration deadline",
+    "first_stage_rejection": "First-stage rejection notification",
+    "meta_review": "Meta-review period",
+    "phase1_decision": "First-stage decision",
+    "presentation_material": "Presentation materials due",
+    "proceedings_preview": "Proceedings preview",
+    "programme_open": "Online programme opens",
+    "rebuttal_end": "Rebuttal deadline",
+    "registration_open": "Registration opens",
+    "review_due": "Review deadline",
+    "review_period": "Review period",
+    "reviews_release": "Reviews released to authors",
+    "submission_open": "Submission opens",
+    "technical_sessions": "Main technical sessions",
+    "workshops": "Workshops",
+}
+
 
 def official_url(source):
     url = source["url"]
@@ -109,6 +134,75 @@ def pending_row(conference, source, *, unannounced=False):
         zh = "官网日程暂定，等待确认。"
         en = "The dates on the official site are tentative."
     return {"conference": conference, "label_zh": zh, "label_en": en, "source": official_url(source)}
+
+
+def calendar_phase(intervals, as_of, announced):
+    def active(kinds):
+        return any(kind in kinds and first <= as_of <= last for first, last, kind, _ in intervals)
+
+    meetings = [last for _, last, kind, _ in intervals if kind in {"conference", "conference_session"}]
+    if active({"conference", "conference_session"}):
+        return "meeting"
+    if meetings and max(meetings) < as_of:
+        return "held"
+    if active({"author_response", "discussion", "review_period"}):
+        return "discussion"
+    if any(kind == "decision" and last < as_of for _, last, kind, _ in intervals):
+        return "preconference"
+    if any(kind == "paper_deadline" and last < as_of for _, last, kind, _ in intervals):
+        return "reviewing"
+    return "cfp" if announced else "waiting"
+
+
+def series_directory(series, editions, sources, as_of):
+    by_id = {edition["edition_id"]: edition for edition in editions}
+    directory = []
+    for series_id, entry in series.items():
+        ed = by_id[entry["primary_edition_id"]]
+        milestones = []
+        intervals = []
+        for event in ed["events"]:
+            source = sources.get(event["source_id"])
+            if not event.get("start_date") or not source or source["status"] != "ok":
+                continue
+            fields, first, last = timing(event)
+            kind = event["event_type"]
+            default = EVENTS[kind][1] if kind in EVENTS else MILESTONES.get(kind, kind.replace("_", " ").capitalize())
+            milestones.append({
+                "zh": event["label"], "en": ENGLISH_LABELS.get(event["label"], default),
+                **fields, "confidence": event["confidence"], "url": official_url(source),
+            })
+            if event["confidence"] == "verified":
+                intervals.append((first, last, kind, milestones[-1]))
+        record = {
+            "id": series_id,
+            "name": entry["display_name"],
+            "group": entry.get("user_group"),
+            "year": ed["year"] if ed["year_confirmation"] == "confirmed" else None,
+            "home": official_url(sources[ed["official_home_source_id"]]),
+            "cfp": ed["cfp_status"],
+            "phase": calendar_phase(intervals, as_of, ed["cfp_status"] == "published"),
+            "milestones": sorted(milestones, key=lambda ev: (ev["start"], ev.get("clock", ""))),
+        }
+        upcoming = [item for item in intervals if item[1] >= as_of]
+        if upcoming:
+            record["next"] = min(upcoming, key=lambda item: (max(as_of, item[0]), item[1], item[3].get("clock", "")))[3]
+        portal = ed.get("submission_system") or {}
+        if portal.get("url"):
+            record["portal"] = official_url(portal)
+        review = ed.get("visibility", {}).get("review_public")
+        record["reviews"] = "public" if review is True else "private" if review is False else "unverified"
+        alternatives = []
+        for conflict in ed.get("conflicts", []):
+            for alternative in conflict.get("alternatives", []):
+                source = sources.get(alternative.get("source_id"))
+                start = alternative.get("start") or alternative.get("date")
+                if start and source:
+                    alternatives.append({"start": start, "end": alternative.get("end"), "url": official_url(source)})
+        if alternatives:
+            record["alternatives"] = alternatives
+        directory.append(record)
+    return directory
 
 
 def export_schedule(watchlist, as_of, horizon_days):
@@ -180,6 +274,7 @@ def export_schedule(watchlist, as_of, horizon_days):
         "horizon_days": horizon_days,
         "events": [item[-1] for item in schedule],
         "pending": [pending[name] for name in sorted(pending)],
+        "series": series_directory(series, watchlist["editions"], sources, as_of),
     }
 
 

@@ -1,0 +1,61 @@
+.conference-profiles .profile-controls {
+  grid-template-columns: minmax(12rem, 2fr) repeat(2, minmax(8rem, 1fr)) auto;
+}
+
+.profile-list {
+  border-block-start: 1px solid var(--line);
+}
+
+.profile-entry {
+  border-block-end: 1px solid var(--line);
+  scroll-margin-block-start: 1rem;
+}
+
+.profile-entry > summary {
+  padding: .85rem .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.profile-summary {
+  display: inline-flex;
+  width: calc(100% - 1.6rem);
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3rem 1rem;
+  vertical-align: top;
+}
+
+.profile-identity, .profile-links {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+}
+
+.profile-identity strong { color: var(--ink); }
+.profile-topics, .profile-fit { color: var(--muted); font-size: .9rem; }
+
+.profile-body {
+  padding: .15rem .85rem 1.1rem;
+  border-inline-start: 2px solid var(--line);
+  margin: 0 0 .75rem 1rem;
+}
+
+.profile-body p { margin: 0 0 .35rem; }
+.profile-name { font-weight: 600; }
+.profile-body dl { margin: .75rem 0; }
+.profile-body dt { font-weight: 600; }
+.profile-body dd { margin: .1rem 0 .65rem; }
+
+@media (max-width: 46rem) {
+  .conference-profiles .profile-controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .profile-controls .conference-archive-field:first-child { grid-column: 1 / -1; }
+  .profile-controls button { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 34rem) {
+  .profile-summary { flex-direction: column; }
+  .profile-entry > summary { padding-block: .7rem; }
+}

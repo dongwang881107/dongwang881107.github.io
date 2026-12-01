@@ -1,0 +1,35 @@
+.conference-research h3 { margin-block: 1.4rem .35rem; }
+.conference-research h4 { margin-block: .8rem .3rem; }
+.conference-research p { max-inline-size: 76ch; }
+.conference-research .research-corpus { margin-block: .15rem .45rem; font-size: .92rem; color: var(--muted); }
+.conference-research details { padding-block: .75rem; border-block-end: 1px solid var(--line); }
+.conference-research details details { padding-inline-start: .85rem; border-inline-start: 2px solid var(--line); border-block-end: none; }
+.conference-research summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.conference-research .conference-review-findings { margin-block-start: 1rem; }
+.research-topics, .research-tags { display: grid; list-style: none; margin: .55rem 0 1rem; padding: 0; gap: .25rem 1.15rem; }
+.research-topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.research-topics li { margin: 0; border-block-end: 1px solid var(--line); }
+.research-topics a { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; padding: .4rem 0; }
+.research-topics strong, .research-tags span, .research-table { font-variant-numeric: tabular-nums; }
+.research-tags { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.research-tags span { margin-inline-start: .2rem; color: var(--muted); }
+.research-references { padding-inline-start: 1.4rem; }
+.research-references li { margin-block: .3rem; }
+.research-references p { margin: .1rem 0 .6rem; }
+.research-scroll { max-inline-size: 100%; overflow-x: auto; }
+.research-table { border-collapse: collapse; width: 100%; font-size: .91rem; line-height: 1.4; }
+.research-table caption { padding-block: .55rem; text-align: start; }
+.research-table td, .research-table th { padding: .42rem .55rem; border-block-end: 1px solid var(--line); text-align: end; }
+.research-table thead, .research-table tbody tr:nth-child(even) { background: var(--soft); }
+.research-table th:first-child { text-align: start; }
+.research-picker select { max-width: 100%; margin-inline-start: .5rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: .35rem; }
+.research-rate-chart:not([hidden]) {
+  display: inline-block;
+  width: clamp(2rem, 8vw, 5rem);
+  height: .42rem;
+  margin-inline-end: .4rem;
+  text-align: start;
+  vertical-align: middle;
+  background: var(--line);
+}
+.research-rate-chart > span { display: block; height: 100%; background: var(--accent); }

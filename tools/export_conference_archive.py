@@ -208,6 +208,8 @@ def export_archive(root, as_of=None):
             "coverage": coverage,
             "records": records,
             "abstracts": abstracts,
+            "pending": pending,
+            "nonresearch": nonresearch,
         }
         ccf = series[sid].get("ccf_class")
         if ccf in {"A", "B", "C"}:
@@ -233,6 +235,8 @@ def export_archive(root, as_of=None):
         "series_count": len({item["series"] for item in editions}),
         "record_count": sum(item["records"] for item in editions),
         "abstract_count": sum(item["abstracts"] for item in editions),
+        "pending_count": sum(item["pending"] for item in editions),
+        "nonresearch_count": sum(item["nonresearch"] for item in editions),
         "editions": editions,
     }
 

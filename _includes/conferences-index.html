@@ -2,27 +2,50 @@
 {% assign schedule = site.data.conference_schedule %}
 {% assign archive = site.data.conference_archive %}
 {% assign review = site.data.conference_review.languages[page.lang] %}
+{% assign wb = site.data.conference_workbench[page.lang] %}
 
 <div class="conference-tracker" data-conference-tracker>
   <div id="conference-top" tabindex="-1">
     {% include section-heading.html %}
+    {% if archive.editions.size > 0 %}
+      <dl class="conference-metrics">
+        <div><dt>{{ wb.series }}</dt><dd>{{ archive.series_count }}</dd></div>
+        <div><dt>{{ wb.editions }}</dt><dd>{{ archive.edition_count }}</dd></div>
+        <div><dt>{{ wb.records }}</dt><dd>{{ archive.record_count }}</dd></div>
+        <div><dt>{{ wb.abstracts }}</dt><dd>{{ archive.abstract_count }}</dd></div>
+      </dl>
+      <details class="conference-jump">
+        <summary>{{ wb.jump }}</summary>
+        <nav aria-label="{{ wb.jump }}">
+          {% for item in schedule.series %}<a href="#series-{{ item.id | escape }}">{{ item.name | escape }}</a>{% endfor %}
+        </nav>
+      </details>
+    {% endif %}
   </div>
 
   <nav class="conference-view-nav" aria-label="{{ copy.browse | escape }}">
-    <a href="#conference-schedule" data-conference-view-link>{{ copy.views.upcoming | escape }}</a>
+    {% if review %}<a href="#view-research" data-conference-view-link>{{ wb.research | escape }}</a>{% endif %}
     {% if archive.editions.size > 0 %}
-      <a href="#conference-papers" data-conference-view-link>{{ copy.views.papers | escape }}</a>
-      <a href="#conference-archive" data-conference-view-link>{{ copy.views.archive | escape }}</a>
+      <a href="#view-papers" data-conference-view-link>{{ wb.papers | escape }}</a>
     {% endif %}
-    {% if review %}<a href="#conference-review" data-conference-view-link>{{ copy.views.review | escape }}</a>{% endif %}
+    <a href="#view-future" data-conference-view-link>{{ wb.future | escape }}</a>
+    {% if archive.editions.size > 0 %}<a href="#view-archives" data-conference-view-link>{{ wb.archives | escape }}</a>{% endif %}
+    <a href="#view-profiles" data-conference-view-link>{{ wb.profiles | escape }}</a>
   </nav>
 
+  {% if review %}
+    {% include conference-review.html review=review papers_label=copy.archive.papers top_label=copy.views.top %}
+  {% endif %}
+  {% if archive.editions.size > 0 %}
+    {% assign conference_years = archive.editions | group_by: 'year' %}
+    {% include conference-papers.html groups=conference_years labels=copy.archive.proceedings top_label=copy.views.top %}
+  {% endif %}
   {% if schedule %}
     {% include conference-schedule.html schedule=schedule copy=copy %}
   {% else %}
     {% assign editions = site.conference_editions | where: 'lang', page.lang | sort: 'date' %}
     <section class="conference-schedule" id="conference-schedule" aria-labelledby="conference-agenda" data-conference-view>
-      <h2 id="conference-agenda" class="conference-view-heading" tabindex="-1">{{ copy.schedule | escape }}</h2>
+      <h2 id="view-future" class="conference-view-heading" tabindex="-1">{{ copy.schedule | escape }}</h2>
       {% if editions.size > 0 %}
         <ul class="archive-list" aria-label="{{ copy.editions | escape }}">
           {% for edition in editions %}
@@ -44,13 +67,9 @@
   {% endif %}
 
   {% if archive.editions.size > 0 %}
-    {% assign conference_years = archive.editions | group_by: 'year' %}
-    {% include conference-papers.html groups=conference_years labels=copy.archive.proceedings top_label=copy.views.top %}
     {% include conference-archive.html archive=archive groups=conference_years labels=copy.archive top_label=copy.views.top %}
   {% endif %}
-  {% if review %}
-    {% include conference-review.html review=review papers_label=copy.archive.papers top_label=copy.views.top %}
-  {% endif %}
+  {% include conference-profiles.html %}
 
   <a class="conference-view-button conference-top-floating" href="#conference-top" data-conference-top-link data-conference-floating-top hidden>{{ copy.views.top | escape }}</a>
 </div>

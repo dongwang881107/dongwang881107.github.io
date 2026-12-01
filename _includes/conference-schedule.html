@@ -2,7 +2,8 @@
 {% assign schedule_copy = include.copy %}
 {% assign schedule_categories = 'submission,decision,conference' | split: ',' %}
 <section class="conference-schedule" id="conference-schedule" data-conference-view aria-labelledby="conference-schedule-heading">
-  <h2 class="conference-view-heading" id="conference-schedule-heading" tabindex="-1">{{ schedule_copy.views.upcoming | escape }}</h2>
+  <div id="view-future"></div>
+  <h2 class="conference-view-heading" id="conference-schedule-heading" tabindex="-1">{{ wb.calendar | escape }}</h2>
   <nav class="conference-schedule-tabs" aria-label="{{ schedule_copy.views.schedule_browse | escape }}">
     {% for key in schedule_categories %}
       {% assign count = schedule_data.events | where: 'kind', key | size %}
@@ -111,5 +112,6 @@
     </section>
   {% endif %}
 
+  {% if schedule_data.series %}{% include conference-series-schedules.html series=schedule_data.series %}{% endif %}
   {% include conference-top-link.html label=schedule_copy.views.top %}
 </section>

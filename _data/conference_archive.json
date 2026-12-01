@@ -4,6 +4,8 @@
   "series_count": 20,
   "record_count": 126989,
   "abstract_count": 125888,
+  "pending_count": 1037,
+  "nonresearch_count": 64,
   "editions": [
     {
       "id": "AAAI-2026-proceedings",
@@ -13,6 +15,8 @@
       "coverage": "metadata",
       "records": 4920,
       "abstracts": 4920,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2026-01-20",
       "end": "2026-01-27",
@@ -39,6 +43,8 @@
       "coverage": "program",
       "records": 1703,
       "abstracts": 1703,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2026-11-10",
       "end": "2026-11-14",
@@ -66,6 +72,8 @@
       "coverage": "proceedings",
       "records": 588,
       "abstracts": 588,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "start": "2026-05-02",
       "end": "2026-05-05",
@@ -88,6 +96,8 @@
       "coverage": "proceedings",
       "records": 196,
       "abstracts": 196,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2026-06-29",
       "end": "2026-07-03",
@@ -110,6 +120,8 @@
       "coverage": "proceedings",
       "records": 4042,
       "abstracts": 4042,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2026-06-05",
       "end": "2026-06-07",
@@ -132,6 +144,8 @@
       "coverage": "catalog",
       "records": 2834,
       "abstracts": 2834,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2026-09-10",
       "end": "2026-09-12",
@@ -159,6 +173,8 @@
       "coverage": "metadata",
       "records": 4589,
       "abstracts": 4313,
+      "pending": 269,
+      "nonresearch": 7,
       "ccf": "B",
       "start": "2026-05-04",
       "end": "2026-05-08",
@@ -181,6 +197,8 @@
       "coverage": "metadata",
       "records": 635,
       "abstracts": 634,
+      "pending": 1,
+      "nonresearch": 0,
       "ccf": "C",
       "start": "2026-09-13",
       "end": "2026-09-17",
@@ -203,6 +221,8 @@
       "coverage": "proceedings",
       "records": 5351,
       "abstracts": 5351,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2026-04-23",
       "end": "2026-04-25",
@@ -225,6 +245,8 @@
       "coverage": "proceedings",
       "records": 6552,
       "abstracts": 6552,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2026-07-07",
       "end": "2026-07-09",
@@ -247,6 +269,8 @@
       "coverage": "proceedings",
       "records": 715,
       "abstracts": 715,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "start": "2026-08-17",
       "end": "2026-08-22",
@@ -269,6 +293,8 @@
       "coverage": "catalog",
       "records": 1165,
       "abstracts": 1165,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2026-09-27",
       "end": "2026-10-01",
@@ -295,6 +321,8 @@
       "coverage": "proceedings",
       "records": 221,
       "abstracts": 221,
+      "pending": 0,
+      "nonresearch": 0,
       "start": "2026-07-08",
       "end": "2026-07-10",
       "sources": [
@@ -316,6 +344,8 @@
       "coverage": "proceedings",
       "records": 330,
       "abstracts": 330,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2026-08-18",
       "end": "2026-08-20",
@@ -338,6 +368,8 @@
       "coverage": "proceedings",
       "records": 3486,
       "abstracts": 3486,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-02-25",
       "end": "2025-03-04",
@@ -360,6 +392,8 @@
       "coverage": "catalog",
       "records": 1250,
       "abstracts": 1247,
+      "pending": 3,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-10-27",
       "end": "2025-10-31",
@@ -387,6 +421,8 @@
       "coverage": "proceedings",
       "records": 583,
       "abstracts": 583,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "sources": [
         {
@@ -403,6 +439,8 @@
       "coverage": "metadata",
       "records": 1244,
       "abstracts": 1239,
+      "pending": 0,
+      "nonresearch": 5,
       "ccf": "B",
       "sources": [
         {
@@ -419,6 +457,8 @@
       "coverage": "proceedings",
       "records": 276,
       "abstracts": 276,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "sources": [
         {
@@ -435,6 +475,8 @@
       "coverage": "proceedings",
       "records": 181,
       "abstracts": 181,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -451,6 +493,8 @@
       "coverage": "proceedings",
       "records": 2871,
       "abstracts": 2871,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-06-13",
       "end": "2025-06-15",
@@ -473,6 +517,8 @@
       "coverage": "metadata",
       "records": 3296,
       "abstracts": 3272,
+      "pending": 19,
+      "nonresearch": 5,
       "ccf": "B",
       "start": "2025-04-06",
       "end": "2025-04-11",
@@ -495,6 +541,8 @@
       "coverage": "proceedings",
       "records": 2701,
       "abstracts": 2701,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-10-21",
       "end": "2025-10-23",
@@ -517,6 +565,8 @@
       "coverage": "metadata",
       "records": 489,
       "abstracts": 172,
+      "pending": 310,
+      "nonresearch": 7,
       "ccf": "C",
       "start": "2025-09-14",
       "end": "2025-09-17",
@@ -539,6 +589,8 @@
       "coverage": "proceedings",
       "records": 3703,
       "abstracts": 3703,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-04-24",
       "end": "2025-04-26",
@@ -561,6 +613,8 @@
       "coverage": "metadata",
       "records": 1004,
       "abstracts": 995,
+      "pending": 2,
+      "nonresearch": 7,
       "ccf": "B",
       "sources": [
         {
@@ -577,6 +631,8 @@
       "coverage": "proceedings",
       "records": 3330,
       "abstracts": 3330,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-07-15",
       "end": "2025-07-17",
@@ -599,6 +655,8 @@
       "coverage": "catalog",
       "records": 1027,
       "abstracts": 1027,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2025-09-23",
       "end": "2025-09-27",
@@ -625,6 +683,8 @@
       "coverage": "proceedings",
       "records": 110,
       "abstracts": 109,
+      "pending": 0,
+      "nonresearch": 1,
       "start": "2025-07-09",
       "end": "2025-07-11",
       "sources": [
@@ -646,6 +706,8 @@
       "coverage": "proceedings",
       "records": 5823,
       "abstracts": 5823,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2025-12-03",
       "end": "2025-12-05",
@@ -668,6 +730,8 @@
       "coverage": "proceedings",
       "records": 229,
       "abstracts": 229,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -684,6 +748,8 @@
       "coverage": "proceedings",
       "records": 2865,
       "abstracts": 2865,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -700,6 +766,8 @@
       "coverage": "proceedings",
       "records": 269,
       "abstracts": 269,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "sources": [
         {
@@ -716,6 +784,8 @@
       "coverage": "metadata",
       "records": 1237,
       "abstracts": 1233,
+      "pending": 4,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -732,6 +802,8 @@
       "coverage": "metadata",
       "records": 1158,
       "abstracts": 1145,
+      "pending": 13,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -748,6 +820,8 @@
       "coverage": "proceedings",
       "records": 263,
       "abstracts": 263,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "sources": [
         {
@@ -764,6 +838,8 @@
       "coverage": "program",
       "records": 2716,
       "abstracts": 2716,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -784,6 +860,8 @@
       "coverage": "proceedings",
       "records": 2387,
       "abstracts": 2387,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2024-10-01",
       "end": "2024-10-04",
@@ -806,6 +884,8 @@
       "coverage": "metadata",
       "records": 2697,
       "abstracts": 2637,
+      "pending": 53,
+      "nonresearch": 7,
       "ccf": "B",
       "sources": [
         {
@@ -822,6 +902,8 @@
       "coverage": "metadata",
       "records": 599,
       "abstracts": 251,
+      "pending": 344,
+      "nonresearch": 4,
       "ccf": "C",
       "sources": [
         {
@@ -838,6 +920,8 @@
       "coverage": "proceedings",
       "records": 2260,
       "abstracts": 2260,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -854,6 +938,8 @@
       "coverage": "metadata",
       "records": 662,
       "abstracts": 658,
+      "pending": 2,
+      "nonresearch": 2,
       "ccf": "B",
       "sources": [
         {
@@ -870,6 +956,8 @@
       "coverage": "proceedings",
       "records": 2610,
       "abstracts": 2610,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -886,6 +974,8 @@
       "coverage": "proceedings",
       "records": 947,
       "abstracts": 946,
+      "pending": 0,
+      "nonresearch": 1,
       "ccf": "C",
       "start": "2024-12-01",
       "end": "2024-12-05",
@@ -908,6 +998,8 @@
       "coverage": "catalog",
       "records": 856,
       "abstracts": 856,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -928,6 +1020,8 @@
       "coverage": "proceedings",
       "records": 117,
       "abstracts": 117,
+      "pending": 0,
+      "nonresearch": 0,
       "sources": [
         {
           "kind": "proceedings",
@@ -943,6 +1037,8 @@
       "coverage": "proceedings",
       "records": 4493,
       "abstracts": 4493,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2024-12-11",
       "end": "2024-12-13",
@@ -965,6 +1061,8 @@
       "coverage": "proceedings",
       "records": 2023,
       "abstracts": 2021,
+      "pending": 0,
+      "nonresearch": 2,
       "ccf": "A",
       "sources": [
         {
@@ -981,6 +1079,8 @@
       "coverage": "metadata",
       "records": 1013,
       "abstracts": 1009,
+      "pending": 4,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -997,6 +1097,8 @@
       "coverage": "program",
       "records": 2359,
       "abstracts": 2359,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1017,6 +1119,8 @@
       "coverage": "proceedings",
       "records": 2156,
       "abstracts": 2156,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "start": "2023-10-04",
       "end": "2023-10-06",
@@ -1039,6 +1143,8 @@
       "coverage": "program",
       "records": 1574,
       "abstracts": 1574,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1055,6 +1161,8 @@
       "coverage": "proceedings",
       "records": 1828,
       "abstracts": 1828,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1071,6 +1179,8 @@
       "coverage": "catalog",
       "records": 730,
       "abstracts": 730,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2023-10-08",
       "end": "2023-10-12",
@@ -1093,6 +1203,8 @@
       "coverage": "proceedings",
       "records": 112,
       "abstracts": 112,
+      "pending": 0,
+      "nonresearch": 0,
       "sources": [
         {
           "kind": "proceedings",
@@ -1108,6 +1220,8 @@
       "coverage": "proceedings",
       "records": 3540,
       "abstracts": 3540,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1124,6 +1238,8 @@
       "coverage": "proceedings",
       "records": 1624,
       "abstracts": 1624,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1140,6 +1256,8 @@
       "coverage": "proceedings",
       "records": 277,
       "abstracts": 277,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "C",
       "sources": [
         {
@@ -1156,6 +1274,8 @@
       "coverage": "metadata",
       "records": 829,
       "abstracts": 818,
+      "pending": 11,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1176,6 +1296,8 @@
       "coverage": "proceedings",
       "records": 2074,
       "abstracts": 2072,
+      "pending": 2,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1192,6 +1314,8 @@
       "coverage": "proceedings",
       "records": 1645,
       "abstracts": 1645,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -1208,6 +1332,8 @@
       "coverage": "program",
       "records": 1095,
       "abstracts": 1095,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1224,6 +1350,8 @@
       "coverage": "proceedings",
       "records": 1233,
       "abstracts": 1233,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1240,6 +1368,8 @@
       "coverage": "catalog",
       "records": 573,
       "abstracts": 573,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "start": "2022-09-18",
       "end": "2022-09-22",
@@ -1262,6 +1392,8 @@
       "coverage": "proceedings",
       "records": 98,
       "abstracts": 98,
+      "pending": 0,
+      "nonresearch": 0,
       "sources": [
         {
           "kind": "proceedings",
@@ -1277,6 +1409,8 @@
       "coverage": "proceedings",
       "records": 2834,
       "abstracts": 2834,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1293,6 +1427,8 @@
       "coverage": "metadata",
       "records": 1619,
       "abstracts": 1612,
+      "pending": 0,
+      "nonresearch": 7,
       "ccf": "A",
       "sources": [
         {
@@ -1313,6 +1449,8 @@
       "coverage": "proceedings",
       "records": 2334,
       "abstracts": 2334,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {
@@ -1329,6 +1467,8 @@
       "coverage": "proceedings",
       "records": 1358,
       "abstracts": 1358,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -1345,6 +1485,8 @@
       "coverage": "metadata",
       "records": 1084,
       "abstracts": 1075,
+      "pending": 0,
+      "nonresearch": 9,
       "ccf": "A",
       "sources": [
         {
@@ -1361,6 +1503,8 @@
       "coverage": "proceedings",
       "records": 776,
       "abstracts": 776,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "B",
       "sources": [
         {
@@ -1377,6 +1521,8 @@
       "coverage": "proceedings",
       "records": 621,
       "abstracts": 621,
+      "pending": 0,
+      "nonresearch": 0,
       "ccf": "A",
       "sources": [
         {

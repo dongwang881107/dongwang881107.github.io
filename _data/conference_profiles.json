@@ -1,0 +1,665 @@
+{
+  "verified": "2026-10-26",
+  "series": [
+    {
+      "id": "CVPR",
+      "name": "CVPR",
+      "full_name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "tier": "A",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
+      "scope_date": "2026-10-22",
+      "copy": {
+        "zh-CN": {
+          "scope": "计算机视觉与模式识别，覆盖图像理解、视觉表示、生成、三维视觉及视觉系统。",
+          "fit": "图像重建、复原和生成模型可用于医学影像；同时关注分割、配准与基础模型。",
+          "topics": [
+            "重建与复原",
+            "生成式成像",
+            "分割与配准"
+          ],
+          "note": "需检验医学域与成像物理适配，通用视觉指标不能替代医学验证。"
+        },
+        "en": {
+          "scope": "Computer vision and pattern recognition, including image understanding, representation learning, generation, 3D vision and vision systems.",
+          "fit": "Reconstruction, restoration and generative models offer methods for medical imaging, alongside segmentation, registration and foundation models.",
+          "topics": [
+            "Reconstruction and restoration",
+            "Generative imaging",
+            "Segmentation and registration"
+          ],
+          "note": "Assess compatibility with the acquisition physics and validate on medical data."
+        }
+      }
+    },
+    {
+      "id": "ICCV",
+      "name": "ICCV",
+      "full_name": "International Conference on Computer Vision",
+      "tier": "A",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://iccv.thecvf.com/Conferences/2025/CallForPapers",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "计算机视觉的理论、算法与应用，包括视觉理解、三维几何、图像建模和学习。",
+          "fit": "适合持续追踪逆成像、三维重建、图像复原及可迁移到医学影像的视觉方法。",
+          "topics": [
+            "逆成像",
+            "三维重建",
+            "视觉基础模型"
+          ],
+          "note": "医学应用论文只是部分内容；按具体任务筛选。"
+        },
+        "en": {
+          "scope": "Theory, algorithms and applications of computer vision, including visual understanding, 3D geometry, image modelling and learning.",
+          "fit": "A source of methods for inverse imaging, 3D reconstruction and restoration that can be tested on medical images.",
+          "topics": [
+            "Inverse imaging",
+            "3D reconstruction",
+            "Vision foundation models"
+          ],
+          "note": "Select papers by imaging task since medical applications form a subset of the programme."
+        }
+      }
+    },
+    {
+      "id": "NeurIPS",
+      "name": "NeurIPS",
+      "full_name": "Conference on Neural Information Processing Systems",
+      "tier": "A",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://neurips.cc/Conferences/2026/CallForPapers",
+      "scope_date": "2026-10-22",
+      "copy": {
+        "zh-CN": {
+          "scope": "机器学习、统计学习、神经计算与相关跨学科研究，兼顾理论、方法和应用。",
+          "fit": "关注生成先验、扩散逆问题、物理引导学习、不确定性及稳健性，可迁移至医学重建。",
+          "topics": [
+            "生成先验",
+            "不确定性",
+            "物理引导学习"
+          ],
+          "note": "会议范围很广，优先筛选成像反问题和科学机器学习。"
+        },
+        "en": {
+          "scope": "Machine learning, statistical learning, neural computation and interdisciplinary research across theory, methods and applications.",
+          "fit": "Generative priors, diffusion-based inverse problems, physics-guided learning and uncertainty estimates are relevant to medical reconstruction.",
+          "topics": [
+            "Generative priors",
+            "Uncertainty",
+            "Physics-guided learning"
+          ],
+          "note": "Focus searches on inverse imaging and scientific machine learning."
+        }
+      }
+    },
+    {
+      "id": "ICML",
+      "name": "ICML",
+      "full_name": "International Conference on Machine Learning",
+      "tier": "A",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://icml.cc/Conferences/2026/CallForPapers",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "机器学习的算法、理论与应用，涉及监督与无监督学习、优化、概率建模等。",
+          "fit": "适合学习型重建、优化展开、泛化与鲁棒性方法，也可拓展至数据同化和地球物理。",
+          "topics": [
+            "学习型重建",
+            "优化与泛化",
+            "科学机器学习"
+          ],
+          "note": "方法可迁移性需结合观测模型与数据条件验证。"
+        },
+        "en": {
+          "scope": "Machine learning algorithms, theory and applications, including supervised and unsupervised learning, optimisation and probabilistic modelling.",
+          "fit": "Learned reconstruction, unrolled optimisation and work on generalisation can inform imaging, data assimilation and geophysics.",
+          "topics": [
+            "Learned reconstruction",
+            "Optimisation and generalisation",
+            "Scientific machine learning"
+          ],
+          "note": "Check the observation model and the data conditions before transferring a method."
+        }
+      }
+    },
+    {
+      "id": "ICLR",
+      "name": "ICLR",
+      "full_name": "International Conference on Learning Representations",
+      "tier": "A",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://iclr.cc/Conferences/2027/CallForPapers",
+      "scope_date": "2026-10-22",
+      "copy": {
+        "zh-CN": {
+          "scope": "表示学习与深度学习，包括生成模型、学习与优化机制，以及视觉等领域应用。",
+          "fit": "重点追踪扩散与生成先验、自监督、隐式表示和物理约束模型，服务医学重建与分析。",
+          "topics": [
+            "自监督表示",
+            "扩散先验",
+            "物理约束"
+          ],
+          "note": "CCF类别来自2026正式版；具体论文类型仍单独核验。"
+        },
+        "en": {
+          "scope": "Representation learning and deep learning, including generative models, optimisation and applications in vision.",
+          "fit": "Diffusion priors, self-supervision, implicit representations and physics-constrained models have applications in medical reconstruction and analysis.",
+          "topics": [
+            "Self-supervised representations",
+            "Diffusion priors",
+            "Physical constraints"
+          ],
+          "note": "The CCF tier applies to the conference series. Check the track for each paper."
+        }
+      }
+    },
+    {
+      "id": "AAAI",
+      "name": "AAAI",
+      "full_name": "AAAI Conference on Artificial Intelligence",
+      "tier": "A",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=57",
+      "scope_url": "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+      "scope_date": "2026-10-22",
+      "copy": {
+        "zh-CN": {
+          "scope": "综合人工智能，包括学习、推理、知识表示、规划及多模态等方法与应用。",
+          "fit": "适合医学多模态、知识融合、可信AI，以及中医药知识与推理的交叉阅读。",
+          "topics": [
+            "医学多模态",
+            "知识表示",
+            "中医药AI"
+          ],
+          "note": "综合AI主题占比高，需按成像或医学知识任务过滤。"
+        },
+        "en": {
+          "scope": "Artificial intelligence, including learning, reasoning, knowledge representation, planning and multimodal methods.",
+          "fit": "Relevant topics include multimodal medical AI, knowledge fusion, trustworthy AI and reasoning with traditional Chinese medicine knowledge.",
+          "topics": [
+            "Multimodal medical AI",
+            "Knowledge representation",
+            "Traditional Chinese medicine AI"
+          ],
+          "note": "Narrow searches to a particular imaging or medical-knowledge task."
+        }
+      }
+    },
+    {
+      "id": "ACM-MM",
+      "name": "ACM MM",
+      "full_name": "ACM International Conference on Multimedia",
+      "tier": "A",
+      "field": "graphics",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=47",
+      "scope_url": "https://2026.acmmm.org/site/cfp-guidelines.html",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "多媒体内容的理解、生成、处理和系统，覆盖多模态表示、交互与应用。",
+          "fit": "图文医学理解、影像报告和跨模态融合较相关；方法也可用于中医药多模态数据。",
+          "topics": [
+            "医学图文",
+            "跨模态融合",
+            "多模态生成"
+          ],
+          "note": "部分工作侧重内容或系统；会前目录不等于正式出版。"
+        },
+        "en": {
+          "scope": "Multimedia understanding, generation, processing and systems, including multimodal representations and interaction.",
+          "fit": "Medical image–text understanding, report generation and cross-modal fusion also offer methods for multimodal data in traditional Chinese medicine.",
+          "topics": [
+            "Medical image–text learning",
+            "Cross-modal fusion",
+            "Multimodal generation"
+          ],
+          "note": "Content and systems papers have different goals. Check publication status when using a preliminary programme."
+        }
+      }
+    },
+    {
+      "id": "MICCAI",
+      "name": "MICCAI",
+      "full_name": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "tier": "B",
+      "field": "interdisciplinary",
+      "match": "very_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=71",
+      "scope_url": "https://miccai2026.org/en/CALL-FOR-PAPERS.html",
+      "scope_date": "2026-10-26",
+      "copy": {
+        "zh-CN": {
+          "scope": "医学图像计算与计算机辅助手术/干预，覆盖重建、分析、配准、导航与临床应用。",
+          "fit": "直接覆盖医学成像与图像分析，是重建、配准、分割及临床验证的优先阅读来源。",
+          "topics": [
+            "医学重建",
+            "配准与分割",
+            "术中导航"
+          ],
+          "note": "EIT等具体模态仍须逐篇筛选，不由会议名称推定包含。"
+        },
+        "en": {
+          "scope": "Medical image computing and computer-assisted intervention, including reconstruction, analysis, registration, navigation and clinical applications.",
+          "fit": "A primary source for reconstruction, registration, segmentation and clinical validation in medical imaging.",
+          "topics": [
+            "Medical reconstruction",
+            "Registration and segmentation",
+            "Interventional navigation"
+          ],
+          "note": "Search for individual modalities such as EIT at the paper level."
+        }
+      }
+    },
+    {
+      "id": "ECCV",
+      "name": "ECCV",
+      "full_name": "European Conference on Computer Vision",
+      "tier": "B",
+      "field": "ai",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=58",
+      "scope_url": "https://eccv.ecva.net/Conferences/2026/CallForPapers",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "计算机视觉的理论、算法与应用，包括视觉学习、三维视觉、生成与图像理解。",
+          "fit": "关注图像复原与生成、几何建模及分割配准；适合作为医学成像算法的方法来源。",
+          "topics": [
+            "图像复原",
+            "几何建模",
+            "分割配准"
+          ],
+          "note": "医学问题适配和实验验证需另行完成。"
+        },
+        "en": {
+          "scope": "Computer vision theory, algorithms and applications, including visual learning, 3D vision, generation and image understanding.",
+          "fit": "Restoration, generative methods, geometric modelling, segmentation and registration can inform medical imaging algorithms.",
+          "topics": [
+            "Image restoration",
+            "Geometric modelling",
+            "Segmentation and registration"
+          ],
+          "note": "Validate the chosen method on the medical task and acquisition protocol."
+        }
+      }
+    },
+    {
+      "id": "MIDL",
+      "name": "MIDL",
+      "full_name": "Medical Imaging with Deep Learning",
+      "tier": "unlisted",
+      "field": "unlisted",
+      "match": "very_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F",
+      "scope_url": "https://2027.midl.io/call-for-papers",
+      "scope_date": "2026-10-22",
+      "copy": {
+        "zh-CN": {
+          "scope": "以医学影像深度学习为中心，讨论学习方法、影像任务、数据与模型验证。",
+          "fit": "医学影像与AI直接交汇，尤其适合自监督、少标注学习、重建与可靠性研究。",
+          "topics": [
+            "医学影像学习",
+            "自监督与少标注",
+            "模型验证"
+          ],
+          "note": "未列入已核验CCF第七版，不影响其与个人研究方向的高度匹配。"
+        },
+        "en": {
+          "scope": "Deep learning for medical imaging, including learning methods, imaging tasks, datasets and model validation.",
+          "fit": "Especially relevant to self-supervision, learning with limited annotations, reconstruction and reliability in medical imaging.",
+          "topics": [
+            "Medical imaging with deep learning",
+            "Self-supervision and limited labels",
+            "Model validation"
+          ],
+          "note": "The verified seventh edition of the CCF list has no entry for MIDL."
+        }
+      }
+    },
+    {
+      "id": "ICASSP",
+      "name": "ICASSP",
+      "full_name": "IEEE International Conference on Acoustics, Speech and Signal Processing",
+      "tier": "B",
+      "field": "graphics",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=48",
+      "scope_url": "https://2027.ieeeicassp.org/call-for-papers/",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "声学、语音和信号处理，含统计信号处理、图像/视频、生物医学及学习方法。",
+          "fit": "反问题、估计、重建与生医信号方法可用于EIT和其他医学成像任务。",
+          "topics": [
+            "反问题与估计",
+            "医学重建",
+            "生医信号"
+          ],
+          "note": "语音通信主题很多；EEG/ECG方法与EIT物理模型需区分。"
+        },
+        "en": {
+          "scope": "Acoustics, speech and signal processing, including statistical methods, image and video processing, biomedical signals and learning.",
+          "fit": "Inverse problems, estimation, reconstruction and biomedical signal processing can inform EIT and other medical imaging methods.",
+          "topics": [
+            "Inverse problems and estimation",
+            "Medical reconstruction",
+            "Biomedical signals"
+          ],
+          "note": "When transferring EEG or ECG methods to EIT, check the underlying measurement model."
+        }
+      }
+    },
+    {
+      "id": "ICIP",
+      "name": "ICIP",
+      "full_name": "IEEE International Conference on Image Processing",
+      "tier": "C",
+      "field": "graphics",
+      "match": "high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=49",
+      "scope_url": "https://2027.ieeeicip.org/",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "图像处理及相关应用；具体当届技术主题以正式CFP为准。",
+          "fit": "重建、去噪、超分辨率、配准与压缩等图像算法与核心研究较贴近。",
+          "topics": [
+            "重建与去噪",
+            "超分辨率",
+            "配准"
+          ],
+          "note": "此处为系列主题概括，2027具体CFP主题尚未完整核对。"
+        },
+        "en": {
+          "scope": "Image processing and its applications. Individual calls specify the technical topics for each edition.",
+          "fit": "Reconstruction, denoising, super-resolution, registration and compression are closely related to imaging algorithms.",
+          "topics": [
+            "Reconstruction and denoising",
+            "Super-resolution",
+            "Registration"
+          ],
+          "note": "The cited source describes the series. Detailed topics for 2027 had yet to be verified at the snapshot date."
+        }
+      }
+    },
+    {
+      "id": "AISTATS",
+      "name": "AISTATS",
+      "full_name": "International Conference on Artificial Intelligence and Statistics",
+      "tier": "C",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=59",
+      "scope_url": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "人工智能与统计学交汇，关注统计学习、概率建模、推断、优化及理论。",
+          "fit": "贝叶斯推断、不确定性和统计学习可为病态逆问题与医学模型可靠性提供方法。",
+          "topics": [
+            "贝叶斯推断",
+            "不确定性",
+            "统计学习"
+          ],
+          "note": "与医学影像主要是方法层面联系，应用需自行连接。"
+        },
+        "en": {
+          "scope": "Artificial intelligence and statistics, including statistical learning, probabilistic modelling, inference, optimisation and theory.",
+          "fit": "Bayesian inference, uncertainty quantification and statistical learning provide tools for ill-posed inverse problems and medical model reliability.",
+          "topics": [
+            "Bayesian inference",
+            "Uncertainty",
+            "Statistical learning"
+          ],
+          "note": "Select a method with assumptions suited to the intended medical application."
+        }
+      }
+    },
+    {
+      "id": "UAI",
+      "name": "UAI",
+      "full_name": "Conference on Uncertainty in Artificial Intelligence",
+      "tier": "B",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=58",
+      "scope_url": "https://www.auai.org/uai2026/call_for_papers",
+      "scope_date": "2026-10-26",
+      "copy": {
+        "zh-CN": {
+          "scope": "不确定性下的学习、推断和决策，涉及概率模型、因果推断与相关理论及应用。",
+          "fit": "适合先验建模、后验推断、模型失配与可靠性研究，能补充成像重建的置信分析。",
+          "topics": [
+            "概率推断",
+            "先验与模型失配",
+            "可靠性"
+          ],
+          "note": "较少直接围绕某一成像模态组织内容。"
+        },
+        "en": {
+          "scope": "Learning, inference and decision-making under uncertainty, including probabilistic models and causal inference.",
+          "fit": "Prior modelling, posterior inference and model mismatch offer ways to study the reliability of imaging reconstructions.",
+          "topics": [
+            "Probabilistic inference",
+            "Priors and model mismatch",
+            "Reliability"
+          ],
+          "note": "Look for the inference problem or uncertainty model when searching across modalities."
+        }
+      }
+    },
+    {
+      "id": "BMVC",
+      "name": "BMVC",
+      "full_name": "British Machine Vision Conference",
+      "tier": "C",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=59",
+      "scope_url": "https://bmvc2026.bmva.org/calls/call-for-papers/",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "机器视觉、图像处理与模式识别的理论、方法和应用。",
+          "fit": "视觉分析、分割和图像恢复方法可迁移到医学影像；适合作为专题补充。",
+          "topics": [
+            "视觉分析",
+            "分割",
+            "图像恢复"
+          ],
+          "note": "并非医学专门会议，需结合数据和物理条件筛选。"
+        },
+        "en": {
+          "scope": "Machine vision, image processing and pattern recognition across theory, methods and applications.",
+          "fit": "Visual analysis, segmentation and restoration offer additional methods to test on medical images.",
+          "topics": [
+            "Visual analysis",
+            "Segmentation",
+            "Image restoration"
+          ],
+          "note": "Check the intended medical dataset and acquisition conditions before transferring results."
+        }
+      }
+    },
+    {
+      "id": "ICME",
+      "name": "ICME",
+      "full_name": "IEEE International Conference on Multimedia and Expo",
+      "tier": "B",
+      "field": "graphics",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=48",
+      "scope_url": "https://2027.ieeeicme.org/authors/call-for-papers",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "多媒体处理与理解、通信、系统和应用，覆盖图像视频与多模态技术。",
+          "fit": "医学影像分析和多模态融合相关；也可关注高效部署和图像质量方法。",
+          "topics": [
+            "医学影像分析",
+            "多模态融合",
+            "高效模型"
+          ],
+          "note": "当前论文库是2025主会卷，2026主会出版仍待核实。"
+        },
+        "en": {
+          "scope": "Multimedia processing, understanding, communication, systems and applications, including images, video and multimodal methods.",
+          "fit": "Medical image analysis, multimodal fusion, efficient deployment and image quality assessment are relevant topics.",
+          "topics": [
+            "Medical image analysis",
+            "Multimodal fusion",
+            "Efficient models"
+          ],
+          "note": "At the profile snapshot, the archive contained the 2025 main proceedings and the 2026 main publication remained to be confirmed."
+        }
+      }
+    },
+    {
+      "id": "ACCV",
+      "name": "ACCV",
+      "full_name": "Asian Conference on Computer Vision",
+      "tier": "C",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=59",
+      "scope_url": "https://accv2026.org/",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "计算机视觉与模式识别相关的算法、系统和应用。",
+          "fit": "可补充图像复原、表示学习、分割与三维视觉的可迁移方法。",
+          "topics": [
+            "图像复原",
+            "视觉表示",
+            "三维分析"
+          ],
+          "note": "具体技术主题以当届CFP为准，不能由主会范围推定单篇医学适用性。"
+        },
+        "en": {
+          "scope": "Algorithms, systems and applications in computer vision and pattern recognition.",
+          "fit": "Restoration, representation learning, segmentation and 3D vision offer additional methods to test in imaging studies.",
+          "topics": [
+            "Image restoration",
+            "Visual representations",
+            "3D analysis"
+          ],
+          "note": "Use the edition’s call for its topics and assess medical applicability for each paper."
+        }
+      }
+    },
+    {
+      "id": "ICPR",
+      "name": "ICPR",
+      "full_name": "International Conference on Pattern Recognition",
+      "tier": "C",
+      "field": "ai",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=60",
+      "scope_url": "https://www.icpr2027.com/",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "模式识别与相关感知、学习、图像分析等理论、方法和应用。",
+          "fit": "适合医学图像识别、分类、分割以及统计模式分析的专题追踪。",
+          "topics": [
+            "医学图像分析",
+            "统计模式识别",
+            "分割分类"
+          ],
+          "note": "竞赛结果、主会论文和Workshop须分别核验。"
+        },
+        "en": {
+          "scope": "Pattern recognition, including perception, learning, image analysis, methods and applications.",
+          "fit": "Relevant to recognition, classification, segmentation and statistical pattern analysis of medical images.",
+          "topics": [
+            "Medical image analysis",
+            "Statistical pattern recognition",
+            "Segmentation and classification"
+          ],
+          "note": "Distinguish competition results, main-conference papers and workshop contributions."
+        }
+      }
+    },
+    {
+      "id": "BIBM",
+      "name": "BIBM",
+      "full_name": "IEEE International Conference on Bioinformatics and Biomedicine",
+      "tier": "B",
+      "field": "interdisciplinary",
+      "match": "medium_high",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=71",
+      "scope_url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html",
+      "scope_date": "2026-10-23",
+      "copy": {
+        "zh-CN": {
+          "scope": "生物信息学与生物医学计算，涉及数据分析、医学信息、组学与计算方法。",
+          "fit": "医学影像、医学知识和多模态数据较相关；可探索与中医药数据及知识计算交叉。",
+          "topics": [
+            "医学影像与知识",
+            "多模态医学",
+            "生物医学数据"
+          ],
+          "note": "生物信息学/组学主题很多；整卷Regular、Short、Workshop不能混计。"
+        },
+        "en": {
+          "scope": "Bioinformatics and biomedical computing, including data analysis, medical informatics, omics and computational methods.",
+          "fit": "Medical imaging, knowledge modelling and multimodal data provide links to biomedical research and traditional Chinese medicine.",
+          "topics": [
+            "Medical images and knowledge",
+            "Multimodal medicine",
+            "Biomedical data"
+          ],
+          "note": "Check the paper track when comparing regular papers, short papers and workshop contributions."
+        }
+      }
+    },
+    {
+      "id": "COLT",
+      "name": "COLT",
+      "full_name": "Conference on Learning Theory",
+      "tier": "B",
+      "field": "ai",
+      "match": "moderate",
+      "ccf_url": "https://www.ccf.org.cn/ccf/contentcore/resource/download?ID=112CF3BF7E1140ACEB271ADAED12A67ADFABB8FF099E40C2759502A85C8A281F#page=58",
+      "scope_url": "https://learningtheory.org/colt2026/cfp.html",
+      "scope_date": "2026-10-26",
+      "copy": {
+        "zh-CN": {
+          "scope": "学习理论及其与统计、计算和应用数学的联系；具体主题参考已公布CFP。",
+          "fit": "泛化、样本复杂度、统计估计与优化理论可支撑算法研究；直接医学应用较少。",
+          "topics": [
+            "学习理论",
+            "统计估计",
+            "优化分析"
+          ],
+          "note": "适合需要严格理论支撑时专题阅读，不按医学应用会议使用。"
+        },
+        "en": {
+          "scope": "Learning theory and its connections to statistics, computation and applied mathematics.",
+          "fit": "Generalisation, sample complexity, statistical estimation and optimisation theory offer foundations for imaging algorithms.",
+          "topics": [
+            "Learning theory",
+            "Statistical estimation",
+            "Optimisation analysis"
+          ],
+          "note": "Useful for theoretical questions. Direct medical applications are comparatively rare."
+        }
+      }
+    }
+  ]
+}

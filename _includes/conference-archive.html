@@ -2,8 +2,8 @@
 {% assign labels = include.labels %}
 {% assign year_groups = include.groups %}
 <section class="conference-archive" id="conference-archive" aria-labelledby="conference-archive-heading" data-conference-view>
-  <header class="conference-archive-heading">
-    <h2 id="conference-archive-heading" class="conference-view-heading" tabindex="-1">{{ labels.catalog | escape }}</h2>
+  <header class="conference-archive-heading" id="view-archives">
+    <h2 id="conference-archive-heading" class="conference-view-heading" tabindex="-1">{{ wb.archives | escape }}</h2>
     <p class="conference-archive-coverage">
       {{ archive.series_count }} {{ labels.series | escape }} · {{ archive.editions.size }} {{ labels.editions | escape }} ·
       {{ labels.as_of | escape }} <time datetime="{{ archive.as_of | escape }}">{{ archive.as_of | escape }}</time>
@@ -24,16 +24,46 @@
           {% for group in year_groups %}<option value="{{ group.name | escape }}">{{ group.name | escape }}</option>{% endfor %}
         </select>
       </div>
+      <div class="conference-archive-field">
+        <label for="conference-archive-rank">{{ wb.rank }}</label>
+        <select id="conference-archive-rank"><option value="">{{ wb.any_rank }}</option>
+          {% assign ranks = 'A,B,C' | split: ',' %}{% for rank in ranks %}<option>{{ rank }}</option>{% endfor %}
+          <option value="unlisted">{{ wb.unlisted }}</option>
+        </select>
+      </div>
+      <label class="conference-filter-check"><input type="checkbox" id="conference-archive-pending"> {{ wb.pending }}</label>
       <button type="button" data-archive-clear>{{ labels.clear | escape }}</button>
+      <details class="archive-more-filters">
+        <summary>{{ wb.more_filters }}</summary>
+        <div>
+          {% assign profile_copy = site.data.conference_profiles_labels[page.lang] %}
+          <label>{{ wb.group }}<select data-series-filter="group"><option value="">{{ wb.all }}</option>{% for group in wb.groups %}<option value="{{ group[0] | escape }}">{{ group[1] | escape }}</option>{% endfor %}</select></label>
+          <label>{{ profile_copy.match }}<select data-series-filter="fit"><option value="">{{ wb.all }}</option>{% for level in profile_copy.levels %}<option value="{{ level[0] | escape }}">{{ level[1] | escape }}</option>{% endfor %}</select></label>
+          <label>{{ wb.phase_label }}<select data-series-filter="phase"><option value="">{{ wb.all }}</option>{% for phase in wb.phases %}<option value="{{ phase[0] | escape }}">{{ phase[1] | escape }}</option>{% endfor %}</select></label>
+        </div>
+      </details>
     </div>
     <p class="conference-archive-status" role="status" data-archive-status data-results="{{ labels.results | escape }}" data-one-result="{{ labels.one_result | escape }}" data-no-results="{{ labels.no_results | escape }}" hidden></p>
 
-    {% for group in year_groups %}
-      <details class="conference-archive-year" data-archive-year="{{ group.name | escape }}">
-        <summary>{{ group.name | escape }} <span class="conference-count" data-year-count>{{ group.items.size }}</span></summary>
+    <details class="conference-coverage">
+      <summary>{{ wb.data_status }}</summary>
+      <p>{{ archive.record_count }} {{ wb.records_label }} · {{ archive.abstract_count }} {{ wb.abstracts }} · {{ archive.pending_count }} {{ wb.pending_count }} · {{ archive.nonresearch_count }} {{ wb.nonresearch_count }}</p>
+    </details>
+    {% assign series_groups = archive.editions | group_by: 'series' | sort: 'name' %}
+    {% for group in series_groups %}
+      {% assign series_key = group.name | replace: ' ', '-' %}
+      {% assign schedule_row = site.data.conference_schedule.series | where: "id", series_key | first %}
+      {% assign profile_row = site.data.conference_profiles.series | where: "id", series_key | first %}
+      <details data-group="{{ schedule_row.group | escape }}" data-phase="{{ schedule_row.phase | escape }}" data-fit="{{ profile_row.match | escape }}" class="conference-archive-year" id="series-{{ series_key | escape }}" data-archive-group>
+        <summary>{{ group.name | escape }} <span class="conference-count" data-group-count>{{ group.items.size }}</span></summary>
+        <nav class="conference-series-links" aria-label="{{ group.name | escape }}">
+          <a href="?series={{ group.name | uri_escape }}#view-papers">{{ wb.browse_papers }}</a>
+          <a href="#future-{{ series_key | escape }}">{{ wb.timetable }}</a>
+          <a href="#profile-{{ series_key | escape }}">{{ wb.profile }}</a>
+        </nav>
         <ul class="conference-archive-entries">
           {% for edition in group.items %}
-            <li class="conference-archive-entry" data-archive-entry data-search="{{ edition.series | escape }} {{ edition.year | escape }} {{ edition.title | escape }}{% if edition.ccf %} CCF-{{ edition.ccf | escape }}{% endif %}">
+            <li class="conference-archive-entry" data-archive-entry data-year="{{ edition.year | escape }}" data-rank="{{ edition.ccf | default: 'unlisted' | escape }}" data-pending="{{ edition.pending }}" data-search="{{ edition.series | escape }} {{ edition.year | escape }} {{ edition.title | escape }}{% if edition.ccf %} CCF-{{ edition.ccf | escape }}{% endif %}">
               <div class="conference-archive-identity">
                 <h3>{{ edition.series | escape }} {{ edition.year | escape }}{% if edition.ccf %} <span class="conference-rank">CCF-{{ edition.ccf | escape }}</span>{% endif %}</h3>
                 {% if edition.title %}<p lang="en">{{ edition.title | escape }}</p>{% endif %}

@@ -1,0 +1,66 @@
+zh-CN:
+  title: 会议画像
+  intro: 按会议范围与研究方向选择要跟踪的系列。CCF 类别取自第七版正式目录，研究匹配度按医学成像、反问题及相关应用定性评估。
+  checked: 画像核验
+  search: 搜索会议或研究主题
+  hint: 例如 MICCAI、重建、统计推断
+  tier: CCF 类别
+  match: 研究匹配度
+  all: 全部
+  unlisted: 本版目录未收录
+  count: '%count% 个会议系列'
+  empty: 没有匹配的系列，可清除筛选再试。
+  reset: 清除筛选
+  scope: 征稿范围
+  research: 与研究的联系
+  note: 阅读提示
+  acronym: 会议
+  name: 会议全称
+  topics: 重点主题
+  download: 下载全部画像（CSV）
+  guide: 官方征稿范围
+  catalogue: CCF 官方目录
+  editions: 历届论文集
+  levels:
+    very_high: 极高
+    high: 高
+    medium_high: 中高
+    moderate: 中
+  fields:
+    ai: 人工智能
+    graphics: 计算机图形学与多媒体
+    interdisciplinary: 交叉／综合／新兴
+  top: 返回顶部
+en:
+  title: Conference profiles
+  intro: Explore conference scope and its relevance to medical imaging, inverse problems and related applications. CCF tiers follow the seventh edition of the official list. Research fit is a qualitative assessment.
+  checked: Profiles reviewed
+  search: Search conferences or topics
+  hint: e.g. MICCAI, reconstruction, inference
+  tier: CCF tier
+  match: Research fit
+  all: All
+  unlisted: Unlisted in this edition
+  count: '%count% conference series'
+  empty: No matching series. Clear the filters to see all conferences.
+  reset: Clear filters
+  scope: Conference scope
+  research: Research relevance
+  note: Reading note
+  acronym: Series
+  name: Full name
+  topics: Research topics
+  download: Download all profiles (CSV)
+  guide: Official scope
+  catalogue: Official CCF list
+  editions: Past proceedings
+  levels:
+    very_high: Very high
+    high: High
+    medium_high: Moderate to high
+    moderate: Moderate
+  fields:
+    ai: Artificial intelligence
+    graphics: Graphics and multimedia
+    interdisciplinary: Interdisciplinary and emerging areas
+  top: Back to top

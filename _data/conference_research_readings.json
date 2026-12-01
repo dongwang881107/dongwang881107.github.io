@@ -1,0 +1,121 @@
+{
+  "undersampling": [
+    {
+      "title": "A Unified Model for Compressed Sensing MRI Across Undersampling Patterns",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Jatyani_A_Unified_Model_for_Compressed_Sensing_MRI_Across_Undersampling_Patterns_CVPR_2025_paper.html",
+      "venue": "CVPR 2025"
+    },
+    {
+      "title": "Joint Supervised and Self-supervised Learning for MRI Reconstruction",
+      "url": "https://proceedings.mlr.press/v301/yiasemis26a.html",
+      "venue": "MIDL 2025"
+    }
+  ],
+  "transfer": [
+    {
+      "title": "KiD-Seg: Kinetic-Disentangled Contrastive Learning with Anchor Guidance for Incomplete Multi-Modal Liver Tumor Segmentation",
+      "url": "https://papers.miccai.org/miccai-2026/0531-Paper2415.html",
+      "venue": "MICCAI 2026"
+    },
+    {
+      "title": "A Real-World Evaluation of Failure Detection for Liver CT Segmentation",
+      "url": "https://papers.miccai.org/miccai-2026/0017-Paper6055.html",
+      "venue": "MICCAI 2026"
+    },
+    {
+      "title": "Structure Size as Confounder in Uncertainty Based Segmentation Quality Prediction",
+      "url": "https://proceedings.mlr.press/v250/geissler24a.html",
+      "venue": "MIDL 2024"
+    }
+  ],
+  "observation_routes": [
+    {
+      "title": "Transformer Meets Boundary Value Inverse Problems",
+      "url": "https://openreview.net/forum?id=HnlCZATopvr",
+      "venue": "ICLR 2023"
+    },
+    {
+      "title": "Interpolation of missing electrode data in electrical impedance tomography",
+      "url": "https://arxiv.org/abs/1810.04390",
+      "venue": "Inverse Problems 31, 115008 · 2015"
+    },
+    {
+      "title": "Bridging and Improving Theoretical and Computational Electrical Impedance Tomography via Data Completion",
+      "url": "https://epubs.siam.org/doi/abs/10.1137/21M141703X",
+      "venue": "SIAM Journal on Scientific Computing 44(3) · 2022"
+    },
+    {
+      "title": "Data Completion for Electrical Impedance Tomography by Conditional Diffusion Models",
+      "url": "https://arxiv.org/abs/2602.07813v2",
+      "venue": "arXiv:2602.07813v2，预印本 · 2026"
+    }
+  ],
+  "uncertainty_path": [
+    {
+      "title": "A Conditional Normalizing Flow for Accelerated Multi-Coil MR Imaging",
+      "url": "https://proceedings.mlr.press/v202/wen23a.html",
+      "venue": "ICML 2023"
+    },
+    {
+      "title": "Bayesian Uncertainty-Aware MRI Reconstruction",
+      "url": "https://doi.org/10.1109/icassp55912.2026.11460398",
+      "venue": "ICASSP 2026"
+    },
+    {
+      "title": "Improved Training of Physics-Informed Neural Networks Using Energy-Based Priors: a Study on Electrical Impedance Tomography",
+      "url": "https://openreview.net/forum?id=zqkfJA6R1-r",
+      "venue": "ICLR 2023"
+    }
+  ],
+  "robust_completion": [
+    {
+      "title": "Data Completion for Electrical Impedance Tomography by Conditional Diffusion Models",
+      "url": "https://arxiv.org/abs/2602.07813v2",
+      "venue": "arXiv:2602.07813v2，预印本 · 2026"
+    },
+    {
+      "title": "BREIT: A Framework for Brain Stroke Reconstruction using Multi-frequency 3D EIT",
+      "url": "https://papers.miccai.org/miccai-2026/0129-Paper2625.html",
+      "venue": "MICCAI 2026"
+    },
+    {
+      "title": "Diffusion Posterior Sampling for General Noisy Inverse Problems",
+      "url": "https://openreview.net/forum?id=OnD9zGAGT0k",
+      "venue": "ICLR 2023"
+    }
+  ],
+  "selfsupervised_measurement": [
+    {
+      "title": "Joint Supervised and Self-supervised Learning for MRI Reconstruction",
+      "url": "https://proceedings.mlr.press/v301/yiasemis26a.html",
+      "venue": "MIDL 2025"
+    },
+    {
+      "title": "Learning Sparse and Low-Rank Priors for Image Recovery via Iterative Reweighted Least Squares Minimization",
+      "url": "https://openreview.net/forum?id=TXPN6MtdSE4",
+      "venue": "ICLR 2023"
+    },
+    {
+      "title": "Data Completion for Electrical Impedance Tomography by Conditional Diffusion Models",
+      "url": "https://arxiv.org/abs/2602.07813v2",
+      "venue": "arXiv:2602.07813v2，预印本 · 2026"
+    }
+  ],
+  "tcm_reliability": [
+    {
+      "title": "Dr. Tongue: Sign-Oriented Multi-label Detection for Remote Tongue Diagnosis",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/32230",
+      "venue": "AAAI 2025"
+    },
+    {
+      "title": "Hard Sample Mining-based Tongue Diagnosis for Fatty Liver Disease Severity Classification",
+      "url": "https://papers.miccai.org/miccai-2025/0396-Paper2233.html",
+      "venue": "MICCAI 2025"
+    },
+    {
+      "title": "MLLM-Enhanced Region-Aware Bidirectional Evidence-Based Model for Tongue Diagnosis",
+      "url": "https://papers.miccai.org/miccai-2026/0662-Paper0903.html",
+      "venue": "MICCAI 2026"
+    }
+  ]
+}
