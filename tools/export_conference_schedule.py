@@ -23,6 +23,11 @@ EVENTS = {
     "conference_session": ("conference", "Conference session"),
 }
 ENGLISH_LABELS = {
+    "已注册摘要的Full论文全文截止": "Full paper deadline for registered abstracts",
+    "投稿意向（摘要注册）截止": "Intention-to-submit registration deadline",
+    "全文及补充材料截止": "Full paper and supplementary material deadline",
+    "早期录用通知及评审发布": "Early acceptance and release of reviews",
+    "回应后录用论文终稿截止": "Camera-ready deadline for papers accepted after rebuttal",
     "Full论文摘要注册截止": "Full paper abstract registration deadline",
     "Full论文全文截止": "Full paper submission deadline",
     "全文及附录截止": "Full paper and appendix deadline",
@@ -198,7 +203,7 @@ def series_directory(series, editions, sources, as_of):
                 source = sources.get(alternative.get("source_id"))
                 start = alternative.get("start") or alternative.get("date")
                 if start and source:
-                    alternatives.append({"start": start, "end": alternative.get("end"), "url": official_url(source)})
+                    alternatives.append({"field": conflict.get("field"), "start": start, "end": alternative.get("end"), "url": official_url(source)})
         if alternatives:
             record["alternatives"] = alternatives
         directory.append(record)

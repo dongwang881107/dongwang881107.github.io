@@ -1,36 +1,9 @@
 {
-  "as_of": "2026-12-02",
-  "through": "2027-05-31",
-  "verified_as_of": "2026-11-19",
+  "as_of": "2026-12-09",
+  "through": "2027-06-07",
+  "verified_as_of": "2026-12-08",
   "horizon_days": 180,
   "events": [
-    {
-      "kind": "conference",
-      "conference": "BIBM 2026",
-      "label_zh": "会议会期",
-      "label_en": "Conference",
-      "start": "2026-12-01",
-      "end": "2026-12-04",
-      "source": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html",
-      "ccf": "B",
-      "checked": "2026-11-19"
-    },
-    {
-      "kind": "submission",
-      "conference": "MIDL 2027 · Full Papers / Main Track",
-      "label_zh": "Full论文全文截止",
-      "label_en": "Full paper submission deadline",
-      "start": "2026-12-05",
-      "clock": "19:59",
-      "timezone": "Asia/Shanghai",
-      "original": {
-        "date": "2026-12-04",
-        "clock": "23:59",
-        "timezone": "UTC-12:00"
-      },
-      "source": "https://2027.midl.io/important-dates",
-      "checked": "2026-11-19"
-    },
     {
       "kind": "conference",
       "conference": "NeurIPS 2026",
@@ -40,7 +13,7 @@
       "end": "2026-12-12",
       "source": "https://neurips.cc/Conferences/2026/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -51,7 +24,7 @@
       "end": "2026-12-10",
       "source": "https://neurips.cc/Conferences/2026/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -62,7 +35,7 @@
       "end": "2026-12-13",
       "source": "https://neurips.cc/Conferences/2026/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -73,7 +46,23 @@
       "end": "2026-12-13",
       "source": "https://neurips.cc/Conferences/2026/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
+    },
+    {
+      "kind": "submission",
+      "conference": "MIDL 2027 · Full Papers / Main Track",
+      "label_zh": "已注册摘要的Full论文全文截止",
+      "label_en": "Full paper deadline for registered abstracts",
+      "start": "2026-12-12",
+      "clock": "19:59",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2026-12-11",
+        "clock": "23:59",
+        "timezone": "UTC-12:00"
+      },
+      "source": "https://2027.midl.io/important-dates",
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -84,7 +73,7 @@
       "end": "2026-12-18",
       "source": "https://accv2026.org/",
       "ccf": "C",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -94,7 +83,7 @@
       "start": "2026-12-16",
       "source": "https://iclr.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "submission",
@@ -104,7 +93,7 @@
       "start": "2026-12-30",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -114,7 +103,7 @@
       "start": "2027-01-13",
       "source": "https://2027.ieeeicassp.org/call-for-papers/",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "submission",
@@ -131,7 +120,7 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -141,7 +130,7 @@
       "start": "2027-01-20",
       "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
       "ccf": "C",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "submission",
@@ -158,7 +147,7 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "submission",
@@ -169,7 +158,24 @@
       "timezone": "UTC-12:00",
       "source": "https://learningtheory.org/colt2027/cfp.html",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
+    },
+    {
+      "kind": "submission",
+      "conference": "MICCAI 2027",
+      "label_zh": "投稿意向（摘要注册）截止",
+      "label_en": "Intention-to-submit registration deadline",
+      "start": "2027-02-12",
+      "clock": "15:59",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-02-11",
+        "clock": "23:59",
+        "timezone": "America/Los_Angeles"
+      },
+      "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
+      "ccf": "B",
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -185,7 +191,7 @@
         "timezone": "UTC-12:00"
       },
       "source": "https://2027.midl.io/important-dates",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -196,7 +202,7 @@
       "end": "2027-02-23",
       "source": "https://aaai.org/conference/aaai/aaai-27/",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -207,7 +213,24 @@
       "timezone": "UTC-12:00",
       "source": "https://cvpr.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
+    },
+    {
+      "kind": "submission",
+      "conference": "MICCAI 2027",
+      "label_zh": "全文及补充材料截止",
+      "label_en": "Full paper and supplementary material deadline",
+      "start": "2027-02-26",
+      "clock": "15:59",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-02-25",
+        "clock": "23:59",
+        "timezone": "America/Los_Angeles"
+      },
+      "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
+      "ccf": "B",
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -217,7 +240,7 @@
       "start": "2027-03-24",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "submission",
@@ -234,7 +257,7 @@
       },
       "source": "https://2027.ieeeicip.org/important-dates/",
       "ccf": "C",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -245,7 +268,7 @@
       "end": "2027-04-28",
       "source": "https://iclr.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -256,7 +279,7 @@
       "end": "2027-05-06",
       "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
       "ccf": "C",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -266,7 +289,7 @@
       "start": "2027-05-03",
       "source": "https://learningtheory.org/colt2027/cfp.html",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     },
     {
       "kind": "decision",
@@ -276,7 +299,24 @@
       "start": "2027-05-03",
       "source": "https://icml.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
+    },
+    {
+      "kind": "decision",
+      "conference": "MICCAI 2027",
+      "label_zh": "早期录用通知及评审发布",
+      "label_en": "Early acceptance and release of reviews",
+      "start": "2027-05-07",
+      "clock": "14:59",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-05-06",
+        "clock": "23:59",
+        "timezone": "America/Los_Angeles"
+      },
+      "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
+      "ccf": "B",
+      "checked": "2026-12-08"
     },
     {
       "kind": "conference",
@@ -287,10 +327,22 @@
       "end": "2027-05-21",
       "source": "https://2027.ieeeicassp.org/",
       "ccf": "B",
-      "checked": "2026-11-19"
+      "checked": "2026-12-08"
     }
   ],
   "pending": [
+    {
+      "conference": "BIBM",
+      "label_zh": "下一届日程待官方公布。",
+      "label_en": "The next edition's schedule has yet to be announced.",
+      "source": "https://ieeebibm.org/"
+    },
+    {
+      "conference": "BMVC",
+      "label_zh": "下一届日程待官方公布。",
+      "label_en": "The next edition's schedule has yet to be announced.",
+      "source": "https://www.bmva.org/bmvc"
+    },
     {
       "conference": "ECCV",
       "label_zh": "下一届日程待官方公布。",
@@ -399,7 +451,7 @@
           "zh": "主会",
           "en": "Main conference",
           "start": "2027-06-22",
-          "end": "2027-06-25",
+          "end": "2027-06-24",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/Dates"
         }
@@ -413,19 +465,7 @@
         "url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
       },
       "portal": "https://openreview.net/group?id=thecvf.com/CVPR/2027/Conference",
-      "reviews": "private",
-      "alternatives": [
-        {
-          "start": "2027-06-20",
-          "end": "2027-06-25",
-          "url": "https://cvpr.thecvf.com/Conferences/2027"
-        },
-        {
-          "start": "2027-06-20",
-          "end": "2027-06-24",
-          "url": "https://www.thecvf.com/?p=137"
-        }
-      ]
+      "reviews": "private"
     },
     {
       "id": "ICCV",
@@ -464,11 +504,13 @@
       "reviews": "unverified",
       "alternatives": [
         {
+          "field": "overall_conference_dates",
           "start": "2027-10-03",
           "end": "2027-10-07",
           "url": "https://iccv.thecvf.com/Conferences/2027"
         },
         {
+          "field": "overall_conference_dates",
           "start": "2027-10-02",
           "end": "2027-10-08",
           "url": "https://www.thecvf.com/?p=137"
@@ -482,7 +524,7 @@
       "year": 2026,
       "home": "https://neurips.cc/Conferences/2026",
       "cfp": "published",
-      "phase": "preconference",
+      "phase": "meeting",
       "milestones": [
         {
           "zh": "摘要截止",
@@ -583,10 +625,10 @@
         }
       ],
       "next": {
-        "zh": "Sydney整体活动",
-        "en": "Sydney programme",
-        "start": "2026-12-06",
-        "end": "2026-12-12",
+        "zh": "Sydney主会",
+        "en": "Sydney main conference",
+        "start": "2026-12-08",
+        "end": "2026-12-10",
         "confidence": "verified",
         "url": "https://neurips.cc/Conferences/2026/Dates"
       },
@@ -893,113 +935,29 @@
       "id": "ACM-MM",
       "name": "ACM MM",
       "group": "CCF-A",
-      "year": 2026,
-      "home": "https://2026.acmmm.org/",
-      "cfp": "published",
-      "phase": "held",
+      "year": 2027,
+      "home": "https://2027.acmmm.org/",
+      "cfp": "not_located",
+      "phase": "waiting",
       "milestones": [
-        {
-          "zh": "摘要截止",
-          "en": "Abstract deadline",
-          "start": "2026-03-26",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-03-25",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/cfp-guidelines.html"
-        },
-        {
-          "zh": "全文截止",
-          "en": "Full paper deadline",
-          "start": "2026-04-02",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-04-01",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/cfp-guidelines.html"
-        },
-        {
-          "zh": "补充材料截止",
-          "en": "Supplementary material deadline",
-          "start": "2026-04-09",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-04-08",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/cfp-guidelines.html"
-        },
-        {
-          "zh": "作者回应节点",
-          "en": "Rebuttal deadline",
-          "start": "2026-06-04",
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/important-dates.html"
-        },
-        {
-          "zh": "录用通知（Dates页）",
-          "en": "Acceptance notification",
-          "start": "2026-07-09",
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/important-dates.html"
-        },
-        {
-          "zh": "终稿截止",
-          "en": "Camera-ready deadline",
-          "start": "2026-08-06",
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/important-dates.html"
-        },
-        {
-          "zh": "作者注册截止",
-          "en": "Author registration deadline",
-          "start": "2026-08-31",
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/important-dates.html"
-        },
         {
           "zh": "会议整体会期",
           "en": "Full conference dates",
-          "start": "2026-11-10",
-          "end": "2026-11-14",
+          "start": "2027-11-08",
+          "end": "2027-11-12",
           "confidence": "verified",
-          "url": "https://2026.acmmm.org/"
-        },
-        {
-          "zh": "主会技术场次（按官方日程）",
-          "en": "Main technical sessions",
-          "start": "2026-11-11",
-          "end": "2026-11-14",
-          "timezone": "America/Sao_Paulo",
-          "confidence": "verified",
-          "url": "https://2026.acmmm.org/site/program-data.json"
+          "url": "https://2027.acmmm.org/"
         }
       ],
-      "portal": "https://openreview.net/group?id=acmmm.org/ACMMM/2026/Conference",
-      "reviews": "unverified",
-      "alternatives": [
-        {
-          "start": "2026-07-09",
-          "end": null,
-          "url": "https://2026.acmmm.org/site/important-dates.html"
-        },
-        {
-          "start": "2026-07-07",
-          "end": null,
-          "url": "https://2026.acmmm.org/site/cfp-guidelines.html"
-        }
-      ]
+      "next": {
+        "zh": "会议整体会期",
+        "en": "Full conference dates",
+        "start": "2027-11-08",
+        "end": "2027-11-12",
+        "confidence": "verified",
+        "url": "https://2027.acmmm.org/"
+      },
+      "reviews": "unverified"
     },
     {
       "id": "MICCAI",
@@ -1007,9 +965,87 @@
       "group": "医学影像核心",
       "year": 2027,
       "home": "https://conferences.miccai.org/2027/en/default.asp",
-      "cfp": "not_located",
-      "phase": "waiting",
+      "cfp": "published",
+      "phase": "cfp",
       "milestones": [
+        {
+          "zh": "投稿意向（摘要注册）截止",
+          "en": "Intention-to-submit registration deadline",
+          "start": "2027-02-12",
+          "clock": "15:59",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-02-11",
+            "clock": "23:59",
+            "timezone": "America/Los_Angeles"
+          },
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "zh": "全文及补充材料截止",
+          "en": "Full paper and supplementary material deadline",
+          "start": "2027-02-26",
+          "clock": "15:59",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-02-25",
+            "clock": "23:59",
+            "timezone": "America/Los_Angeles"
+          },
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "zh": "作者回应窗口",
+          "en": "Author response window",
+          "start": "2027-05-07",
+          "end": "2027-05-13",
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "zh": "早期录用通知及评审发布",
+          "en": "Early acceptance and release of reviews",
+          "start": "2027-05-07",
+          "clock": "14:59",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-05-06",
+            "clock": "23:59",
+            "timezone": "America/Los_Angeles"
+          },
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "zh": "最终录用通知",
+          "en": "Acceptance notification",
+          "start": "2027-06-12",
+          "clock": "14:59",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-06-11",
+            "clock": "23:59",
+            "timezone": "America/Los_Angeles"
+          },
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "zh": "回应后录用论文终稿截止",
+          "en": "Camera-ready deadline for papers accepted after rebuttal",
+          "start": "2027-06-25",
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
+        },
+        {
+          "zh": "作者注册截止",
+          "en": "Author registration deadline",
+          "start": "2027-06-25",
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
+        },
         {
           "zh": "会议整体会期（当届官网）",
           "en": "Full conference dates",
@@ -1017,32 +1053,73 @@
           "end": "2027-10-01",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/default.asp"
+        },
+        {
+          "zh": "主会技术场次",
+          "en": "Main technical sessions",
+          "start": "2027-09-28",
+          "end": "2027-09-30",
+          "confidence": "verified",
+          "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
         }
       ],
       "next": {
-        "zh": "会议整体会期（当届官网）",
-        "en": "Full conference dates",
-        "start": "2027-09-27",
-        "end": "2027-10-01",
+        "zh": "投稿意向（摘要注册）截止",
+        "en": "Intention-to-submit registration deadline",
+        "start": "2027-02-12",
+        "clock": "15:59",
+        "timezone": "Asia/Shanghai",
+        "original": {
+          "date": "2027-02-11",
+          "clock": "23:59",
+          "timezone": "America/Los_Angeles"
+        },
         "confidence": "verified",
-        "url": "https://conferences.miccai.org/2027/en/default.asp"
+        "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
       },
       "reviews": "unverified",
       "alternatives": [
         {
+          "field": "conference_start",
           "start": "2027-09-26",
           "end": "2027-10-01",
           "url": "https://miccai.org/upcoming-conferences/"
         },
         {
+          "field": "conference_start",
           "start": "2027-09-27",
           "end": "2027-10-01",
           "url": "https://miccai.org/2026/02/18/announcing-miccai-2027-and-miccai-2028-locations/"
         },
         {
+          "field": "conference_start",
           "start": "2027-09-27",
           "end": "2027-10-01",
           "url": "https://conferences.miccai.org/2027/en/default.asp"
+        },
+        {
+          "field": "early_camera_ready",
+          "start": "2027-05-21",
+          "end": null,
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "field": "early_camera_ready",
+          "start": "2027-05-24",
+          "end": null,
+          "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
+        },
+        {
+          "field": "author_response",
+          "start": "2027-05-07",
+          "end": "2027-05-13",
+          "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
+        },
+        {
+          "field": "author_response",
+          "start": "2026-05-07",
+          "end": "2026-05-13",
+          "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
         }
       ]
     },
@@ -1081,13 +1158,13 @@
           "url": "https://2027.midl.io/important-dates"
         },
         {
-          "zh": "Full论文全文截止",
-          "en": "Full paper submission deadline",
-          "start": "2026-12-05",
+          "zh": "已注册摘要的Full论文全文截止",
+          "en": "Full paper deadline for registered abstracts",
+          "start": "2026-12-12",
           "clock": "19:59",
           "timezone": "Asia/Shanghai",
           "original": {
-            "date": "2026-12-04",
+            "date": "2026-12-11",
             "clock": "23:59",
             "timezone": "UTC-12:00"
           },
@@ -1164,13 +1241,13 @@
         }
       ],
       "next": {
-        "zh": "Full论文全文截止",
-        "en": "Full paper submission deadline",
-        "start": "2026-12-05",
+        "zh": "已注册摘要的Full论文全文截止",
+        "en": "Full paper deadline for registered abstracts",
+        "start": "2026-12-12",
         "clock": "19:59",
         "timezone": "Asia/Shanghai",
         "original": {
-          "date": "2026-12-04",
+          "date": "2026-12-11",
           "clock": "23:59",
           "timezone": "UTC-12:00"
         },
@@ -1244,11 +1321,13 @@
       "reviews": "unverified",
       "alternatives": [
         {
+          "field": "paper_deadline",
           "start": "2026-09-23",
           "end": null,
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
+          "field": "paper_deadline",
           "start": "2026-09-16",
           "end": null,
           "url": "https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php"
@@ -1366,7 +1445,7 @@
       "year": 2027,
       "home": "https://virtual.aistats.org/Conferences/2027",
       "cfp": "published",
-      "phase": "discussion",
+      "phase": "reviewing",
       "milestones": [
         {
           "zh": "摘要注册截止",
@@ -1384,7 +1463,7 @@
         },
         {
           "zh": "全文及补充材料截止",
-          "en": "Full paper deadline",
+          "en": "Full paper and supplementary material deadline",
           "start": "2026-10-07",
           "clock": "19:59",
           "timezone": "Asia/Shanghai",
@@ -1443,10 +1522,9 @@
         }
       ],
       "next": {
-        "zh": "作者与审稿人讨论",
-        "en": "Author–reviewer discussion",
-        "start": "2026-11-23",
-        "end": "2026-12-03",
+        "zh": "录用通知",
+        "en": "Acceptance notification",
+        "start": "2027-01-20",
         "confidence": "verified",
         "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
       },
@@ -1468,105 +1546,12 @@
       "id": "BMVC",
       "name": "BMVC",
       "group": "方法与交叉会议",
-      "year": 2026,
-      "home": "https://bmvc2026.bmva.org/",
-      "cfp": "published",
-      "phase": "held",
-      "milestones": [
-        {
-          "zh": "摘要注册截止",
-          "en": "Abstract deadline",
-          "start": "2026-05-23",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-05-22",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "全文及补充材料截止",
-          "en": "Full paper deadline",
-          "start": "2026-05-30",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-05-29",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "作者回应窗口",
-          "en": "Author response window",
-          "start": "2026-07-03",
-          "end": "2026-07-10",
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "作者录用通知",
-          "en": "Acceptance notification",
-          "start": "2026-08-07",
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "终稿及作者注册截止",
-          "en": "Camera-ready deadline",
-          "start": "2026-08-29",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-08-28",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "海报及视频提交截止",
-          "en": "Presentation materials due",
-          "start": "2026-10-31",
-          "clock": "19:59",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-10-30",
-            "clock": "23:59",
-            "timezone": "UTC-12:00"
-          },
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "zh": "会议会期",
-          "en": "Conference",
-          "start": "2026-11-23",
-          "end": "2026-11-26",
-          "confidence": "verified",
-          "url": "https://bmvc2026.bmva.org/"
-        }
-      ],
-      "portal": "https://openreview.net/group?id=bmva.org/BMVC/2026/Conference",
-      "reviews": "unverified",
-      "alternatives": [
-        {
-          "start": "2026-05-29T23:59:00-12:00",
-          "end": null,
-          "url": "https://bmvc2026.bmva.org/dates/"
-        },
-        {
-          "start": "2026-05-30T13:00:00Z",
-          "end": null,
-          "url": "https://api2.openreview.net/groups?id=bmva.org/BMVC/2026/Conference"
-        }
-      ]
+      "year": null,
+      "home": "https://www.bmva.org/bmvc",
+      "cfp": "not_verified",
+      "phase": "waiting",
+      "milestones": [],
+      "reviews": "unverified"
     },
     {
       "id": "ICME",
@@ -1719,6 +1704,14 @@
           "url": "https://accv2026.org/"
         },
         {
+          "zh": "教程及研讨会",
+          "en": "Workshops",
+          "start": "2026-12-14",
+          "end": "2026-12-15",
+          "confidence": "verified",
+          "url": "https://accv2026.org/"
+        },
+        {
           "zh": "主会会期",
           "en": "Main conference",
           "start": "2026-12-16",
@@ -1728,10 +1721,10 @@
         }
       ],
       "next": {
-        "zh": "主会会期",
-        "en": "Main conference",
-        "start": "2026-12-16",
-        "end": "2026-12-18",
+        "zh": "教程及研讨会",
+        "en": "Workshops",
+        "start": "2026-12-14",
+        "end": "2026-12-15",
         "confidence": "verified",
         "url": "https://accv2026.org/"
       },
@@ -1821,50 +1814,11 @@
       "id": "BIBM",
       "name": "BIBM",
       "group": "方法与交叉会议",
-      "year": 2026,
-      "home": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html",
-      "cfp": "published",
-      "phase": "meeting",
-      "milestones": [
-        {
-          "zh": "全文截止",
-          "en": "Full paper deadline",
-          "start": "2026-07-05",
-          "confidence": "verified",
-          "url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html"
-        },
-        {
-          "zh": "录用通知",
-          "en": "Acceptance notification",
-          "start": "2026-09-25",
-          "confidence": "verified",
-          "url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html"
-        },
-        {
-          "zh": "终稿截止",
-          "en": "Camera-ready deadline",
-          "start": "2026-10-25",
-          "confidence": "verified",
-          "url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html"
-        },
-        {
-          "zh": "会议会期",
-          "en": "Conference",
-          "start": "2026-12-01",
-          "end": "2026-12-04",
-          "confidence": "verified",
-          "url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html"
-        }
-      ],
-      "next": {
-        "zh": "会议会期",
-        "en": "Conference",
-        "start": "2026-12-01",
-        "end": "2026-12-04",
-        "confidence": "verified",
-        "url": "https://www3.cs.stonybrook.edu/~bibm2026/callforpaper2026.html"
-      },
-      "portal": "https://wi-lab.com/cyberchair/2026/bibm26/index.php",
+      "year": null,
+      "home": "https://ieeebibm.org/",
+      "cfp": "not_verified",
+      "phase": "waiting",
+      "milestones": [],
       "reviews": "unverified"
     },
     {

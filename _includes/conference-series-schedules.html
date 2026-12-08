@@ -29,7 +29,7 @@
         {% if item.alternatives %}
           <details class="conference-date-note">
             <summary>{{ wb.conflicting }}</summary>
-            <ul>{% for source in item.alternatives %}<li><a href="{{ source.url | escape }}">{{ source.start | escape }}{% if source.end %} – {{ source.end | escape }}{% endif %}</a></li>{% endfor %}</ul>
+            <ul>{% for source in item.alternatives %}<li>{% assign field_label = wb.conflict_fields[source.field] %}{% if field_label %}{{ field_label | escape }} · {% endif %}<a href="{{ source.url | escape }}">{{ source.start | escape }}{% if source.end %} – {{ source.end | escape }}{% endif %}</a></li>{% endfor %}</ul>
           </details>
         {% endif %}
       </div>

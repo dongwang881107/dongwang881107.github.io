@@ -40,6 +40,14 @@ zh-CN:
     public: 评审意见公开
   tentative: 暂定
   conflicting: 官方来源中的日期差异
+  conflict_fields:
+    conference_start: 会议开始
+    overall_conference_dates: 总体会期
+    paper_deadline: 全文截止
+    early_camera_ready: 早录论文终稿
+    author_response: 作者回应窗口
+    decision_date: 最终录用通知
+    submission_deadline_time: 投稿截止时刻
   no_dates: 暂无已公布的日程。
   rank: CCF 类别
   any_rank: 全部类别
@@ -96,6 +104,14 @@ en:
     public: Reviews are public
   tentative: Tentative
   conflicting: Dates that differ across official sources
+  conflict_fields:
+    conference_start: Conference start
+    overall_conference_dates: Full conference dates
+    paper_deadline: Paper deadline
+    early_camera_ready: Camera-ready deadline for early acceptances
+    author_response: Author response window
+    decision_date: Decision notification
+    submission_deadline_time: Submission cutoff time
   no_dates: No announced dates in the source.
   rank: CCF class
   any_rank: All classes
