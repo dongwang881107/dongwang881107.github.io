@@ -1,0 +1,4 @@
+dataset,data_type,partial_nd_map_relative_l2_error_pct,approximated_nd_map_relative_l2_error_pct,partial_dbar_reconstruction_relative_l2_error_pct,approximated_dbar_reconstruction_relative_l2_error_pct
+ECM,simulation,68.21,58.12,18.49,17.73
+CEM,simulation,66.72,46.30,25.06,27.92
+KIT4,measurement,53.02,43.66,24.23,19.55
