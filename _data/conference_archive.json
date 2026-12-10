@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-09",
-  "edition_count": 85,
+  "as_of": "2026-12-10",
+  "edition_count": 98,
   "series_count": 20,
-  "record_count": 137521,
-  "abstract_count": 135575,
+  "record_count": 146723,
+  "abstract_count": 144777,
   "pending_count": 1882,
   "nonresearch_count": 64,
   "editions": [
@@ -1144,6 +1144,46 @@
       ]
     },
     {
+      "id": "AISTATS-2023-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2023,
+      "coverage": "proceedings",
+      "records": 496,
+      "abstracts": 496,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2023-04-25",
+      "end": "2023-04-27",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v206/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2023-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2023,
+      "coverage": "proceedings",
+      "records": 169,
+      "abstracts": 169,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2023-07-12",
+      "end": "2023-07-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v195/"
+        }
+      ]
+    },
+    {
       "id": "CVPR-2023-main",
       "series": "CVPR",
       "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -1281,6 +1321,26 @@
         {
           "kind": "proceedings",
           "url": "https://proceedings.neurips.cc/paper_files/paper/2023"
+        }
+      ]
+    },
+    {
+      "id": "UAI-2023-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2023,
+      "coverage": "proceedings",
+      "records": 243,
+      "abstracts": 243,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2023-07-31",
+      "end": "2023-08-04",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v216/"
         }
       ]
     },
@@ -1671,6 +1731,30 @@
       ]
     },
     {
+      "id": "CVPR-2020-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 1466,
+      "abstracts": 1466,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2020-06-14",
+      "end": "2020-06-19",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2020"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2020.thecvf.com/program"
+        }
+      ]
+    },
+    {
       "id": "ECCV-2020-main",
       "series": "ECCV",
       "title": "European Conference on Computer Vision",
@@ -1685,6 +1769,93 @@
         {
           "kind": "proceedings",
           "url": "https://www.ecva.net/papers.php"
+        }
+      ]
+    },
+    {
+      "id": "ICLR-2020-main",
+      "series": "ICLR",
+      "title": "International Conference on Learning Representations",
+      "year": 2020,
+      "coverage": "program",
+      "records": 687,
+      "abstracts": 687,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2020-04-26",
+      "end": "2020-05-01",
+      "sources": [
+        {
+          "kind": "program",
+          "url": "https://iclr.cc/virtual_2020/papers.html"
+        },
+        {
+          "kind": "conference",
+          "url": "https://iclr.cc/Conferences/2020"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2020-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 1084,
+      "abstracts": 1084,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2020-07-13",
+      "end": "2020-07-18",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v119/"
+        }
+      ]
+    },
+    {
+      "id": "MICCAI-2020-main",
+      "series": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "year": 2020,
+      "coverage": "catalog",
+      "records": 542,
+      "abstracts": 542,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2020-10-04",
+      "end": "2020-10-08",
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-59710-8"
+        },
+        {
+          "kind": "proceedings",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-59710-8#other-volumes"
+        }
+      ]
+    },
+    {
+      "id": "MIDL-2020-full",
+      "series": "MIDL",
+      "title": "Medical Imaging with Deep Learning",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 65,
+      "abstracts": 65,
+      "pending": 0,
+      "nonresearch": 0,
+      "start": "2020-07-06",
+      "end": "2020-07-08",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v121/"
         }
       ]
     },
@@ -1707,6 +1878,30 @@
       ]
     },
     {
+      "id": "CVPR-2019-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 1294,
+      "abstracts": 1294,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2019-06-16",
+      "end": "2019-06-20",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2019"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2019.thecvf.com/program/overview"
+        }
+      ]
+    },
+    {
       "id": "ICCV-2019-proceedings",
       "series": "ICCV",
       "title": "International Conference on Computer Vision",
@@ -1721,6 +1916,74 @@
         {
           "kind": "metadata",
           "url": "https://doi.org/10.1109/ICCV.2019"
+        }
+      ]
+    },
+    {
+      "id": "ICLR-2019-main",
+      "series": "ICLR",
+      "title": "International Conference on Learning Representations",
+      "year": 2019,
+      "coverage": "program",
+      "records": 501,
+      "abstracts": 501,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2019-05-06",
+      "end": "2019-05-09",
+      "sources": [
+        {
+          "kind": "program",
+          "url": "https://iclr.cc/virtual/2019/papers.html"
+        },
+        {
+          "kind": "conference",
+          "url": "https://iclr.cc/Conferences/2019"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2019-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 773,
+      "abstracts": 773,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2019-06-09",
+      "end": "2019-06-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v97/"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2019-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 1428,
+      "abstracts": 1428,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2019-12-08",
+      "end": "2019-12-14",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2019"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2019/Dates"
         }
       ]
     },
@@ -1775,6 +2038,30 @@
         {
           "kind": "proceedings",
           "url": "https://openaccess.thecvf.com/ICCV2015"
+        }
+      ]
+    },
+    {
+      "id": "ICCV-2013-main",
+      "series": "ICCV",
+      "title": "International Conference on Computer Vision",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 454,
+      "abstracts": 454,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2013-12-01",
+      "end": "2013-12-08",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/ICCV2013"
+        },
+        {
+          "kind": "conference",
+          "url": "https://www.pamitc.org/iccv13.html"
         }
       ]
     }
