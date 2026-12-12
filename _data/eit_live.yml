@@ -1,4 +1,12 @@
 zh-CN:
+  animation:
+    title: 电阻抗成像 · 3D 盐水槽
+    intro: 旋转水槽，观察电流从一对电极注入、回流，再看边界电压如何重建出槽内目标的截面。六步动画配有中文讲解，可切换高、低电导目标。
+    model: 三维槽体示意，电位与重建来自二维有限元教学模型。
+    open: 在本页打开动画
+    close: 收起动画
+    standalone: 在新窗口打开
+    preview: 盐水槽电极围绕圆柱目标，上方悬浮着由边界电压重建的电导率切片
   intro: 用同一个圆形模体做两组对照。更改参数后，浏览器重新计算边界电压和重建结果。
   reference: 查看预计算参考案例
   settings: 实验设置
@@ -42,6 +50,14 @@ zh-CN:
     unavailable: 浏览器未能启动仿真。可重新打开页面或查看参考案例。
     channels: 个电压对
 en:
+  animation:
+    title: EIT in a 3D saline tank
+    intro: Rotate the tank, follow the current between two electrodes, then see how boundary voltages reveal the target in cross-section. Switch between high and low conductivity across six steps, with English captions and Mandarin narration.
+    model: The 3D tank illustrates a 2D finite-element model of the voltages and conductivity change.
+    open: Open animation here
+    close: Close animation
+    standalone: Open in a new window
+    preview: A ring of electrodes surrounds a cylindrical target, with a reconstructed conductivity slice suspended above the tank
   intro: Compare two conditions on the same circular phantom. When a setting changes, the browser recalculates the boundary voltages and conductivity reconstructions.
   reference: View precomputed reference cases
   settings: Experiment settings

@@ -2,6 +2,7 @@
 {% assign prefix = '' %}
 {% if page.lang == 'en' %}{% assign prefix = '/en' %}{% endif %}
 <div class="eit-live" data-live-lab>
+  {% include eit-tank.html %}
   <div class="eit-live-intro">
     <p>{{ lab.intro | escape }}</p>
     <a href="{{ '/group/research/eit-lab/reference/' | prepend: prefix | relative_url }}">{{ lab.reference | escape }}</a>

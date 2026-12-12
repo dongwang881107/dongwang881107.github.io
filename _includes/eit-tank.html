@@ -1,0 +1,19 @@
+{% assign tank = lab.animation %}
+{% assign tank_url = '/group/research/eit-lab/tank/' | relative_url %}
+{% if page.lang == 'en' %}{% assign tank_url = tank_url | append: '?lang=en' %}{% endif %}
+<section class="eit-tank" id="tank-animation" aria-labelledby="eit-tank-title">
+  <div class="eit-tank-intro">
+    <img class="eit-tank-preview" src="{{ '/assets/eit-lab/tank-preview.webp' | relative_url }}" width="560" height="446" alt="{{ tank.preview | escape }}">
+    <div>
+      <h2 id="eit-tank-title">{{ tank.title | escape }}</h2>
+      <p>{{ tank.intro | escape }}</p>
+      <p class="eit-tank-model">{{ tank.model | escape }}</p>
+      <div class="eit-tank-actions">
+        <button type="button" hidden data-tank-toggle data-open="{{ tank.open | escape }}" data-close="{{ tank.close | escape }}" aria-expanded="false" aria-controls="eit-tank-player">{{ tank.open | escape }}</button>
+        <a href="{{ tank_url }}" data-tank-link target="_blank" rel="noopener">{{ tank.standalone | escape }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div id="eit-tank-player" hidden></div>
+</section>
+<script defer src="{{ '/assets/eit-lab/tank-player.js' | relative_url }}"></script>
