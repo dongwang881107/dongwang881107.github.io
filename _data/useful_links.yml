@@ -21,6 +21,11 @@
       description:
         zh-CN: 制作和编辑 AI 视频、图片与语音。
         en: Create and edit AI-generated video, images, and voiceovers.
+    - name: SaveTwitter
+      url: https://savetwitter.net/zh-cn3
+      description:
+        zh-CN: 从 X（Twitter）帖子中保存视频和 GIF 动图。
+        en: Save videos and GIFs from posts on X (Twitter).
 
 - id: audio
   title: { zh-CN: 语音与音频, en: Voice and audio }
@@ -60,6 +65,11 @@
       description:
         zh-CN: 生成语音并调整配音的表达方式。
         en: Generate speech and adjust the delivery for voiceovers.
+    - name: Character.AI
+      url: https://character.ai/
+      description:
+        zh-CN: 通过语音或文字与 AI 角色对话。
+        en: Talk to AI characters by voice or text.
 
 - id: documents
   title: { zh-CN: 文档与文本, en: Documents and text }
@@ -79,3 +89,32 @@
       description:
         zh-CN: 将 Word、PDF、表格或网页转换为 Markdown。
         en: Convert Word files, PDFs, spreadsheets, or webpages to Markdown.
+
+- id: reading
+  title: { zh-CN: 阅读与书库, en: Reading and libraries }
+  tools:
+    - name: Readify AI
+      url: https://app.readifyai.com/library
+      description:
+        zh-CN: 整理个人书库和阅读列表，听 AI 朗读书籍。
+        en: Organize a personal library and listen to books read aloud.
+    - name: Anna’s Archive
+      url: https://annas-archive.gl/
+      inactive: true
+      description:
+        zh-CN: 电子书和学术论文检索。原网址目前仅显示停运公告。
+        en: Book and paper search. The original site now displays a closure notice.
+
+- id: cloud-search
+  title: { zh-CN: 网盘搜索, en: Cloud file search }
+  tools:
+    - name: VC搜搜
+      url: https://vcsoso.com/
+      description:
+        zh-CN: 按关键词搜索夸克网盘和百度网盘的公开分享。
+        en: Search public files shared on Quark Drive and Baidu Netdisk.
+    - name: 盘了个盘
+      url: https://www.panlegepan.com/
+      description:
+        zh-CN: 跨平台检索阿里云盘等网盘的公开分享。
+        en: Find publicly shared files across Aliyun Drive and other cloud services.

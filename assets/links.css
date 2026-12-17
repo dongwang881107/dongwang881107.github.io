@@ -1,5 +1,6 @@
 .links-categories {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: .5rem;
 }
@@ -46,7 +47,7 @@
   text-decoration: none;
 }
 
-.links-card:hover {
+a.links-card:hover {
   border-color: var(--accent);
   background: var(--soft);
 }

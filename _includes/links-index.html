@@ -1,8 +1,13 @@
 {% include section-heading.html %}
 {% assign categories = site.data.useful_links %}
+{% assign count = 0 %}
+{% for category in categories %}
+  {% assign count = count | plus: category.tools.size %}
+{% endfor %}
 <nav class="links-categories" aria-label="{% if page.lang == 'en' %}Website categories{% else %}网站分类{% endif %}">
+  <span class="muted">{% if page.lang == 'en' %}{{ count }} entries{% else %}共 {{ count }} 项{% endif %}</span>
   {% for category in categories %}
-    <a href="#{{ category.id | escape }}">{{ category.title[page.lang] | escape }}</a>
+    <a href="#{{ category.id | escape }}">{{ category.title[page.lang] | escape }} <span class="muted">{{ category.tools.size }}</span></a>
   {% endfor %}
 </nav>
 {% for category in categories %}
@@ -11,10 +16,17 @@
     <ul class="links-list" role="list">
       {% for tool in category.tools %}
         <li>
-          <a class="links-card" href="{{ tool.url | escape }}">
-            <span class="links-name">{{ tool.name | escape }} <span aria-hidden="true">↗</span></span>
-            <span class="links-description">{{ tool.description[page.lang] | escape }}</span>
-          </a>
+          {% if tool.inactive %}
+            <div class="links-card muted">
+              <span class="links-name">{{ tool.name | escape }} <span>{% if page.lang == 'en' %}Unavailable{% else %}暂不可用{% endif %}</span></span>
+              <span class="links-description">{{ tool.description[page.lang] | escape }}</span>
+            </div>
+          {% else %}
+            <a class="links-card" href="{{ tool.url | escape }}">
+              <span class="links-name">{{ tool.name | escape }} <span aria-hidden="true">↗</span></span>
+              <span class="links-description">{{ tool.description[page.lang] | escape }}</span>
+            </a>
+          {% endif %}
         </li>
       {% endfor %}
     </ul>
