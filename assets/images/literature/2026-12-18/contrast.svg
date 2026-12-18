@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="704" viewBox="0 0 760 704" role="img" aria-labelledby="title desc"><title id="title">Adding contrast phases at the external site</title><desc id="desc">S4 versus S1 to S3, n = 70. UCL gains 21.09 points and HQU loses 21.28 points. Table 3, contrast-enhanced minus non-contrast AUC multiplied by 100.</desc><rect width="760" height="704" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="46" font-size="32" fill="#172f42" font-weight="700" text-anchor="start">Adding contrast phases at the external site</text>
+<text x="20" y="86" font-size="25" fill="#415b70" font-weight="400" text-anchor="start">S4 vs S1–S3   ·   OOD test (n = 70)   ·   AUC × 100</text>
+<rect x="23" y="115" height="16" width="16" fill="#006b68"/>
+<text x="51" y="131" font-size="24" fill="#006b68" font-weight="700" text-anchor="start">Non-contrast (NC)</text>
+<circle cx="317" cy="123" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="337" y="131" font-size="24" fill="#ac4805" font-weight="700" text-anchor="start">Contrast-enhanced (CE)</text>
+<rect x="12" y="202" height="54" width="736" fill="#f1f6fa"/>
+<rect x="12" y="312" height="54" width="736" fill="#f1f6fa"/>
+<rect x="12" y="422" height="54" width="736" fill="#f1f6fa"/>
+<rect x="12" y="532" height="54" width="736" fill="#f1f6fa"/>
+<rect x="12" y="642" height="54" width="736" fill="#f1f6fa"/>
+<text x="147.0" y="182" font-size="22" fill="#415b70" font-weight="400" text-anchor="middle">40</text>
+<line x1="147.0" y1="195" x2="147.0" y2="695" stroke="#e0e9ef" stroke-width="1.5" />
+<text x="216.5" y="182" font-size="22" fill="#415b70" font-weight="400" text-anchor="middle">50</text>
+<line x1="216.5" y1="195" x2="216.5" y2="695" stroke="#415b70" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="286.0" y="182" font-size="22" fill="#415b70" font-weight="400" text-anchor="middle">60</text>
+<line x1="286.0" y1="195" x2="286.0" y2="695" stroke="#e0e9ef" stroke-width="1.5" />
+<text x="355.5" y="182" font-size="22" fill="#415b70" font-weight="400" text-anchor="middle">70</text>
+<line x1="355.5" y1="195" x2="355.5" y2="695" stroke="#e0e9ef" stroke-width="1.5" />
+<text x="425.0" y="182" font-size="22" fill="#415b70" font-weight="400" text-anchor="middle">80</text>
+<line x1="425.0" y1="195" x2="425.0" y2="695" stroke="#e0e9ef" stroke-width="1.5" />
+<text x="19" y="182" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">Team</text>
+<text x="522" y="182" font-size="23" fill="#006b68" font-weight="700" text-anchor="end">NC</text>
+<text x="618" y="182" font-size="23" fill="#ac4805" font-weight="700" text-anchor="end">CE</text>
+<text x="738" y="182" font-size="23" fill="#172f42" font-weight="700" text-anchor="end">CE − NC</text>
+<text x="19" y="237" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">UCL</text>
+<line x1="264.39" y1="229" x2="410.96" y2="229" stroke="#688193" stroke-width="4" />
+<rect x="256.39" y="221" height="16" width="16" fill="#006b68"/>
+<circle cx="410.96" cy="229" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="237" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">56.89</text>
+<text x="618" y="237" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">77.98</text>
+<text x="738" y="237" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">+21.09</text>
+<text x="19" y="292" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">NWU-CN</text>
+<line x1="190.44" y1="284" x2="314.56" y2="284" stroke="#688193" stroke-width="4" />
+<rect x="182.44" y="276" height="16" width="16" fill="#006b68"/>
+<circle cx="314.56" cy="284" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="292" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">46.25</text>
+<text x="618" y="292" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">64.11</text>
+<text x="738" y="292" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">+17.86</text>
+<text x="19" y="347" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">NCTST</text>
+<line x1="277.24" y1="339" x2="328.05" y2="339" stroke="#688193" stroke-width="4" />
+<rect x="269.24" y="331" height="16" width="16" fill="#006b68"/>
+<circle cx="328.05" cy="339" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="347" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">58.74</text>
+<text x="618" y="347" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">66.05</text>
+<text x="738" y="347" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">+7.31</text>
+<text x="19" y="402" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">UoB</text>
+<line x1="347.37" y1="394" x2="380.1" y2="394" stroke="#688193" stroke-width="4" />
+<rect x="339.37" y="386" height="16" width="16" fill="#006b68"/>
+<circle cx="380.1" cy="394" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="402" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">68.83</text>
+<text x="618" y="402" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">73.54</text>
+<text x="738" y="402" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">+4.71</text>
+<text x="19" y="457" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">SJTU1</text>
+<line x1="184.67" y1="449" x2="212.33" y2="449" stroke="#688193" stroke-width="4" />
+<rect x="176.67" y="441" height="16" width="16" fill="#006b68"/>
+<circle cx="212.33" cy="449" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="457" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">45.42</text>
+<text x="618" y="457" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">49.40</text>
+<text x="738" y="457" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">+3.98</text>
+<text x="19" y="512" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">SJTU2</text>
+<line x1="211.7" y1="504" x2="194.33" y2="504" stroke="#688193" stroke-width="4" />
+<rect x="203.7" y="496" height="16" width="16" fill="#006b68"/>
+<circle cx="194.33" cy="504" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="512" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">49.31</text>
+<text x="618" y="512" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">46.81</text>
+<text x="738" y="512" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">−2.50</text>
+<text x="19" y="567" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">SDU</text>
+<line x1="346.67" y1="559" x2="293.3" y2="559" stroke="#688193" stroke-width="4" />
+<rect x="338.67" y="551" height="16" width="16" fill="#006b68"/>
+<circle cx="293.3" cy="559" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="567" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">68.73</text>
+<text x="618" y="567" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">61.05</text>
+<text x="738" y="567" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">−7.68</text>
+<text x="19" y="622" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">UoN</text>
+<line x1="351.82" y1="614" x2="245.13" y2="614" stroke="#688193" stroke-width="4" />
+<rect x="343.82" y="606" height="16" width="16" fill="#006b68"/>
+<circle cx="245.13" cy="614" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="622" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">69.47</text>
+<text x="618" y="622" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">54.12</text>
+<text x="738" y="622" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">−15.35</text>
+<text x="19" y="677" font-size="23" fill="#172f42" font-weight="700" text-anchor="start">HQU</text>
+<line x1="365.99" y1="669" x2="218.1" y2="669" stroke="#688193" stroke-width="4" />
+<rect x="357.99" y="661" height="16" width="16" fill="#006b68"/>
+<circle cx="218.1" cy="669" r="9.5" fill="#ac4805" stroke="white" stroke-width="1.5"/>
+<text x="522" y="677" font-size="24" fill="#006b68" font-weight="400" text-anchor="end">71.51</text>
+<text x="618" y="677" font-size="24" fill="#ac4805" font-weight="400" text-anchor="end">50.23</text>
+<text x="738" y="677" font-size="24" fill="#172f42" font-weight="700" text-anchor="end">−21.28</text>
+</g></svg>

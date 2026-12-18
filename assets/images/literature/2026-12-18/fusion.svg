@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1062" viewBox="0 0 760 1062" role="img" aria-labelledby="title desc">
+  <title id="title">Fusion depth and image registration in cirrhosis detection</title>
+  <desc id="desc">Mean AUC over five training seeds on the same 70 patients at a held-out center. From early to middle to late fusion, AUC rises with rigid registration on both MRI tracks. Without registration, neither track shows that trend. The dashed line at 0.5 indicates chance. Contrast-enhanced MRI (CE). Rigid registration: 0.564, 0.618, 0.628. No registration: 0.499, 0.475, 0.492. Non-contrast MRI (NC). Rigid registration: 0.590, 0.658, 0.674. No registration: 0.543, 0.520, 0.489.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="760" height="1062" fill="#ffffff" />
+    <text x="20" y="45" font-size="34" font-weight="700" fill="#172f42" text-anchor="start">Fusion depth and image registration</text>
+    <text x="20" y="85" font-size="25" font-weight="400" fill="#415b70" text-anchor="start">S4 vs S1–S3   ·   Held-out center (n = 70)   ·   5 seeds</text>
+    <line x1="22" y1="122" x2="76" y2="122" stroke="#135dac" stroke-width="4.5" />
+    <rect x="39" y="112" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <text x="90" y="131" font-size="27" font-weight="700" fill="#135dac" text-anchor="start">Rigid registration</text>
+    <line x1="402" y1="122" x2="456" y2="122" stroke="#ac4805" stroke-width="4.5" />
+    <circle cx="429" cy="122" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <text x="470" y="131" font-size="27" font-weight="700" fill="#ac4805" text-anchor="start">No registration</text>
+    <rect x="0" y="154" width="760" height="53" fill="#e8f0f6" />
+    <text x="21" y="190" font-size="27" font-weight="700" fill="#415b70" text-anchor="start">A</text>
+    <text x="66" y="190" font-size="27" font-weight="700" fill="#172f42" text-anchor="start">Contrast-enhanced MRI (CE)</text>
+    <text x="734" y="190" font-size="25" font-weight="700" fill="#415b70" text-anchor="end">Mean AUC</text>
+    <text x="65" y="251" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.7</text>
+    <line x1="81" y1="243" x2="737" y2="243" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="65" y="341" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.6</text>
+    <line x1="81" y1="333" x2="737" y2="333" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="65" y="431" font-size="25" font-weight="700" fill="#172f42" text-anchor="end">0.5</text>
+    <line x1="81" y1="423" x2="737" y2="423" stroke="#71899b" stroke-width="2.4" stroke-dasharray="8,6" />
+    <text x="65" y="521" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.4</text>
+    <line x1="81" y1="513" x2="737" y2="513" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="154" y="558" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Early</text>
+    <text x="409" y="558" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Middle</text>
+    <text x="664" y="558" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Late</text>
+    <polyline points="154,365.4 409,316.8 664,307.8" stroke="#135dac" stroke-width="4.5" stroke-linejoin="round" fill="none" />
+    <rect x="144" y="355.4" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="111" y="321.4" width="86" height="28" fill="#ffffff" />
+    <text x="154" y="344.4" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.564</text>
+    <rect x="399" y="306.8" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="366" y="272.8" width="86" height="28" fill="#ffffff" />
+    <text x="409" y="295.8" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.618</text>
+    <rect x="654" y="297.8" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="621" y="263.8" width="86" height="28" fill="#ffffff" />
+    <text x="664" y="286.8" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.628</text>
+    <polyline points="154,423.9 409,445.5 664,430.2" stroke="#ac4805" stroke-width="4.5" stroke-linejoin="round" fill="none" />
+    <circle cx="154" cy="423.9" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="111" y="442.9" width="86" height="28" fill="#ffffff" />
+    <text x="154" y="465.9" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.499</text>
+    <circle cx="409" cy="445.5" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="366" y="464.5" width="86" height="28" fill="#ffffff" />
+    <text x="409" y="487.5" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.475</text>
+    <circle cx="664" cy="430.2" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="621" y="449.2" width="86" height="28" fill="#ffffff" />
+    <text x="664" y="472.2" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.492</text>
+    <rect x="0" y="579" width="760" height="53" fill="#e8f0f6" />
+    <text x="21" y="615" font-size="27" font-weight="700" fill="#415b70" text-anchor="start">B</text>
+    <text x="66" y="615" font-size="27" font-weight="700" fill="#172f42" text-anchor="start">Non-contrast MRI (NC)</text>
+    <text x="734" y="615" font-size="25" font-weight="700" fill="#415b70" text-anchor="end">Mean AUC</text>
+    <text x="65" y="676" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.7</text>
+    <line x1="81" y1="668" x2="737" y2="668" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="65" y="766" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.6</text>
+    <line x1="81" y1="758" x2="737" y2="758" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="65" y="856" font-size="25" font-weight="700" fill="#172f42" text-anchor="end">0.5</text>
+    <line x1="81" y1="848" x2="737" y2="848" stroke="#71899b" stroke-width="2.4" stroke-dasharray="8,6" />
+    <text x="65" y="946" font-size="25" font-weight="400" fill="#415b70" text-anchor="end">0.4</text>
+    <line x1="81" y1="938" x2="737" y2="938" stroke="#dbe5ed" stroke-width="1.7" />
+    <text x="154" y="983" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Early</text>
+    <text x="409" y="983" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Middle</text>
+    <text x="664" y="983" font-size="26" font-weight="700" fill="#172f42" text-anchor="middle">Late</text>
+    <polyline points="154,767.0 409,705.8 664,691.4" stroke="#135dac" stroke-width="4.5" stroke-linejoin="round" fill="none" />
+    <rect x="144" y="757.0" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="111" y="723.0" width="86" height="28" fill="#ffffff" />
+    <text x="154" y="746.0" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.590</text>
+    <rect x="399" y="695.8" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="366" y="661.8" width="86" height="28" fill="#ffffff" />
+    <text x="409" y="684.8" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.658</text>
+    <rect x="654" y="681.4" width="20" height="20" fill="#135dac" stroke="#ffffff" stroke-width="2" />
+    <rect x="621" y="647.4" width="86" height="28" fill="#ffffff" />
+    <text x="664" y="670.4" font-size="28" font-weight="700" fill="#135dac" text-anchor="middle">0.674</text>
+    <polyline points="154,809.3 409,830.0 664,857.9" stroke="#ac4805" stroke-width="4.5" stroke-linejoin="round" fill="none" />
+    <circle cx="154" cy="809.3" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="111" y="828.3" width="86" height="28" fill="#ffffff" />
+    <text x="154" y="851.3" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.543</text>
+    <circle cx="409" cy="830.0" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="366" y="849.0" width="86" height="28" fill="#ffffff" />
+    <text x="409" y="872.0" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.520</text>
+    <circle cx="664" cy="857.9" r="11" fill="#ac4805" stroke="#ffffff" stroke-width="2" />
+    <rect x="621" y="876.9" width="86" height="28" fill="#ffffff" />
+    <text x="664" y="899.9" font-size="28" font-weight="700" fill="#ac4805" text-anchor="middle">0.489</text>
+    <line x1="15" y1="1006" x2="745" y2="1006" stroke="#ccdce8" stroke-width="1.5" />
+    <text x="20" y="1041" font-size="23" font-weight="400" fill="#415b70" text-anchor="start">LiFS · Liu et al. (2026), §5.3, p. 13</text>
+    <text x="738" y="1041" font-size="23" font-weight="400" fill="#415b70" text-anchor="end">0.5 = chance</text>
+  </g>
+</svg>

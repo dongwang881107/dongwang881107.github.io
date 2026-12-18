@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1296" viewBox="0 0 760 1296" role="img" aria-labelledby="title desc">
+  <title id="title">Cirrhosis detection on contrast-enhanced MRI</title>
+  <desc id="desc">LiFS Table 3. Nine teams sorted by in-distribution AUC, followed by two baselines and two radiologists. Each row compares the in-distribution test set of 120 patients (upper blue square) with the held-out center of 70 patients (lower amber circle). Whiskers show two-sided 95% DeLong confidence intervals. AUC multiplied by 100. The dotted line at 50 indicates chance. SJTU1 falls from 86.16 to 49.40. UCL achieves 77.98 at the held-out center.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="760" height="1296" fill="#ffffff" />
+    <text x="20" y="44" font-size="31" font-weight="700" fill="#172f42" text-anchor="start">Cirrhosis detection on contrast-enhanced MRI</text>
+    <text x="20" y="83" font-size="25" font-weight="400" fill="#415b70" text-anchor="start">S4 vs S1–S3   ·   AUC × 100   ·   50 = chance</text>
+    <rect x="22.5" y="112.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+    <text x="51" y="129" font-size="25" font-weight="700" fill="#135dac" text-anchor="start">ID (n = 120)</text>
+    <circle cx="246" cy="121" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+    <text x="267" y="129" font-size="25" font-weight="700" fill="#ac4805" text-anchor="start">OOD (n = 70)</text>
+    <line x1="478" y1="121" x2="525" y2="121" stroke="#415b70" stroke-width="3.8" />
+    <line x1="478" y1="115" x2="478" y2="127" stroke="#415b70" stroke-width="3" />
+    <line x1="525" y1="115" x2="525" y2="127" stroke="#415b70" stroke-width="3" />
+    <text x="541" y="129" font-size="24" font-weight="400" fill="#415b70" text-anchor="start">95% DeLong CI</text>
+    <rect x="0" y="148" width="760" height="49" fill="#e8f0f6" />
+    <text x="16" y="181" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">Teams</text>
+    <text x="168.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">30</text>
+    <text x="233.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">40</text>
+    <text x="298.0" y="181" font-size="22" font-weight="700" fill="#172f42" text-anchor="middle">50</text>
+    <text x="363.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">60</text>
+    <text x="428.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">70</text>
+    <text x="493.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">80</text>
+    <text x="558.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">90</text>
+    <text x="623.0" y="181" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">100</text>
+    <text x="733" y="181" font-size="22" font-weight="700" fill="#415b70" text-anchor="end">AUC</text>
+    <rect x="0" y="270" width="760" height="73" fill="#f5f8fb" />
+    <rect x="0" y="416" width="760" height="73" fill="#f5f8fb" />
+    <rect x="0" y="562" width="760" height="73" fill="#f5f8fb" />
+    <rect x="0" y="708" width="760" height="73" fill="#f5f8fb" />
+    <line x1="168.0" y1="197" x2="168.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="233.0" y1="197" x2="233.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="298.0" y1="197" x2="298.0" y2="854" stroke="#71899b" stroke-width="2" stroke-dasharray="5,5" />
+    <line x1="363.0" y1="197" x2="363.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="428.0" y1="197" x2="428.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="493.0" y1="197" x2="493.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="558.0" y1="197" x2="558.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="623.0" y1="197" x2="623.0" y2="854" stroke="#dbe5ed" stroke-width="1.4" />
+    <g role="group" aria-label="SJTU1. ID 86.16 (79.7–92.6). OOD 49.40 (34.7–64.1).">
+      <title>SJTU1. ID 86.16 (79.7–92.6). OOD 49.40 (34.7–64.1).</title>
+      <text x="16" y="242" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">SJTU1</text>
+      <line x1="491.05" y1="219" x2="574.9" y2="219" stroke="#135dac" stroke-width="3.8" />
+      <line x1="491.05" y1="213" x2="491.05" y2="225" stroke="#135dac" stroke-width="3" />
+      <line x1="574.9" y1="213" x2="574.9" y2="225" stroke="#135dac" stroke-width="3" />
+      <rect x="524.54" y="210.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="227" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">86.16</text>
+      <line x1="198.55" y1="248" x2="389.65" y2="248" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="198.55" y1="242" x2="198.55" y2="254" stroke="#ac4805" stroke-width="3" />
+      <line x1="389.65" y1="242" x2="389.65" y2="254" stroke="#ac4805" stroke-width="3" />
+      <circle cx="294.1" cy="248" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="256" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">49.40</text>
+    </g>
+    <g role="group" aria-label="UoN. ID 83.92 (76.8–91.0). OOD 54.12 (39.4–68.8).">
+      <title>UoN. ID 83.92 (76.8–91.0). OOD 54.12 (39.4–68.8).</title>
+      <text x="16" y="315" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">UoN</text>
+      <line x1="472.2" y1="292" x2="564.5" y2="292" stroke="#135dac" stroke-width="3.8" />
+      <line x1="472.2" y1="286" x2="472.2" y2="298" stroke="#135dac" stroke-width="3" />
+      <line x1="564.5" y1="286" x2="564.5" y2="298" stroke="#135dac" stroke-width="3" />
+      <rect x="509.98" y="283.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="300" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">83.92</text>
+      <line x1="229.1" y1="321" x2="420.2" y2="321" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="229.1" y1="315" x2="229.1" y2="327" stroke="#ac4805" stroke-width="3" />
+      <line x1="420.2" y1="315" x2="420.2" y2="327" stroke="#ac4805" stroke-width="3" />
+      <circle cx="324.78" cy="321" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="329" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">54.12</text>
+    </g>
+    <g role="group" aria-label="UCL. ID 81.83 (74.0–89.7). OOD 77.98 (66.3–89.7).">
+      <title>UCL. ID 81.83 (74.0–89.7). OOD 77.98 (66.3–89.7).</title>
+      <text x="16" y="388" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">UCL</text>
+      <line x1="454.0" y1="365" x2="556.05" y2="365" stroke="#135dac" stroke-width="3.8" />
+      <line x1="454.0" y1="359" x2="454.0" y2="371" stroke="#135dac" stroke-width="3" />
+      <line x1="556.05" y1="359" x2="556.05" y2="371" stroke="#135dac" stroke-width="3" />
+      <rect x="496.39" y="356.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="373" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">81.83</text>
+      <line x1="403.95" y1="394" x2="556.05" y2="394" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="403.95" y1="388" x2="403.95" y2="400" stroke="#ac4805" stroke-width="3" />
+      <line x1="556.05" y1="388" x2="556.05" y2="400" stroke="#ac4805" stroke-width="3" />
+      <circle cx="479.87" cy="394" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="402" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">77.98</text>
+    </g>
+    <g role="group" aria-label="SDU. ID 80.62 (72.7–88.6). OOD 61.05 (47.4–74.7).">
+      <title>SDU. ID 80.62 (72.7–88.6). OOD 61.05 (47.4–74.7).</title>
+      <text x="16" y="461" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">SDU</text>
+      <line x1="445.55" y1="438" x2="548.9" y2="438" stroke="#135dac" stroke-width="3.8" />
+      <line x1="445.55" y1="432" x2="445.55" y2="444" stroke="#135dac" stroke-width="3" />
+      <line x1="548.9" y1="432" x2="548.9" y2="444" stroke="#135dac" stroke-width="3" />
+      <rect x="488.53" y="429.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="446" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">80.62</text>
+      <line x1="281.1" y1="467" x2="458.55" y2="467" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="281.1" y1="461" x2="281.1" y2="473" stroke="#ac4805" stroke-width="3" />
+      <line x1="458.55" y1="461" x2="458.55" y2="473" stroke="#ac4805" stroke-width="3" />
+      <circle cx="369.82" cy="467" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="475" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">61.05</text>
+    </g>
+    <g role="group" aria-label="NCTST. ID 78.31 (69.6–87.1). OOD 66.05 (52.4–79.7).">
+      <title>NCTST. ID 78.31 (69.6–87.1). OOD 66.05 (52.4–79.7).</title>
+      <text x="16" y="534" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">NCTST</text>
+      <line x1="425.4" y1="511" x2="539.15" y2="511" stroke="#135dac" stroke-width="3.8" />
+      <line x1="425.4" y1="505" x2="425.4" y2="517" stroke="#135dac" stroke-width="3" />
+      <line x1="539.15" y1="505" x2="539.15" y2="517" stroke="#135dac" stroke-width="3" />
+      <rect x="473.51" y="502.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="519" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">78.31</text>
+      <line x1="313.6" y1="540" x2="491.05" y2="540" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="313.6" y1="534" x2="313.6" y2="546" stroke="#ac4805" stroke-width="3" />
+      <line x1="491.05" y1="534" x2="491.05" y2="546" stroke="#ac4805" stroke-width="3" />
+      <circle cx="402.32" cy="540" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="548" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">66.05</text>
+    </g>
+    <g role="group" aria-label="NWU-CN. ID 78.03 (69.8–86.2). OOD 64.11 (49.8–78.4).">
+      <title>NWU-CN. ID 78.03 (69.8–86.2). OOD 64.11 (49.8–78.4).</title>
+      <text x="16" y="607" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">NWU-CN</text>
+      <line x1="426.7" y1="584" x2="533.3" y2="584" stroke="#135dac" stroke-width="3.8" />
+      <line x1="426.7" y1="578" x2="426.7" y2="590" stroke="#135dac" stroke-width="3" />
+      <line x1="533.3" y1="578" x2="533.3" y2="590" stroke="#135dac" stroke-width="3" />
+      <rect x="471.69" y="575.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="592" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">78.03</text>
+      <line x1="296.7" y1="613" x2="482.6" y2="613" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="296.7" y1="607" x2="296.7" y2="619" stroke="#ac4805" stroke-width="3" />
+      <line x1="482.6" y1="607" x2="482.6" y2="619" stroke="#ac4805" stroke-width="3" />
+      <circle cx="389.72" cy="613" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="621" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">64.11</text>
+    </g>
+    <g role="group" aria-label="SJTU2. ID 75.10 (66.2–84.0). OOD 46.81 (32.1–61.5).">
+      <title>SJTU2. ID 75.10 (66.2–84.0). OOD 46.81 (32.1–61.5).</title>
+      <text x="16" y="680" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">SJTU2</text>
+      <line x1="403.3" y1="657" x2="519.0" y2="657" stroke="#135dac" stroke-width="3.8" />
+      <line x1="403.3" y1="651" x2="403.3" y2="663" stroke="#135dac" stroke-width="3" />
+      <line x1="519.0" y1="651" x2="519.0" y2="663" stroke="#135dac" stroke-width="3" />
+      <rect x="452.65" y="648.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="665" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">75.10</text>
+      <line x1="181.65" y1="686" x2="372.75" y2="686" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="181.65" y1="680" x2="181.65" y2="692" stroke="#ac4805" stroke-width="3" />
+      <line x1="372.75" y1="680" x2="372.75" y2="692" stroke="#ac4805" stroke-width="3" />
+      <circle cx="277.26" cy="686" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="694" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">46.81</text>
+    </g>
+    <g role="group" aria-label="HQU. ID 73.77 (64.5–83.0). OOD 50.23 (34.7–65.7).">
+      <title>HQU. ID 73.77 (64.5–83.0). OOD 50.23 (34.7–65.7).</title>
+      <text x="16" y="753" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">HQU</text>
+      <line x1="392.25" y1="730" x2="512.5" y2="730" stroke="#135dac" stroke-width="3.8" />
+      <line x1="392.25" y1="724" x2="392.25" y2="736" stroke="#135dac" stroke-width="3" />
+      <line x1="512.5" y1="724" x2="512.5" y2="736" stroke="#135dac" stroke-width="3" />
+      <rect x="444.0" y="721.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="738" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">73.77</text>
+      <line x1="198.55" y1="759" x2="400.05" y2="759" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="198.55" y1="753" x2="198.55" y2="765" stroke="#ac4805" stroke-width="3" />
+      <line x1="400.05" y1="753" x2="400.05" y2="765" stroke="#ac4805" stroke-width="3" />
+      <circle cx="299.5" cy="759" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="767" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">50.23</text>
+    </g>
+    <g role="group" aria-label="UoB. ID 71.85 (62.6–81.1). OOD 73.54 (61.1–86.0).">
+      <title>UoB. ID 71.85 (62.6–81.1). OOD 73.54 (61.1–86.0).</title>
+      <text x="16" y="826" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">UoB</text>
+      <line x1="379.9" y1="803" x2="500.15" y2="803" stroke="#135dac" stroke-width="3.8" />
+      <line x1="379.9" y1="797" x2="379.9" y2="809" stroke="#135dac" stroke-width="3" />
+      <line x1="500.15" y1="797" x2="500.15" y2="809" stroke="#135dac" stroke-width="3" />
+      <rect x="431.52" y="794.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="811" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">71.85</text>
+      <line x1="370.15" y1="832" x2="532.0" y2="832" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="370.15" y1="826" x2="370.15" y2="838" stroke="#ac4805" stroke-width="3" />
+      <line x1="532.0" y1="826" x2="532.0" y2="838" stroke="#ac4805" stroke-width="3" />
+      <circle cx="451.01" cy="832" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="840" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">73.54</text>
+    </g>
+    <rect x="0" y="854" width="760" height="49" fill="#e8f0f6" />
+    <text x="16" y="887" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">Baselines</text>
+    <text x="168.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">30</text>
+    <text x="233.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">40</text>
+    <text x="298.0" y="887" font-size="22" font-weight="700" fill="#172f42" text-anchor="middle">50</text>
+    <text x="363.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">60</text>
+    <text x="428.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">70</text>
+    <text x="493.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">80</text>
+    <text x="558.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">90</text>
+    <text x="623.0" y="887" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">100</text>
+    <text x="733" y="887" font-size="22" font-weight="700" fill="#415b70" text-anchor="end">AUC</text>
+    <rect x="0" y="976" width="760" height="73" fill="#f5f8fb" />
+    <line x1="168.0" y1="903" x2="168.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="233.0" y1="903" x2="233.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="298.0" y1="903" x2="298.0" y2="1049" stroke="#71899b" stroke-width="2" stroke-dasharray="5,5" />
+    <line x1="363.0" y1="903" x2="363.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="428.0" y1="903" x2="428.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="493.0" y1="903" x2="493.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="558.0" y1="903" x2="558.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="623.0" y1="903" x2="623.0" y2="1049" stroke="#dbe5ed" stroke-width="1.4" />
+    <g role="group" aria-label="ResNet3D. ID 77.81 (69.2–86.4). OOD 58.19 (43.4–73.0).">
+      <title>ResNet3D. ID 77.81 (69.2–86.4). OOD 58.19 (43.4–73.0).</title>
+      <text x="16" y="948" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">ResNet3D</text>
+      <line x1="422.8" y1="925" x2="534.6" y2="925" stroke="#135dac" stroke-width="3.8" />
+      <line x1="422.8" y1="919" x2="422.8" y2="931" stroke="#135dac" stroke-width="3" />
+      <line x1="534.6" y1="919" x2="534.6" y2="931" stroke="#135dac" stroke-width="3" />
+      <rect x="470.26" y="916.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="933" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">77.81</text>
+      <line x1="255.1" y1="954" x2="447.5" y2="954" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="255.1" y1="948" x2="255.1" y2="960" stroke="#ac4805" stroke-width="3" />
+      <line x1="447.5" y1="948" x2="447.5" y2="960" stroke="#ac4805" stroke-width="3" />
+      <circle cx="351.24" cy="954" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="962" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">58.19</text>
+    </g>
+    <g role="group" aria-label="ViT3D. ID 74.58 (65.8–83.3). OOD 68.36 (55.9–80.8).">
+      <title>ViT3D. ID 74.58 (65.8–83.3). OOD 68.36 (55.9–80.8).</title>
+      <text x="16" y="1021" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">ViT3D</text>
+      <line x1="400.7" y1="998" x2="514.45" y2="998" stroke="#135dac" stroke-width="3.8" />
+      <line x1="400.7" y1="992" x2="400.7" y2="1004" stroke="#135dac" stroke-width="3" />
+      <line x1="514.45" y1="992" x2="514.45" y2="1004" stroke="#135dac" stroke-width="3" />
+      <rect x="449.27" y="989.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1006" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">74.58</text>
+      <line x1="336.35" y1="1027" x2="498.2" y2="1027" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="336.35" y1="1021" x2="336.35" y2="1033" stroke="#ac4805" stroke-width="3" />
+      <line x1="498.2" y1="1021" x2="498.2" y2="1033" stroke="#ac4805" stroke-width="3" />
+      <circle cx="417.34" cy="1027" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1035" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">68.36</text>
+    </g>
+    <rect x="0" y="1049" width="760" height="49" fill="#e8f0f6" />
+    <text x="16" y="1082" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">Readers</text>
+    <text x="168.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">30</text>
+    <text x="233.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">40</text>
+    <text x="298.0" y="1082" font-size="22" font-weight="700" fill="#172f42" text-anchor="middle">50</text>
+    <text x="363.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">60</text>
+    <text x="428.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">70</text>
+    <text x="493.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">80</text>
+    <text x="558.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">90</text>
+    <text x="623.0" y="1082" font-size="22" font-weight="400" fill="#415b70" text-anchor="middle">100</text>
+    <text x="733" y="1082" font-size="22" font-weight="700" fill="#415b70" text-anchor="end">AUC</text>
+    <rect x="0" y="1171" width="760" height="73" fill="#f5f8fb" />
+    <line x1="168.0" y1="1098" x2="168.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="233.0" y1="1098" x2="233.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="298.0" y1="1098" x2="298.0" y2="1244" stroke="#71899b" stroke-width="2" stroke-dasharray="5,5" />
+    <line x1="363.0" y1="1098" x2="363.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="428.0" y1="1098" x2="428.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="493.0" y1="1098" x2="493.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="558.0" y1="1098" x2="558.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <line x1="623.0" y1="1098" x2="623.0" y2="1244" stroke="#dbe5ed" stroke-width="1.4" />
+    <g role="group" aria-label="Expert-3Y. ID 73.63 (65.4–81.9). OOD 63.88 (51.0–76.8).">
+      <title>Expert-3Y. ID 73.63 (65.4–81.9). OOD 63.88 (51.0–76.8).</title>
+      <text x="16" y="1143" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">Expert-3Y</text>
+      <line x1="398.1" y1="1120" x2="505.35" y2="1120" stroke="#135dac" stroke-width="3.8" />
+      <line x1="398.1" y1="1114" x2="398.1" y2="1126" stroke="#135dac" stroke-width="3" />
+      <line x1="505.35" y1="1114" x2="505.35" y2="1126" stroke="#135dac" stroke-width="3" />
+      <rect x="443.09" y="1111.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1128" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">73.63</text>
+      <line x1="304.5" y1="1149" x2="472.2" y2="1149" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="304.5" y1="1143" x2="304.5" y2="1155" stroke="#ac4805" stroke-width="3" />
+      <line x1="472.2" y1="1143" x2="472.2" y2="1155" stroke="#ac4805" stroke-width="3" />
+      <circle cx="388.22" cy="1149" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1157" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">63.88</text>
+    </g>
+    <g role="group" aria-label="Expert-8Y. ID 81.83 (74.3–89.4). OOD 66.65 (54.8–78.5).">
+      <title>Expert-8Y. ID 81.83 (74.3–89.4). OOD 66.65 (54.8–78.5).</title>
+      <text x="16" y="1216" font-size="24" font-weight="700" fill="#172f42" text-anchor="start">Expert-8Y</text>
+      <line x1="455.95" y1="1193" x2="554.1" y2="1193" stroke="#135dac" stroke-width="3.8" />
+      <line x1="455.95" y1="1187" x2="455.95" y2="1199" stroke="#135dac" stroke-width="3" />
+      <line x1="554.1" y1="1187" x2="554.1" y2="1199" stroke="#135dac" stroke-width="3" />
+      <rect x="496.39" y="1184.5" width="17" height="17" fill="#135dac" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1201" font-size="25" font-weight="700" fill="#135dac" text-anchor="end">81.83</text>
+      <line x1="329.2" y1="1222" x2="483.25" y2="1222" stroke="#ac4805" stroke-width="3.8" />
+      <line x1="329.2" y1="1216" x2="329.2" y2="1228" stroke="#ac4805" stroke-width="3" />
+      <line x1="483.25" y1="1216" x2="483.25" y2="1228" stroke="#ac4805" stroke-width="3" />
+      <circle cx="406.23" cy="1222" r="9.3" fill="#ac4805" stroke="#ffffff" stroke-width="1.7" />
+      <text x="733" y="1230" font-size="25" font-weight="700" fill="#ac4805" text-anchor="end">66.65</text>
+    </g>
+    <line x1="12" y1="1244" x2="748" y2="1244" stroke="#ccdce8" stroke-width="1.5" />
+    <text x="15" y="1278" font-size="21" font-weight="400" fill="#415b70" text-anchor="start">LiFS · Liu et al. (2026), Table 3 · Teams sorted by ID AUC</text>
+  </g>
+</svg>

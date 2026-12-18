@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="594" viewBox="0 0 760 594" role="img" aria-labelledby="title desc"><title id="title">LiFS  /  Who was in each test set?</title><desc id="desc">610 patients. Of those without cirrhosis, 41 of 57 in the internal set and 5 of 23 in the external set had stage S1. Reconstructed counts from Figure 2 and Table 3.</desc><rect width="760" height="594" fill="white"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="46" font-size="32" fill="#172f42" font-weight="700" text-anchor="start">LiFS  /  Who was in each test set?</text>
+<text x="20" y="86" font-size="26" fill="#415b70" font-weight="400" text-anchor="start">610 patients across three hospitals</text>
+<rect x="20" y="112" height="97" width="174" fill="#f0f5f8"/>
+<rect x="20" y="112" height="5" width="174" fill="#172f42"/>
+<text x="107" y="151" font-size="24" fill="#172f42" font-weight="400" text-anchor="middle">Train</text>
+<text x="107" y="191" font-size="32" fill="#172f42" font-weight="700" text-anchor="middle">360</text>
+<rect x="202" y="112" height="97" width="174" fill="#f0f5f8"/>
+<rect x="202" y="112" height="5" width="174" fill="#172f42"/>
+<text x="289" y="151" font-size="24" fill="#172f42" font-weight="400" text-anchor="middle">Validation</text>
+<text x="289" y="191" font-size="32" fill="#172f42" font-weight="700" text-anchor="middle">60</text>
+<rect x="384" y="112" height="97" width="174" fill="#e7effc"/>
+<rect x="384" y="112" height="5" width="174" fill="#135dac"/>
+<text x="471" y="151" font-size="24" fill="#135dac" font-weight="400" text-anchor="middle">ID test</text>
+<text x="471" y="191" font-size="32" fill="#135dac" font-weight="700" text-anchor="middle">120</text>
+<rect x="566" y="112" height="97" width="174" fill="#fff0e2"/>
+<rect x="566" y="112" height="5" width="174" fill="#ac4805"/>
+<text x="653" y="151" font-size="24" fill="#ac4805" font-weight="400" text-anchor="middle">OOD test</text>
+<text x="653" y="191" font-size="32" fill="#ac4805" font-weight="700" text-anchor="middle">70</text>
+<text x="20" y="261" font-size="28" fill="#172f42" font-weight="700" text-anchor="start">Patients by fibrosis stage</text>
+<text x="20" y="349" font-size="25" fill="#135dac" font-weight="700" text-anchor="start">ID</text>
+<rect x="97" y="310" height="60" width="218.69" fill="#135dac"/>
+<text x="206.85" y="349" font-size="24" fill="white" font-weight="700" text-anchor="middle">41</text>
+<rect x="316.69" y="310" height="60" width="52.58" fill="#a8c5e4"/>
+<text x="343.48" y="349" font-size="24" fill="#172f42" font-weight="700" text-anchor="middle">10</text>
+<rect x="370.27" y="310" height="60" width="31.15" fill="#cbe5da"/>
+<text x="386.35" y="349" font-size="24" fill="#172f42" font-weight="700" text-anchor="middle">6</text>
+<rect x="402.42" y="310" height="60" width="336.57" fill="#325769"/>
+<text x="571.21" y="349" font-size="24" fill="white" font-weight="700" text-anchor="middle">63</text>
+<text x="20" y="441" font-size="25" fill="#ac4805" font-weight="700" text-anchor="start">OOD</text>
+<rect x="97" y="402" height="60" width="44.93" fill="#135dac"/>
+<text x="119.96" y="441" font-size="24" fill="white" font-weight="700" text-anchor="middle">5</text>
+<rect x="142.93" y="402" height="60" width="90.86" fill="#a8c5e4"/>
+<text x="188.86" y="441" font-size="24" fill="#172f42" font-weight="700" text-anchor="middle">10</text>
+<rect x="234.79" y="402" height="60" width="72.49" fill="#cbe5da"/>
+<text x="271.53" y="441" font-size="24" fill="#172f42" font-weight="700" text-anchor="middle">8</text>
+<rect x="308.27" y="402" height="60" width="430.73" fill="#325769"/>
+<text x="524.14" y="441" font-size="24" fill="white" font-weight="700" text-anchor="middle">47</text>
+<rect x="98" y="279" height="22" width="22" fill="#135dac"/>
+<text x="129" y="299" font-size="23" fill="#415b70" font-weight="400" text-anchor="start">S1</text>
+<rect x="233" y="279" height="22" width="22" fill="#a8c5e4"/>
+<text x="264" y="299" font-size="23" fill="#415b70" font-weight="400" text-anchor="start">S2</text>
+<rect x="368" y="279" height="22" width="22" fill="#cbe5da"/>
+<text x="399" y="299" font-size="23" fill="#415b70" font-weight="400" text-anchor="start">S3</text>
+<rect x="503" y="279" height="22" width="22" fill="#325769"/>
+<text x="534" y="299" font-size="23" fill="#415b70" font-weight="400" text-anchor="start">S4  (cirrhosis)</text>
+<line x1="20" y1="492" x2="740" y2="492" stroke="#e0e9ef" stroke-width="2" />
+<text x="20" y="529" font-size="26" fill="#172f42" font-weight="700" text-anchor="start">S1 among patients without cirrhosis</text>
+<text x="20" y="571" font-size="27" fill="#135dac" font-weight="700" text-anchor="start">ID    41 / 57   (71.9%)</text>
+<text x="390" y="571" font-size="27" fill="#ac4805" font-weight="700" text-anchor="start">OOD    5 / 23   (21.7%)</text>
+</g></svg>
