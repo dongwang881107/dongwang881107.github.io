@@ -1,24 +1,25 @@
 {% include section-heading.html %}
 {% assign copy = site.data.archive_labels[page.lang].knowledge %}
 
-{% assign notes = site.knowledge_notes | where: 'lang', page.lang | sort: 'title' %}
+{% assign notes = site.knowledge_notes | where: 'lang', page.lang | sort: 'updated' | reverse %}
 {% if notes.size > 0 %}
-  {% assign topics = notes | group_by: 'topic' | sort: 'name' %}
+  {% assign topics = notes | group_by: 'topic' %}
   {% for topic in topics %}
-    {% assign series_notes = topic.items | where_exp: 'note', 'note.series_order != nil' | sort: 'series_order' %}
-    {% assign other_notes = topic.items | where_exp: 'note', 'note.series_order == nil' %}
-    {% assign visible_notes = series_notes | concat: other_notes %}
+    {% assign days = topic.items | group_by: 'updated' %}
     <section class="content-section">
       <h2>{{ topic.name | default: copy.other_notes | escape }}</h2>
       <ul class="archive-list">
-        {% for note in visible_notes %}
-          <li class="archive-item">
-            <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
-            {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}
-            {% if note.updated %}
-              <p class="muted">{{ copy.updated | escape }} <time datetime="{{ note.updated | date: '%Y-%m-%d' }}">{{ note.updated | date: '%Y-%m-%d' }}</time></p>
-            {% endif %}
-          </li>
+        {% for day in days %}
+          {% assign day_notes = day.items | sort: 'series_order' | reverse %}
+          {% for note in day_notes %}
+            <li class="archive-item">
+              <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
+              {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}
+              {% if note.updated %}
+                <p class="muted">{{ copy.updated | escape }} <time datetime="{{ note.updated | date: '%Y-%m-%d' }}">{{ note.updated | date: '%Y-%m-%d' }}</time></p>
+              {% endif %}
+            </li>
+          {% endfor %}
         {% endfor %}
       </ul>
     </section>
