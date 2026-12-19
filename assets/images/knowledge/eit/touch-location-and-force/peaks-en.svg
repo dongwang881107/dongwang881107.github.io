@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="345" viewBox="0 0 660 345" font-family="Arial, PingFang SC, sans-serif"><rect width="100%" height="100%" fill="#f7fafc"/><text x="24" y="42" text-anchor="start" font-weight="700" font-size="28" fill="#16344a">A five-pixel example</text>
+<text x="301" y="90" text-anchor="middle" font-weight="500" font-size="22" fill="#466078">Intensity</text>
+<text x="491" y="90" text-anchor="middle" font-weight="500" font-size="22" fill="#466078">Shift</text>
+<text x="594" y="90" text-anchor="middle" font-weight="500" font-size="22" fill="#466078">Force</text>
+<text x="24" y="145" text-anchor="start" font-weight="500" font-size="23" fill="#16344a">Reference</text>
+<rect x="167" y="108" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="193" y="145" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<rect x="221" y="108" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="247" y="145" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.25</text>
+<rect x="275" y="108" width="52" height="58" rx="4" fill="#007563"/>
+<text x="301" y="145" text-anchor="middle" font-weight="600" font-size="23" fill="white">.50</text>
+<rect x="329" y="108" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="355" y="145" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.25</text>
+<rect x="383" y="108" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="409" y="145" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<text x="491" y="145" text-anchor="middle" font-weight="500" font-size="21" fill="#16344a">0 mm</text>
+<text x="594" y="145" text-anchor="middle" font-weight="600" font-size="22" fill="#16344a">2.80 N</text>
+<text x="24" y="222" text-anchor="start" font-weight="500" font-size="23" fill="#16344a">Gain × 0.8</text>
+<rect x="167" y="185" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="193" y="222" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<rect x="221" y="185" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="247" y="222" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.20</text>
+<rect x="275" y="185" width="52" height="58" rx="4" fill="#007563"/>
+<text x="301" y="222" text-anchor="middle" font-weight="600" font-size="23" fill="white">.40</text>
+<rect x="329" y="185" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="355" y="222" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.20</text>
+<rect x="383" y="185" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="409" y="222" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<text x="491" y="222" text-anchor="middle" font-weight="500" font-size="21" fill="#16344a">0 mm</text>
+<text x="594" y="222" text-anchor="middle" font-weight="600" font-size="22" fill="#16344a">2.24 N</text>
+<text x="24" y="299" text-anchor="start" font-weight="500" font-size="23" fill="#16344a">Shift +1 px</text>
+<rect x="167" y="262" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="193" y="299" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<rect x="221" y="262" width="52" height="58" rx="4" fill="#e1ebf2"/>
+<text x="247" y="299" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">0</text>
+<rect x="275" y="262" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="301" y="299" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.25</text>
+<rect x="329" y="262" width="52" height="58" rx="4" fill="#007563"/>
+<text x="355" y="299" text-anchor="middle" font-weight="600" font-size="23" fill="white">.50</text>
+<rect x="383" y="262" width="52" height="58" rx="4" fill="#b7d8e4"/>
+<text x="409" y="299" text-anchor="middle" font-weight="600" font-size="23" fill="#16344a">.25</text>
+<text x="491" y="299" text-anchor="middle" font-weight="500" font-size="21" fill="#16344a">0.5 mm</text>
+<text x="594" y="299" text-anchor="middle" font-weight="600" font-size="22" fill="#16344a">2.80 N</text></svg>

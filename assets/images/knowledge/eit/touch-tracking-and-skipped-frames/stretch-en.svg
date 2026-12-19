@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="337" viewBox="0 0 660 337" font-family="Arial, PingFang SC, sans-serif"><rect width="100%" height="100%" fill="#f7fafc"/><text x="24" y="41" font-size="26" fill="#17354c" text-anchor="start" font-weight="700">Distance from the pre-stretch estimate (mm)</text>
+<text x="24" y="81" font-size="22" fill="#486179" text-anchor="start" font-weight="500">Dots show means. Lines span ±1 standard deviation.</text>
+<path d="M204 111V282" stroke="#d2dfe9" stroke-width="2"/>
+<text x="204" y="311" font-size="21" fill="#486179" text-anchor="middle" font-weight="500">0</text>
+<path d="M306 111V282" stroke="#d2dfe9" stroke-width="2"/>
+<text x="306" y="311" font-size="21" fill="#486179" text-anchor="middle" font-weight="500">3</text>
+<path d="M408 111V282" stroke="#d2dfe9" stroke-width="2"/>
+<text x="408" y="311" font-size="21" fill="#486179" text-anchor="middle" font-weight="500">6</text>
+<path d="M510 111V282" stroke="#d2dfe9" stroke-width="2"/>
+<text x="510" y="311" font-size="21" fill="#486179" text-anchor="middle" font-weight="500">9</text>
+<path d="M612 111V282" stroke="#d2dfe9" stroke-width="2"/>
+<text x="612" y="311" font-size="21" fill="#486179" text-anchor="middle" font-weight="500">12</text>
+<text x="24" y="174" font-size="23" fill="#17354c" text-anchor="start" font-weight="500">During stretch</text>
+<path d="M296.82 166H423.3 M296.82 157v18 M423.3 157v18" stroke="#007565" stroke-width="4"/>
+<circle cx="360.06" cy="166" r="10" fill="#007565"/>
+<text x="360.06" y="146" font-size="22" fill="#17354c" text-anchor="middle" font-weight="600">4.59 ± 1.86</text>
+<text x="24" y="261" font-size="23" fill="#17354c" text-anchor="start" font-weight="500">After release</text>
+<path d="M352.58 253H571.54 M352.58 244v18 M571.54 244v18" stroke="#007565" stroke-width="4"/>
+<circle cx="462.06" cy="253" r="10" fill="#007565"/>
+<text x="462.06" y="233" font-size="22" fill="#17354c" text-anchor="middle" font-weight="600">7.59 ± 3.22</text></svg>
