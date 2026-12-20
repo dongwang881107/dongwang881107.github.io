@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-10",
-  "edition_count": 98,
+  "as_of": "2026-12-20",
+  "edition_count": 159,
   "series_count": 20,
-  "record_count": 146723,
-  "abstract_count": 144777,
-  "pending_count": 1882,
+  "record_count": 163177,
+  "abstract_count": 161214,
+  "pending_count": 1899,
   "nonresearch_count": 64,
   "editions": [
     {
@@ -1403,6 +1403,46 @@
       ]
     },
     {
+      "id": "AISTATS-2022-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2022,
+      "coverage": "proceedings",
+      "records": 492,
+      "abstracts": 492,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2022-03-28",
+      "end": "2022-03-30",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v151/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2022-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2022,
+      "coverage": "proceedings",
+      "records": 162,
+      "abstracts": 162,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2022-07-02",
+      "end": "2022-07-05",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v178/"
+        }
+      ]
+    },
+    {
       "id": "CVPR-2022-main",
       "series": "CVPR",
       "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -1534,6 +1574,26 @@
       ]
     },
     {
+      "id": "UAI-2022-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2022,
+      "coverage": "proceedings",
+      "records": 230,
+      "abstracts": 230,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2022-08-01",
+      "end": "2022-08-05",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v180/"
+        }
+      ]
+    },
+    {
       "id": "AAAI-2021-proceedings",
       "series": "AAAI",
       "title": "AAAI Conference on Artificial Intelligence",
@@ -1570,6 +1630,46 @@
         {
           "kind": "proceedings",
           "url": "https://dl.acm.org/doi/proceedings/10.1145/3474085"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2021-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2021,
+      "coverage": "proceedings",
+      "records": 455,
+      "abstracts": 455,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2021-04-13",
+      "end": "2021-04-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v130/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2021-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2021,
+      "coverage": "proceedings",
+      "records": 140,
+      "abstracts": 140,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2021-08-15",
+      "end": "2021-08-19",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v134/"
         }
       ]
     },
@@ -1713,6 +1813,26 @@
       ]
     },
     {
+      "id": "UAI-2021-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2021,
+      "coverage": "proceedings",
+      "records": 205,
+      "abstracts": 205,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2021-07-27",
+      "end": "2021-07-30",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v161/"
+        }
+      ]
+    },
+    {
       "id": "ACCV-2020-main",
       "series": "ACCV",
       "title": "Asian Conference on Computer Vision",
@@ -1727,6 +1847,46 @@
         {
           "kind": "proceedings",
           "url": "https://openaccess.thecvf.com/ACCV2020"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2020-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 423,
+      "abstracts": 423,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2020-08-26",
+      "end": "2020-08-28",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v108/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2020-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 125,
+      "abstracts": 125,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2020-07-09",
+      "end": "2020-07-12",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v125/"
         }
       ]
     },
@@ -1878,6 +2038,66 @@
       ]
     },
     {
+      "id": "UAI-2020-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2020,
+      "coverage": "proceedings",
+      "records": 140,
+      "abstracts": 140,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2020-08-03",
+      "end": "2020-08-06",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v124/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2019-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 360,
+      "abstracts": 360,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2019-04-16",
+      "end": "2019-04-18",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v89/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2019-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 126,
+      "abstracts": 126,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2019-06-25",
+      "end": "2019-06-28",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v99/"
+        }
+      ]
+    },
+    {
       "id": "CVPR-2019-main",
       "series": "CVPR",
       "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
@@ -1964,6 +2184,49 @@
       ]
     },
     {
+      "id": "MICCAI-2019-main",
+      "series": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "year": 2019,
+      "coverage": "catalog",
+      "records": 538,
+      "abstracts": 538,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2019-10-13",
+      "end": "2019-10-17",
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-32239-7"
+        },
+        {
+          "kind": "proceedings",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-32239-7#other-volumes"
+        }
+      ]
+    },
+    {
+      "id": "MIDL-2019-full",
+      "series": "MIDL",
+      "title": "Medical Imaging with Deep Learning",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 47,
+      "abstracts": 47,
+      "pending": 0,
+      "nonresearch": 0,
+      "start": "2019-07-08",
+      "end": "2019-07-10",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v102/"
+        }
+      ]
+    },
+    {
       "id": "NeurIPS-2019-main",
       "series": "NeurIPS",
       "title": "Conference on Neural Information Processing Systems",
@@ -1988,6 +2251,90 @@
       ]
     },
     {
+      "id": "UAI-2019-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2019,
+      "coverage": "proceedings",
+      "records": 118,
+      "abstracts": 118,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2019-07-22",
+      "end": "2019-07-25",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v115/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2018-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 216,
+      "abstracts": 216,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2018-04-09",
+      "end": "2018-04-11",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v84/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2018-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 93,
+      "abstracts": 93,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2018-07-06",
+      "end": "2018-07-09",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v75/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2018-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 979,
+      "abstracts": 979,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2018-06-18",
+      "end": "2018-06-22",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2018"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2018.thecvf.com/"
+        }
+      ]
+    },
+    {
       "id": "ECCV-2018-main",
       "series": "ECCV",
       "title": "European Conference on Computer Vision",
@@ -2002,6 +2349,158 @@
         {
           "kind": "proceedings",
           "url": "https://www.ecva.net/papers.php"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2018-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 621,
+      "abstracts": 621,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2018-07-10",
+      "end": "2018-07-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v80/"
+        }
+      ]
+    },
+    {
+      "id": "MICCAI-2018-main",
+      "series": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "year": 2018,
+      "coverage": "catalog",
+      "records": 372,
+      "abstracts": 372,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2018-09-16",
+      "end": "2018-09-20",
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-00928-1"
+        },
+        {
+          "kind": "proceedings",
+          "url": "https://link.springer.com/book/10.1007/978-3-030-00928-1#other-volumes"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2018-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 1009,
+      "abstracts": 1009,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2018-12-02",
+      "end": "2018-12-08",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2018"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2018"
+        }
+      ]
+    },
+    {
+      "id": "UAI-2018-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2018,
+      "coverage": "proceedings",
+      "records": 104,
+      "abstracts": 104,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2018-08-06",
+      "end": "2018-08-10",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r16/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2017-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 167,
+      "abstracts": 167,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2017-04-20",
+      "end": "2017-04-22",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v54/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2017-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 75,
+      "abstracts": 75,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2017-07-07",
+      "end": "2017-07-10",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v65/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2017-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 783,
+      "abstracts": 783,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2017-07-21",
+      "end": "2017-07-26",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2017"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2017.thecvf.com/"
         }
       ]
     },
@@ -2024,6 +2523,290 @@
       ]
     },
     {
+      "id": "ICML-2017-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 434,
+      "abstracts": 434,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2017-08-06",
+      "end": "2017-08-11",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v70/"
+        }
+      ]
+    },
+    {
+      "id": "MICCAI-2017-main",
+      "series": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "year": 2017,
+      "coverage": "catalog",
+      "records": 255,
+      "abstracts": 255,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2017-09-11",
+      "end": "2017-09-13",
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-66182-7"
+        },
+        {
+          "kind": "proceedings",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-66182-7#other-volumes"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2017-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 679,
+      "abstracts": 679,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2017-12-04",
+      "end": "2017-12-09",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2017"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2017"
+        }
+      ]
+    },
+    {
+      "id": "UAI-2017-main",
+      "series": "UAI",
+      "title": "Conference on Uncertainty in Artificial Intelligence",
+      "year": 2017,
+      "coverage": "proceedings",
+      "records": 87,
+      "abstracts": 86,
+      "pending": 1,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2017-08-11",
+      "end": "2017-08-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r15/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2016-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2016,
+      "coverage": "proceedings",
+      "records": 164,
+      "abstracts": 164,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2016-05-09",
+      "end": "2016-05-11",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v51/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2016-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2016,
+      "coverage": "proceedings",
+      "records": 69,
+      "abstracts": 69,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2016-06-23",
+      "end": "2016-06-26",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v49/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2016-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2016,
+      "coverage": "proceedings",
+      "records": 643,
+      "abstracts": 643,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2016-06-26",
+      "end": "2016-07-01",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2016"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2016.thecvf.com/"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2016-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2016,
+      "coverage": "proceedings",
+      "records": 322,
+      "abstracts": 322,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2016-06-20",
+      "end": "2016-06-22",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v48/"
+        }
+      ]
+    },
+    {
+      "id": "MICCAI-2016-main",
+      "series": "MICCAI",
+      "title": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
+      "year": 2016,
+      "coverage": "catalog",
+      "records": 228,
+      "abstracts": 228,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2016-10-17",
+      "end": "2016-10-21",
+      "sources": [
+        {
+          "kind": "catalog",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-46720-7"
+        },
+        {
+          "kind": "proceedings",
+          "url": "https://link.springer.com/book/10.1007/978-3-319-46720-7#other-volumes"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2016-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2016,
+      "coverage": "proceedings",
+      "records": 569,
+      "abstracts": 569,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2016-12-05",
+      "end": "2016-12-10",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2016"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2016"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2015-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2015,
+      "coverage": "proceedings",
+      "records": 126,
+      "abstracts": 126,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2015-05-09",
+      "end": "2015-05-12",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v38/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2015-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2015,
+      "coverage": "proceedings",
+      "records": 76,
+      "abstracts": 76,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2015-07-03",
+      "end": "2015-07-06",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v40/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2015-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2015,
+      "coverage": "proceedings",
+      "records": 602,
+      "abstracts": 602,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2015-06-07",
+      "end": "2015-06-12",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2015"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2015.thecvf.com/"
+        }
+      ]
+    },
+    {
       "id": "ICCV-2015-main",
       "series": "ICCV",
       "title": "International Conference on Computer Vision",
@@ -2038,6 +2821,222 @@
         {
           "kind": "proceedings",
           "url": "https://openaccess.thecvf.com/ICCV2015"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2015-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2015,
+      "coverage": "proceedings",
+      "records": 270,
+      "abstracts": 270,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2015-07-07",
+      "end": "2015-07-09",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v37/"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2015-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2015,
+      "coverage": "proceedings",
+      "records": 403,
+      "abstracts": 403,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2015-12-07",
+      "end": "2015-12-12",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2015"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2015"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2014-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2014,
+      "coverage": "proceedings",
+      "records": 121,
+      "abstracts": 121,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2014-04-22",
+      "end": "2014-04-25",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v33/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2014-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2014,
+      "coverage": "proceedings",
+      "records": 60,
+      "abstracts": 59,
+      "pending": 1,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2014-06-13",
+      "end": "2014-06-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v35/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2014-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2014,
+      "coverage": "proceedings",
+      "records": 540,
+      "abstracts": 540,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2014-06-23",
+      "end": "2014-06-28",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2014"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2014.thecvf.com/"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2014-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2014,
+      "coverage": "proceedings",
+      "records": 310,
+      "abstracts": 310,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2014-06-22",
+      "end": "2014-06-24",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v32/"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2014-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2014,
+      "coverage": "proceedings",
+      "records": 411,
+      "abstracts": 411,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2014-12-08",
+      "end": "2014-12-13",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2014"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2014"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2013-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 71,
+      "abstracts": 71,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2013-04-29",
+      "end": "2013-05-01",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v31/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2013-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 50,
+      "abstracts": 50,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2013-06-12",
+      "end": "2013-06-14",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v30/"
+        }
+      ]
+    },
+    {
+      "id": "CVPR-2013-main",
+      "series": "CVPR",
+      "title": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 471,
+      "abstracts": 471,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2013-06-23",
+      "end": "2013-06-28",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://openaccess.thecvf.com/CVPR2013"
+        },
+        {
+          "kind": "conference",
+          "url": "https://cvpr2013.thecvf.com/"
         }
       ]
     },
@@ -2062,6 +3061,290 @@
         {
           "kind": "conference",
           "url": "https://www.pamitc.org/iccv13.html"
+        }
+      ]
+    },
+    {
+      "id": "ICML-2013-main",
+      "series": "ICML",
+      "title": "International Conference on Machine Learning",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 283,
+      "abstracts": 283,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2013-06-17",
+      "end": "2013-06-19",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v28/"
+        }
+      ]
+    },
+    {
+      "id": "NeurIPS-2013-main",
+      "series": "NeurIPS",
+      "title": "Conference on Neural Information Processing Systems",
+      "year": 2013,
+      "coverage": "proceedings",
+      "records": 360,
+      "abstracts": 360,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "A",
+      "start": "2013-12-05",
+      "end": "2013-12-10",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.neurips.cc/paper/2013"
+        },
+        {
+          "kind": "conference",
+          "url": "https://neurips.cc/Conferences/2013"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2012-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2012,
+      "coverage": "proceedings",
+      "records": 157,
+      "abstracts": 157,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2012-04-21",
+      "end": "2012-04-23",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v22/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2012-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2012,
+      "coverage": "proceedings",
+      "records": 46,
+      "abstracts": 45,
+      "pending": 1,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2012-06-25",
+      "end": "2012-06-27",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v23/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2011-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2011,
+      "coverage": "proceedings",
+      "records": 106,
+      "abstracts": 106,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2011-04-11",
+      "end": "2011-04-13",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v15/"
+        }
+      ]
+    },
+    {
+      "id": "COLT-2011-main",
+      "series": "COLT",
+      "title": "Conference on Learning Theory",
+      "year": 2011,
+      "coverage": "proceedings",
+      "records": 42,
+      "abstracts": 42,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "B",
+      "start": "2011-06-09",
+      "end": "2011-06-11",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v19/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2010-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2010,
+      "coverage": "proceedings",
+      "records": 125,
+      "abstracts": 125,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2010-05-13",
+      "end": "2010-05-15",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v9/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2009-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2009,
+      "coverage": "proceedings",
+      "records": 84,
+      "abstracts": 84,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2009-04-16",
+      "end": "2009-04-18",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v5/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2007-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2007,
+      "coverage": "proceedings",
+      "records": 85,
+      "abstracts": 85,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2007-03-21",
+      "end": "2007-03-24",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/v2/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2005-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2005,
+      "coverage": "proceedings",
+      "records": 57,
+      "abstracts": 46,
+      "pending": 11,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2005-01-06",
+      "end": "2005-01-08",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r5/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2003-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2003,
+      "coverage": "proceedings",
+      "records": 44,
+      "abstracts": 44,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2003-01-03",
+      "end": "2003-01-06",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r4/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-2001-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 2001,
+      "coverage": "proceedings",
+      "records": 46,
+      "abstracts": 46,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "2001-01-04",
+      "end": "2001-01-07",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r3/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-1999-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 1999,
+      "coverage": "proceedings",
+      "records": 20,
+      "abstracts": 20,
+      "pending": 0,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "1999-01-03",
+      "end": "1999-01-06",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r2/"
+        }
+      ]
+    },
+    {
+      "id": "AISTATS-1997-main",
+      "series": "AISTATS",
+      "title": "International Conference on Artificial Intelligence and Statistics",
+      "year": 1997,
+      "coverage": "proceedings",
+      "records": 58,
+      "abstracts": 55,
+      "pending": 3,
+      "nonresearch": 0,
+      "ccf": "C",
+      "start": "1997-01-04",
+      "end": "1997-01-07",
+      "sources": [
+        {
+          "kind": "proceedings",
+          "url": "https://proceedings.mlr.press/r1/"
         }
       ]
     }

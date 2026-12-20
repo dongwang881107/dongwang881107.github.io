@@ -1,68 +1,68 @@
 {
-  "date": "2026-12-10",
-  "abstracts": 144773,
-  "title_only": 1882,
-  "medical_abstracts": 12434,
+  "date": "2026-12-20",
+  "abstracts": 161207,
+  "title_only": 1899,
+  "medical_abstracts": 14140,
   "theme_counts": {
-    "medical_multimodal": 2638,
-    "seismic_inverse": 53,
-    "incomplete_inverse": 524,
-    "diffusion_inverse": 1075,
-    "physical_inverse": 1485,
-    "assimilation_theme": 281,
-    "selfsup_imaging": 319,
-    "robust_medical": 1073,
-    "uncertain_inverse": 271,
+    "medical_multimodal": 2727,
+    "seismic_inverse": 58,
+    "incomplete_inverse": 582,
+    "diffusion_inverse": 1079,
+    "physical_inverse": 1611,
+    "assimilation_theme": 293,
+    "selfsup_imaging": 326,
+    "robust_medical": 1129,
+    "uncertain_inverse": 307,
     "tcm_cross": 76,
     "eit_observation": 4
   },
   "tag_counts": {
-    "reconstruction": 9408,
-    "causal": 7059,
-    "generation": 6883,
-    "multimodal": 16191,
-    "variational": 10786,
-    "foundation": 4555,
-    "shift": 5700,
+    "reconstruction": 10028,
+    "causal": 7576,
+    "generation": 7291,
+    "multimodal": 16438,
+    "variational": 12983,
+    "foundation": 4556,
+    "shift": 5804,
     "operator": 229,
-    "classification": 33427,
-    "selfsupervised": 10542,
-    "uncertainty": 4820,
-    "diffusion": 8369,
-    "efficient": 8299,
-    "transformer": 11737,
-    "benchmark": 3698,
-    "fusion": 4553,
-    "bioelectric": 912,
-    "medical": 9915,
-    "scarce": 3659,
-    "domainadapt": 4671,
-    "completion": 248,
-    "semisupervised": 4017,
-    "pnp": 1793,
-    "missing": 887,
-    "seismic": 53,
-    "pathology": 1271,
-    "physical": 1187,
-    "federated": 2438,
-    "mri": 2050,
-    "segmentation": 11011,
-    "noise": 926,
-    "restoration": 3149,
-    "ultrasound": 557,
-    "sparse": 719,
-    "theory": 3404,
-    "endoscopy": 323,
-    "ct": 1733,
-    "inverse": 881,
-    "assimilation": 281,
-    "oct": 482,
-    "microscopy": 377,
-    "unrolling": 314,
-    "registration": 386,
-    "pet": 97,
+    "classification": 37195,
+    "selfsupervised": 11245,
+    "uncertainty": 6258,
+    "diffusion": 8400,
+    "efficient": 9037,
+    "transformer": 11785,
+    "benchmark": 3774,
+    "fusion": 4596,
+    "bioelectric": 944,
+    "medical": 11030,
+    "scarce": 3752,
+    "domainadapt": 4947,
+    "completion": 401,
+    "semisupervised": 4486,
+    "pnp": 1800,
+    "missing": 1040,
+    "seismic": 58,
+    "pathology": 1374,
+    "physical": 1237,
+    "federated": 2497,
+    "mri": 2463,
+    "segmentation": 12194,
+    "noise": 1052,
+    "restoration": 3362,
+    "ultrasound": 661,
+    "sparse": 828,
+    "theory": 4148,
+    "endoscopy": 360,
+    "ct": 1979,
+    "inverse": 947,
+    "assimilation": 293,
+    "oct": 568,
+    "microscopy": 436,
+    "unrolling": 330,
+    "registration": 491,
+    "pet": 111,
     "tcm": 76,
-    "photoacoustic": 16,
+    "photoacoustic": 26,
     "eit": 4
   },
   "tasks": [
@@ -75,16 +75,16 @@
   ],
   "matrix": {
     "physical": {
-      "reconstruction": 88,
-      "inverse": 42,
+      "reconstruction": 94,
+      "inverse": 43,
       "completion": 0,
-      "restoration": 12,
-      "segmentation": 13,
+      "restoration": 13,
+      "segmentation": 14,
       "registration": 6
     },
     "unrolling": {
-      "reconstruction": 44,
-      "inverse": 15,
+      "reconstruction": 48,
+      "inverse": 16,
       "completion": 0,
       "restoration": 4,
       "segmentation": 0,
@@ -99,7 +99,7 @@
       "registration": 3
     },
     "diffusion": {
-      "reconstruction": 148,
+      "reconstruction": 150,
       "inverse": 42,
       "completion": 3,
       "restoration": 68,
@@ -107,91 +107,190 @@
       "registration": 5
     },
     "variational": {
-      "reconstruction": 174,
-      "inverse": 39,
-      "completion": 4,
-      "restoration": 28,
-      "segmentation": 233,
-      "registration": 35
+      "reconstruction": 200,
+      "inverse": 49,
+      "completion": 9,
+      "restoration": 32,
+      "segmentation": 260,
+      "registration": 46
     },
     "selfsupervised": {
-      "reconstruction": 246,
-      "inverse": 27,
+      "reconstruction": 250,
+      "inverse": 29,
       "completion": 0,
-      "restoration": 53,
-      "segmentation": 396,
-      "registration": 78
+      "restoration": 55,
+      "segmentation": 434,
+      "registration": 91
     },
     "uncertainty": {
-      "reconstruction": 44,
-      "inverse": 24,
+      "reconstruction": 52,
+      "inverse": 25,
       "completion": 0,
-      "restoration": 13,
-      "segmentation": 116,
-      "registration": 11
+      "restoration": 16,
+      "segmentation": 136,
+      "registration": 15
     }
   },
   "years": {
-    "2013": {
-      "papers": 454,
+    "1997": {
+      "papers": 55,
+      "venues": 1,
+      "themes": {}
+    },
+    "1999": {
+      "papers": 20,
+      "venues": 1,
+      "themes": {}
+    },
+    "2001": {
+      "papers": 46,
+      "venues": 1,
+      "themes": {}
+    },
+    "2003": {
+      "papers": 44,
       "venues": 1,
       "themes": {
-        "physical_inverse": 4,
-        "assimilation_theme": 1,
-        "incomplete_inverse": 1
+        "uncertain_inverse": 1
+      }
+    },
+    "2005": {
+      "papers": 46,
+      "venues": 1,
+      "themes": {}
+    },
+    "2007": {
+      "papers": 85,
+      "venues": 1,
+      "themes": {}
+    },
+    "2009": {
+      "papers": 84,
+      "venues": 1,
+      "themes": {}
+    },
+    "2010": {
+      "papers": 125,
+      "venues": 1,
+      "themes": {
+        "uncertain_inverse": 1
+      }
+    },
+    "2011": {
+      "papers": 148,
+      "venues": 2,
+      "themes": {
+        "robust_medical": 1,
+        "physical_inverse": 1,
+        "uncertain_inverse": 1
+      }
+    },
+    "2012": {
+      "papers": 202,
+      "venues": 2,
+      "themes": {
+        "physical_inverse": 2,
+        "uncertain_inverse": 1
+      }
+    },
+    "2013": {
+      "papers": 1688,
+      "venues": 6,
+      "themes": {
+        "physical_inverse": 17,
+        "assimilation_theme": 3,
+        "incomplete_inverse": 3,
+        "uncertain_inverse": 6,
+        "medical_multimodal": 1,
+        "robust_medical": 2,
+        "seismic_inverse": 1
+      }
+    },
+    "2014": {
+      "papers": 1441,
+      "venues": 5,
+      "themes": {
+        "medical_multimodal": 2,
+        "physical_inverse": 11,
+        "uncertain_inverse": 5,
+        "incomplete_inverse": 3,
+        "assimilation_theme": 1
       }
     },
     "2015": {
-      "papers": 526,
-      "venues": 1,
+      "papers": 2003,
+      "venues": 6,
       "themes": {
-        "assimilation_theme": 2,
-        "physical_inverse": 9,
-        "medical_multimodal": 3,
-        "incomplete_inverse": 3
+        "assimilation_theme": 3,
+        "physical_inverse": 17,
+        "medical_multimodal": 4,
+        "incomplete_inverse": 6,
+        "uncertain_inverse": 1,
+        "seismic_inverse": 1,
+        "robust_medical": 1
+      }
+    },
+    "2016": {
+      "papers": 1994,
+      "venues": 6,
+      "themes": {
+        "uncertain_inverse": 4,
+        "physical_inverse": 18,
+        "incomplete_inverse": 9,
+        "medical_multimodal": 13,
+        "robust_medical": 5,
+        "diffusion_inverse": 1,
+        "seismic_inverse": 1
       }
     },
     "2017": {
-      "papers": 621,
-      "venues": 1,
+      "papers": 3100,
+      "venues": 8,
       "themes": {
-        "incomplete_inverse": 2,
-        "physical_inverse": 7,
-        "robust_medical": 1,
-        "uncertain_inverse": 1,
-        "assimilation_theme": 2
+        "incomplete_inverse": 13,
+        "physical_inverse": 20,
+        "robust_medical": 8,
+        "uncertain_inverse": 7,
+        "assimilation_theme": 3,
+        "selfsup_imaging": 1,
+        "medical_multimodal": 20,
+        "seismic_inverse": 1
       }
     },
     "2018": {
-      "papers": 776,
-      "venues": 1,
+      "papers": 4170,
+      "venues": 8,
       "themes": {
-        "uncertain_inverse": 1,
-        "robust_medical": 1,
-        "physical_inverse": 8,
-        "medical_multimodal": 2,
-        "incomplete_inverse": 2
+        "uncertain_inverse": 5,
+        "robust_medical": 16,
+        "physical_inverse": 32,
+        "medical_multimodal": 19,
+        "incomplete_inverse": 14,
+        "assimilation_theme": 4,
+        "selfsup_imaging": 2
       }
     },
     "2019": {
-      "papers": 5071,
-      "venues": 5,
+      "papers": 6260,
+      "venues": 10,
       "themes": {
-        "assimilation_theme": 7,
-        "robust_medical": 5,
-        "physical_inverse": 33,
-        "seismic_inverse": 4,
-        "medical_multimodal": 1,
-        "uncertain_inverse": 10,
-        "incomplete_inverse": 5
+        "assimilation_theme": 9,
+        "robust_medical": 30,
+        "physical_inverse": 52,
+        "seismic_inverse": 5,
+        "medical_multimodal": 36,
+        "uncertain_inverse": 11,
+        "incomplete_inverse": 21,
+        "selfsup_imaging": 4,
+        "diffusion_inverse": 2
       }
     },
     "2020": {
-      "papers": 7354,
-      "venues": 8,
+      "papers": 8042,
+      "venues": 11,
       "themes": {
-        "physical_inverse": 55,
-        "incomplete_inverse": 24,
+        "physical_inverse": 57,
+        "incomplete_inverse": 25,
         "medical_multimodal": 39,
         "uncertain_inverse": 10,
         "assimilation_theme": 7,
@@ -201,14 +300,14 @@
       }
     },
     "2021": {
-      "papers": 10038,
-      "venues": 9,
+      "papers": 10837,
+      "venues": 12,
       "themes": {
-        "physical_inverse": 85,
+        "physical_inverse": 94,
         "robust_medical": 64,
         "seismic_inverse": 3,
         "assimilation_theme": 15,
-        "uncertain_inverse": 13,
+        "uncertain_inverse": 15,
         "diffusion_inverse": 3,
         "incomplete_inverse": 18,
         "selfsup_imaging": 13,
@@ -216,19 +315,19 @@
       }
     },
     "2022": {
-      "papers": 12267,
-      "venues": 10,
+      "papers": 13151,
+      "venues": 13,
       "themes": {
-        "physical_inverse": 105,
+        "physical_inverse": 111,
         "robust_medical": 94,
         "medical_multimodal": 70,
-        "assimilation_theme": 10,
-        "incomplete_inverse": 37,
+        "assimilation_theme": 11,
+        "incomplete_inverse": 38,
         "tcm_cross": 1,
-        "diffusion_inverse": 11,
+        "diffusion_inverse": 12,
         "selfsup_imaging": 29,
         "seismic_inverse": 3,
-        "uncertain_inverse": 7
+        "uncertain_inverse": 10
       }
     },
     "2023": {
