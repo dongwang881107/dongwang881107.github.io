@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none">
+  <defs>
+    <linearGradient id="field">
+      <stop stop-color="#318dcf"/>
+      <stop offset=".52" stop-color="#265f7d"/>
+      <stop offset="1" stop-color="#19989b"/>
+    </linearGradient>
+    <radialGradient id="pulse">
+      <stop stop-color="#abffef" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#39f5d0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="disk"><circle r="73"/></clipPath>
+    <!-- Two orthogonal families of circular arcs for an idealized opposite drive. -->
+    <g id="stream" stroke="#a9f8ff" stroke-width=".9">
+      <path d="M-73 0A74 74 0 0 0 73 0 M-73 0A77 77 0 0 0 73 0 M-73 0A82 82 0 0 0 73 0 M-73 0A90 90 0 0 0 73 0 M-73 0A103 103 0 0 0 73 0 M-73 0A123 123 0 0 0 73 0 M-73 0A157 157 0 0 0 73 0 M-73 0A226 226 0 0 0 73 0 M-73 0A440 440 0 0 0 73 0"/>
+    </g>
+    <g id="contours" stroke="#c0e6fa" stroke-width=".8" opacity=".65">
+      <circle cx="73.7" r="10"/><circle cx="74.75" r="16"/><circle cx="77.22" r="25"/>
+      <circle cx="82.3" r="38"/><circle cx="93.2" r="58"/><circle cx="114.3" r="88"/>
+      <circle cx="157.9" r="140"/><circle cx="252.8" r="242"/><circle cx="535" r="530"/>
+    </g>
+    <g id="electrodes" fill="#d4f6ff" stroke="#103a56" stroke-width="1.6">
+      <circle cx="73" r="3.4" transform="rotate(22.5)"/><circle cx="73" r="3.4" transform="rotate(45)"/>
+      <circle cx="73" r="3.4" transform="rotate(67.5)"/><circle cx="73" r="3.4" transform="rotate(90)"/>
+      <circle cx="73" r="3.4" transform="rotate(112.5)"/><circle cx="73" r="3.4" transform="rotate(135)"/>
+      <circle cx="73" r="3.4" transform="rotate(157.5)"/>
+    </g>
+  </defs>
+  <g transform="translate(150 91)">
+    <g stroke="#6cbacb" stroke-width=".6" opacity=".45">
+      <circle r="84" stroke-dasharray="1 5"/><circle r="107" stroke-dasharray="1 7"/>
+      <path d="M-142 0H142 M0-88V88 M-137-37H-84 M84 37H137 M-116 32v10m-5-5h10 M116-42v10m-5-5h10"/>
+    </g>
+    <g transform="rotate(-23)">
+      <g clip-path="url(#disk)">
+        <circle r="73" fill="url(#field)" opacity=".68"/>
+        <use href="#stream"/><use href="#stream" transform="scale(1 -1)"/>
+        <path d="M-73 0H73" stroke="#a9f8ff"/>
+        <use href="#contours"/><use href="#contours" transform="scale(-1 1)"/>
+        <path d="M0-73V73" stroke="#c0e6fa" stroke-width=".6"/>
+      </g>
+      <circle r="73" stroke="#a6d7e4" stroke-width="1.5"/>
+      <use href="#electrodes"/><use href="#electrodes" transform="rotate(180)"/>
+      <circle cx="73" r="34" fill="url(#pulse)"/>
+      <circle cx="-73" r="7" fill="#99d3ff" stroke="white"/>
+      <circle cx="73" r="7" fill="#8bffe0" stroke="white"/>
+      <path d="M-3 0h6" stroke="#134666" stroke-width="1.8" transform="translate(-73) rotate(23)"/>
+      <path d="M-3.5 0h7M0-3.5v7" stroke="#134666" stroke-width="1.8" transform="translate(73) rotate(23)"/>
+    </g>
+  </g>
+</svg>

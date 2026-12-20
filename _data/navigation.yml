@@ -6,29 +6,72 @@
   label: 个人简历
   label_en: CV
   url: /cv/
-- id: group
+- id: publications
+  label: 科研成果
+  label_en: Publications
+  url: /publications/
+- id: team
   label: 课题组
   label_en: Group
+  dropdown: true
+- id: group
+  menu: team
+  label: 课题组概览
+  label_en: Group overview
   url: /group/
+- id: members
+  menu: team
+  label: 团队成员
+  label_en: Team
+  url: /group/#team
+- id: research
+  menu: team
+  label: 科研进展
+  label_en: Research
+  url: /group/research/
+- id: industry
+  menu: team
+  label: 产业化进展
+  label_en: Technology transfer
+  url: /group/industry/
+- id: updates
+  menu: team
+  label: 课题组动态
+  label_en: Group updates
+  url: /group/updates/
+- id: lab
+  label: EIT 在线实验室
+  label_en: EIT Lab
+  url: /group/research/eit-lab/
+- id: resources
+  label: 学术资源
+  label_en: Resources
+  dropdown: true
 - id: literature
+  menu: resources
   label: 文献热点
   label_en: Literature Highlights
   url: /literature/
-  summary: 医学成像、电阻抗成像与逆问题的每日论文解析
-  summary_en: Daily paper analysis on medical imaging, electrical impedance tomography, and inverse problems
-- id: conferences
-  label: CCF 会议追踪
-  label_en: CCF Conferences
-  url: /conferences/
-  summary: 会议届次、投稿节点与官方来源
-  summary_en: Conference editions, deadlines, and official sources
+  summary: 医学成像与反问题领域的每日论文解析
+  summary_en: Daily readings on medical imaging and inverse problems
 - id: knowledge
+  menu: resources
   label: 知识库
   label_en: Knowledge Base
   url: /knowledge/
-  summary: 电阻抗成像、逆问题与医学影像重建
-  summary_en: Electrical impedance tomography, inverse problems, and image reconstruction
+  summary: 从电极建模到重建验证的 EIT 研究专题
+  summary_en: EIT research notes from electrode modeling to validation
+- id: conferences
+  menu: resources
+  label: CCF 会议追踪
+  label_en: CCF Conferences
+  url: /conferences/
+  summary: 投稿日程、历年论文集与论文检索
+  summary_en: Deadlines, proceedings and paper search
 - id: links
+  menu: resources
   label: 常用网站
-  label_en: Links
+  label_en: Useful Links
   url: /links/
+  summary: 文献检索、写作和科研工具
+  summary_en: Research, writing and reference tools

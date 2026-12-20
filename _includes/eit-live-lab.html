@@ -7,8 +7,9 @@
     <p>{{ lab.intro | escape }}</p>
     <a href="{{ '/group/research/eit-lab/reference/' | prepend: prefix | relative_url }}">{{ lab.reference | escape }}</a>
   </div>
-  <form class="eit-live-form" data-live-form>
+  <form id="experiment-settings" class="eit-live-form" data-live-form>
     <h2>{{ lab.settings | escape }}</h2>
+    <p class="eit-live-note" data-live-invalid-link hidden>{{ lab.invalidLink | escape }}</p>
     <div class="eit-live-fields eit-live-top">
       <label class="eit-live-field"><span>{{ lab.experiment | escape }}</span>
         <select name="experiment">
@@ -27,8 +28,19 @@
           {% for pair in lab.protocols %}<option value="{{ pair[0] }}">{{ pair[1] | escape }}</option>{% endfor %}
         </select>
       </label>
+      <label class="eit-live-field"><span>{{ lab.mesh | escape }}</span>
+        <select name="mesh">
+          <option value="384">384</option>
+          <option value="1536">1,536</option>
+          <option value="3456">3,456</option>
+          <option value="6144">6,144</option>
+        </select>
+      </label>
     </div>
-    <p class="eit-live-note" data-live-note>{{ lab.messages.forward | escape }}</p>
+    <p class="eit-live-note">
+      <span data-live-note>{{ lab.messages.forward | escape }}</span>
+      <a data-drift-study hidden href="{{ '/knowledge/eit/contact-impedance-drift/' | prepend: prefix | relative_url }}#mesh-results">{{ lab.study | escape }}</a>
+    </p>
     <div class="eit-live-fields">
       <label class="eit-live-field" data-live-models><span>{{ lab.modelA | escape }}</span>
         <select name="modelA">
@@ -38,6 +50,14 @@
       <label class="eit-live-field" data-live-models><span>{{ lab.modelB | escape }}</span>
         <select name="modelB">
           {% for model in lab.models %}<option value="{{ model[0] }}"{% if model[0] == 'shunt' %} selected{% endif %}>{{ model[1] | escape }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="eit-live-field"><span>{{ lab.current | escape }}</span>
+        <select name="currentMA">
+          <option value="0.5">0.5</option>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="5">5</option>
         </select>
       </label>
       <label class="eit-live-field"><span>{{ lab.baseZ | escape }}</span>
@@ -65,7 +85,10 @@
         <output for="eit-center-y" data-live-coordinate="y">2.25</output>
       </div>
       <button class="eit-live-reset" data-live-reset type="button">{{ lab.reset | escape }}</button>
+      <button class="eit-live-reset" data-live-share type="button" disabled>{{ lab.share | escape }}</button>
     </div>
+    <p class="eit-live-status" role="status" data-live-share-status></p>
+    <input data-live-share-url type="text" readonly hidden aria-label="{{ lab.shareUrl | escape }}">
   </form>
   <noscript><p>{{ lab.noScript | escape }}</p></noscript>
   <div class="eit-live-result-bar">
@@ -78,4 +101,4 @@
   {% include eit-live-method.html %}
   <script type="application/json" data-live-text>{{ lab.messages | jsonify }}</script>
 </div>
-<script type="module" src="{{ '/assets/eit-lab/live.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/eit-lab/live.js' | relative_url }}?v=mesh-1"></script>

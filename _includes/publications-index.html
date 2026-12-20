@@ -1,0 +1,75 @@
+{% assign cv = site.data.cv %}
+{% assign lang = page.lang %}
+{% assign english = false %}
+{% if lang == 'en' %}{% assign english = true %}{% endif %}
+{% assign papers = cv.publications.journals | concat: cv.publications.conferences %}
+{% assign sections = 'papers,projects,patents' | split: ',' %}
+{% if english %}
+  {% assign headings = 'Papers,Projects,Patents' | split: ',' %}
+{% else %}
+  {% assign headings = '学术论文,科研项目,发明专利' | split: ',' %}
+{% endif %}
+<header class="page-header" id="research-top">
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ cv.subtitle[lang] | escape }}</p>
+</header>
+
+<div class="content-layout research-index">
+  <nav class="section-nav" aria-label="{% if english %}Research sections{% else %}科研成果目录{% endif %}">
+    <ul>
+      {% for section in sections %}
+        {% assign entries = cv[section] %}
+        {% if section == 'papers' %}{% assign entries = papers %}{% endif %}
+        <li><a href="#{{ section }}">{{ headings[forloop.index0] }} <span>{{ entries.size }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="research-content">
+    <section class="content-section" id="papers" aria-labelledby="papers-title">
+      <h2 id="papers-title">{{ headings[0] }}</h2>
+      <form role="search" class="paper-filters" hidden
+          aria-label="{% if english %}Search papers{% else %}检索学术论文{% endif %}"
+          data-code="{{ papers | where_exp: 'paper', 'paper.code' | map: 'code' | jsonify | escape }}"
+          data-selected="{{ site.data.profile.publications | map: 'doi' | jsonify | escape }}">
+        <input type="search" name="q" autocomplete="off"
+          aria-label="{% if english %}Title, author, venue, year or DOI{% else %}题名、作者、刊名、年份或 DOI{% endif %}"
+          placeholder="{% if english %}Title, author, venue, year or DOI{% else %}题名、作者、刊名、年份或 DOI{% endif %}">
+        <label><input type="checkbox" name="selected" value="1"> {% if english %}Selected papers{% else %}代表作{% endif %}</label>
+        <label><input type="checkbox" name="code" value="1"> {% if english %}With code{% else %}有代码{% endif %}</label>
+        <button type="reset">{% if english %}Reset{% else %}重置{% endif %}</button>
+      </form>
+      <div class="paper-key muted">
+        <span>{% if english %}* Corresponding author{% else %}* 通讯作者{% endif %}</span>
+        <output aria-live="polite"></output>
+      </div>
+      <div class="paper-type">
+        <h3>{% if english %}Journal articles{% else %}期刊论文{% endif %}</h3>
+        {% include cv-publications.html items=cv.publications.journals english=english %}
+      </div>
+      <div class="paper-type">
+        <h3>{% if english %}Conference papers{% else %}会议论文{% endif %}</h3>
+        {% include cv-publications.html items=cv.publications.conferences english=english %}
+      </div>
+    </section>
+
+    {% for section in sections offset:1 %}
+      <section class="content-section" id="{{ section }}" aria-labelledby="{{ section }}-title">
+        <div class="section-heading">
+          <h2 id="{{ section }}-title">{{ headings[forloop.index] }}</h2>
+          <a href="#research-top">{% if english %}Back to top{% else %}返回顶部{% endif %} ↑</a>
+        </div>
+        <ul role="list" class="research-records">
+          {% for item in cv[section] %}
+            <li>
+              <h3>{{ item.title[lang] | escape }}</h3>
+              {% if item.inventors %}<p>{{ item.inventors[lang] | escape }}</p>{% endif %}
+              <p class="muted">{{ item.details[lang] | default: item.status[lang] | escape }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ '/assets/publications.js' | relative_url }}" defer></script>

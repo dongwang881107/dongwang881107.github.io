@@ -133,50 +133,71 @@ function electrodeProtocol(id) {
   return { id, drives, readouts, channelCount };
 }
 
-function cholesky(matrix, size) {
-  // The ground node u(0)=0 removes the constant nullspace. The resulting
-  // real symmetric positive-definite system needs only a lower factor.
-  const factor = new Float64Array(matrix.length);
-  for (let i = 0; i < size; i++) {
-    const row = i * size;
-    for (let j = 0; j <= i; j++) {
-      const other = j * size;
-      let value = matrix[row + j];
-      for (let k = 0; k < j; k++) value -= factor[row + k] * factor[other + k];
+// Store only the lower skyline. Each row starts at its earliest coupled
+// degree of freedom, including possible fill-in up to the diagonal.
+function skyline(first) {
+  const offset = new Int32Array(first.length);
+  let count = 0;
+  for (let i = 0; i < first.length; i++) {
+    offset[i] = count - first[i];
+    count += i - first[i] + 1;
+  }
+  return { first, offset, values: new Float64Array(count) };
+}
+
+function cholesky({ first, offset, values }) {
+  // Grounding the center makes the FEM system positive definite. Unpivoted
+  // Cholesky preserves this envelope, so we can factor in place without
+  // dropping any entries or changing the original dot-product order.
+  const last = new Int32Array(first.length);
+  for (let i = 0; i < first.length; i++) {
+    const row = offset[i];
+    last[first[i]] = i;
+    for (let j = first[i]; j <= i; j++) {
+      const other = offset[j];
+      let value = values[row + j];
+      for (let k = Math.max(first[i], first[j]); k < j; k++) {
+        value -= values[row + k] * values[other + k];
+      }
       if (i === j) {
         if (!(value > 0)) throw new Error('Finite element system lost positive definiteness');
-        factor[row + j] = Math.sqrt(value);
+        values[row + j] = Math.sqrt(value);
       } else {
-        factor[row + j] = value / factor[other + j];
+        values[row + j] = value / values[other + j];
       }
     }
   }
-  return factor;
+  // The last row that reaches column i starts at or before i.
+  for (let i = 1; i < first.length; i++) last[i] = Math.max(last[i - 1], last[i]);
+  return { first, offset, values, last };
 }
 
-function solveFactor(factor, rhs) {
+function solveFactor({ first, offset, values, last }, rhs) {
   const size = rhs.length;
   const solution = rhs.slice();
   for (let i = 0; i < size; i++) {
-    const row = i * size;
+    const row = offset[i];
     let value = solution[i];
-    for (let j = 0; j < i; j++) value -= factor[row + j] * solution[j];
-    solution[i] = value / factor[row + i];
+    for (let j = first[i]; j < i; j++) value -= values[row + j] * solution[j];
+    solution[i] = value / values[row + i];
   }
   for (let i = size - 1; i >= 0; i--) {
     let value = solution[i];
-    for (let j = i + 1; j < size; j++) value -= factor[j * size + i] * solution[j];
-    solution[i] = value / factor[i * size + i];
+    for (let j = i + 1; j <= last[i]; j++) {
+      if (first[j] <= i) value -= values[offset[j] + i] * solution[j];
+    }
+    solution[i] = value / values[offset[i] + i];
   }
   return solution;
 }
 
-function addElement(matrix, size, indices, local, scale) {
+function addElement(matrix, indices, local, scale) {
   for (let i = 0; i < indices.length; i++) {
     if (indices[i] < 0) continue;
-    const row = indices[i] * size;
+    const row = matrix.offset[indices[i]];
     for (let j = 0; j < indices.length; j++) {
-      if (indices[j] >= 0) matrix[row + indices[j]] += scale * local[i][j];
+      // Shunt constraints can merge several local nodes into one unknown.
+      if (indices[j] >= 0 && indices[j] <= indices[i]) matrix.values[row + indices[j]] += scale * local[i][j];
     }
   }
 }
@@ -210,17 +231,27 @@ function systemFor(model, mesh, geometry, conductivity, contact) {
     }
   }
 
-  const matrix = new Float64Array(size * size);
-  geometry.elements.forEach(({ indices, stiffness }, index) => {
-    addElement(matrix, size, indices.map((node) => nodeDof[node]), stiffness, conductivity[index]);
-  });
-  if (model === 'cem') {
-    for (const { i, j, electrode, area } of geometry.edges) {
-      addElement(matrix, size, [nodeDof[i], nodeDof[j], electrodeDof[electrode]], EDGE_MASS, area / contact[electrode]);
-    }
+  const first = Int32Array.from({ length: size }, (_, i) => i);
+  function register(indices) {
+    let start = size;
+    for (const index of indices) if (index >= 0) start = Math.min(start, index);
+    for (const index of indices) if (index >= 0) first[index] = Math.min(first[index], start);
+    return indices;
   }
+  const triangles = geometry.elements.map(({ indices }) => register(indices.map(node => nodeDof[node])));
+  const patches = model === 'cem'
+    ? geometry.edges.map(({ i, j, electrode }) => register([nodeDof[i], nodeDof[j], electrodeDof[electrode]]))
+    : [];
+  const matrix = skyline(first);
+  geometry.elements.forEach(({ stiffness }, index) => {
+    addElement(matrix, triangles[index], stiffness, conductivity[index]);
+  });
+  patches.forEach((indices, index) => {
+    const { area, electrode } = geometry.edges[index];
+    addElement(matrix, indices, EDGE_MASS, area / contact[electrode]);
+  });
 
-  const factor = cholesky(matrix, size);
+  const factor = cholesky(matrix);
   const unknown = (solution, dof) => dof < 0 ? 0 : solution[dof];
 
   function response(source, sink, current) {
@@ -409,9 +440,13 @@ function vectorGradient(rows, residual) {
 
 function regularizedCoefficients(sensitivityRows, gram, residual, ridgeSquared) {
   const size = sensitivityRows[0].length;
-  const regularized = gram.slice();
-  for (let i = 0; i < size; i++) regularized[i * size + i] += ridgeSquared;
-  return solveFactor(cholesky(regularized, size), vectorGradient(sensitivityRows, residual.flat()));
+  const regularized = skyline(new Int32Array(size));
+  for (let i = 0; i < size; i++) {
+    const row = regularized.offset[i];
+    regularized.values.set(gram.subarray(i * size, i * size + i + 1), row);
+    regularized.values[row + i] += ridgeSquared;
+  }
+  return solveFactor(cholesky(regularized), vectorGradient(sensitivityRows, residual.flat()));
 }
 
 function physicalField(basis, coefficients) {

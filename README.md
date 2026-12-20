@@ -1,6 +1,6 @@
 # 王冬科研主页
 
-网站使用 GitHub Pages 支持的 Jekyll 生成静态页面。共用导航在 `_data/navigation.yml`，双语首页文案在 `_data/home.yml`，公开联系方式和代表成果在 `_data/profile.yml`。页面模板在 `_layouts/`，站点样式在 `style.css`。
+网站使用 GitHub Pages 支持的 Jekyll 生成静态页面。共用导航在 `_data/navigation.yml`，双语首页文案在 `_data/home.yml`，公开联系方式和代表成果在 `_data/profile.yml`。页面模板在 `_layouts/`，站点样式在 `style.css`，首页专用样式在 `assets/home.css`。导航条目按顺序排列，`dropdown: true` 定义菜单，对应的子条目用 `menu` 引用它的 ID。
 
 ## 本地预览
 
@@ -19,6 +19,7 @@ bundle exec jekyll serve
 | --- | --- | --- |
 | 科研首页 | `_data/home.yml`、`_data/profile.yml` | `/`、`/en/` |
 | 个人简历 | `_data/cv.yml` | `/cv/`、`/en/cv/` |
+| 科研成果 | `_data/cv.yml`、`_data/profile.yml` | `/publications/`、`/en/publications/` |
 | 课题组概览和团队 | `_data/group.yml` | `/group/`、`/en/group/` |
 | 课题组科研进展 | `_data/group.yml`、`_data/group_publications.json` | `/group/research/`、`/en/group/research/` |
 | EIT 在线实验室 | `assets/eit-lab/`、`_includes/eit-live-lab.html` | `/group/research/eit-lab/`、`/en/group/research/eit-lab/` |
@@ -30,7 +31,9 @@ bundle exec jekyll serve
 | CCF 会议追踪 | `_data/conference_schedule.json`、`_data/conference_archive.json`、`_data/conference_review.yml` | `/conferences/`、`/en/conferences/` |
 | 知识库 | `_knowledge_notes/<topic>/<slug>.md` | `/knowledge/<topic>/<slug>/` |
 
-标题、摘要和栏目专用字段由栏目页和详情页一起读取。课题组条目使用 `date` 和 `kind`，会议届次使用 `status`、`next_milestone` 和 `last_verified`，知识笔记使用 `topic` 和可选 `updated`。首页自动读取最新一篇文献热点与最近三条课题组动态。
+标题、摘要和栏目专用字段由栏目页和详情页一起读取。课题组条目使用 `date` 和 `kind`，会议届次使用 `status`、`next_milestone` 和 `last_verified`，知识笔记使用 `topic` 和可选 `updated`。首页自动读取最新一篇文献热点、最新更新的知识库专题与最近三条课题组动态。知识库同日更新时取系列序号最高的专题。
+
+科研成果页复用简历的论文、项目和专利。代表作以 `_data/profile.yml` 中的 DOI 链接匹配简历中的 `paper` 字段。论文筛选可用 `/publications/?q=PET#papers`、`/publications/?selected=1&code=1#papers`，项目和专利分别链接到 `#projects` 和 `#patents`。
 
 只将可公开的条目放进本仓库。`sample: true` 会标注预览样例并为详情页添加 `noindex`。预览样例的内容仍会生成可访问的页面。
 
@@ -45,6 +48,10 @@ bundle exec jekyll serve
 历年文献的中英文页面共用 `_data/group_publications.json`，取自 Zotero「项目:课题组-刘」标签和团队成员提供的简历，并核对公开出版记录。同一文献按 DOI 或原始题名去重。原则上按正式卷期年份归档，已在线发表而卷期尚未刊出的论文按上线年份归档，公开预印本按首发年份归档。每条记录使用 `title`、`creators`、`year`、`language`，并可提供 `venue`、`locator` 和公开 `url`。`kind` 可标记 `proceedings`、`monograph`、`preprint` 或 `online`。科研项目在 `_data/group.yml` 的 `projects` 中维护，结题状态依据结题记录。
 
 EIT 在线实验室在浏览器的计算线程内重新求解。实验界面和术语位于 `_includes/eit-live-*.html` 与 `_data/eit_live.yml`，有限元和快速反演位于 `assets/eit-lab/solver.js`。可从页面导出一次运行的参数、网格、电压和电导率结果。第一版固定的三档结果保留在 `/group/research/eit-lab/reference/`。
+
+实验室的「复制实验链接」保存当前表单参数和所选激励。例如 `/group/research/eit-lab/?experiment=drift&mesh=6144#experiment-settings` 打开接触漂移实验的 6,144 单元网格。`mesh` 可选 384、1536、3456、6144，`currentMA` 可选 0.5、1、2、5。链接中的坐标单位为厘米，电流单位为毫安，导出 JSON 中对应的单位为米和安培。切换网格会用新网格重新生成仿真电压和反演，反演仍使用 37 个基函数。接触漂移专题两种语言的结果表均直接链接到四组算例。
+
+在 Node.js 22 及以上版本下运行 `node --test tools/test_eit_solver.mjs`，核对接触漂移专题中的数值、恢复接触后的零差分，以及三种模型与三种激励协议。更改求解模块时同步更新 `_includes/eit-live-lab.html`、`assets/eit-lab/live.js` 和 `assets/eit-lab/worker.js` 中的资源版本，避免混用新旧模块。
 
 常用网站按分类维护。新增条目时填写公开网址、工具名称和中英文用途简介，两个页面共用同一份数据。
 

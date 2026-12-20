@@ -1,0 +1,25 @@
+{% assign active_section = page.section %}
+{% if page.group_area == 'lab' %}{% assign active_section = 'lab' %}{% endif %}
+{% assign active_entry = site.data.navigation | where: 'id', active_section | first %}
+<nav class="site-nav" aria-label="{% if page.lang == 'en' %}Main navigation{% else %}主导航{% endif %}">
+  {% for entry in site.data.navigation %}
+    {% if entry.menu %}{% continue %}{% endif %}
+    {% assign label = entry.label %}
+    {% if page.lang == 'en' %}{% assign label = entry.label_en %}{% endif %}
+    {% if entry.dropdown %}
+      <details class="nav-menu{% if active_entry.menu == entry.id %} is-current{% endif %}" name="main-menu">
+        <summary>{{ label | escape }}</summary>
+        <div class="nav-options">
+          {% assign children = site.data.navigation | where: 'menu', entry.id %}
+          {% for child in children %}
+            {% assign child_url = locale_prefix | append: child.url %}
+            <a href="{{ child_url | relative_url }}"{% if child_url == page.url %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}{{ child.label_en | escape }}{% else %}{{ child.label | escape }}{% endif %}</a>
+          {% endfor %}
+        </div>
+      </details>
+    {% else %}
+      {% assign entry_url = locale_prefix | append: entry.url %}
+      <a href="{{ entry_url | relative_url }}"{% if entry.id == active_section %} aria-current="{% if page.url == entry_url %}page{% else %}true{% endif %}"{% endif %}>{{ label | escape }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>

@@ -19,7 +19,7 @@ alternate_url: /knowledge/eit/contact-impedance-drift/
 ## 1. Research question and challenges
 {: #question }
 
-Suppose a saline tank contains an inclusion whose location and conductivity stay fixed. We record a stable voltage frame and then change the interface at E4. If the difference inversion can vary only the conductivity inside the tank, what spatial pattern will it use to explain the new voltages? This also explains a result in the [EIT Online Lab]({{ '/en/group/research/eit-lab/' | relative_url }}). Frame A is the common reference. Subtracting it from itself gives an exactly zero voltage difference, so the reconstruction returns zero change everywhere. The circular inclusion in the phantom map belongs to the **absolute conductivity** shared by the two frames. The map for B shows the **estimated change** between them.
+Suppose a saline tank contains an inclusion whose location and conductivity stay fixed. We record a stable voltage frame and then change the interface at E4. If the difference inversion can vary only the conductivity inside the tank, what spatial pattern will it use to explain the new voltages? This also explains a result in the [EIT Online Lab]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings). Frame A is the common reference. Subtracting it from itself gives an exactly zero voltage difference, so the reconstruction returns zero change everywhere. The circular inclusion in the phantom map belongs to the **absolute conductivity** shared by the two frames. The map for B shows the **estimated change** between them.
 
 Contact impedance, target conductivity, boundary shape, and electrode position can all affect the same boundary voltages. Removing voltage measurements on the drive electrodes still leaves changes in the current density along the driven boundary. An anomalous image or a small voltage residual alone cannot establish which factor caused the change. Series resistance, partial loss of contact area, and a disconnected electrode also act through different mechanisms on real hardware. [1](#ref-cem) · [2](#ref-boyle) · [4](#ref-projection)
 
@@ -53,6 +53,11 @@ If the interior stays fixed, the leading term in the voltage difference is <span
 ## 3. Controlled simulation and mesh sensitivity
 {: #simulation }
 
+<aside class="lab-replay">
+  <a href="{{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings">Run the E4 experiment <span aria-hidden="true">→</span></a>
+  <p>Keep the phantom fixed. Compare A with B, then set the contact impedance at E4 back to 0.005 Ω·m² and check whether the artifact disappears.</p>
+</aside>
+
 **Fixed conditions.** We model a circular tank with a radius of 10 cm, an effective thickness of 5 cm, and 16 evenly spaced electrodes. The background conductivity is 0.25 S/m. The circular inclusion has a conductivity of 0.55 S/m, a radius of 2.2 cm, and a center at (3.5, 2.25) cm. Adjacent electrodes drive 1 mA. Each of the 16 drives contributes 13 adjacent voltage readings that avoid the drive electrodes, giving 208 voltage difference records, including reciprocal measurements. The model uses area-specific contact impedance in Ω·m².
 
 **Intervention and reconstruction.** Every electrode in the reference and in frame A has a contact impedance of 0.005 Ω·m². In B, only E4 changes to 0.020 Ω·m². The geometry and internal conductivity stay fixed. The forward solves use P1 triangular finite elements. The inversion computes sensitivities at the homogeneous background, represents the update with 37 normalized Gaussian basis functions, and sets <span class="literature-math">λ = 0.04‖J<sub>σ</sub>‖<sub>2</sub></span>. The implementation estimates the spectral norm by power iteration. As we refine the mesh, we retain the physical settings, basis construction, and parameter selection rule. No instrument noise was added.
@@ -64,12 +69,15 @@ If the interior stays fixed, the leading term in the voltage difference is <span
 
 Voltage RMS, in mV, is the root mean square across the 208 records. Artifact RMS, in S/m, is the area-weighted root mean square of the estimated conductivity change over the domain. The true change is zero throughout the tank. Both RMS values are exactly zero for frame A on every mesh because A is the reference itself. This control checks the computational chain. In measurements, independent repeat frames would establish the noise floor under stable conditions.
 
+Select a triangle count to run that row of the experiment.
+{: #mesh-results }
+
 | Nodes | Triangles | mV RMS | S/m RMS |
 | ---: | ---: | ---: | ---: |
-| 225 | 384 | 0.05260 | 0.00407 |
-| 833 | 1,536 | 0.02909 | 0.00223 |
-| 1,825 | 3,456 | 0.02435 | 0.00186 |
-| 3,201 | 6,144 | 0.02245 | 0.00171 |
+| 225 | [384]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=384#experiment-settings) | 0.05260 | 0.00407 |
+| 833 | [1,536]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=1536#experiment-settings) | 0.02909 | 0.00223 |
+| 1,825 | [3,456]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=3456#experiment-settings) | 0.02435 | 0.00186 |
+| 3,201 | [6,144]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=6144#experiment-settings) | 0.02245 | 0.00171 |
 {: .literature-results }
 
 The largest absolute artifact is negative and near E4 on all four meshes. The forward voltage RMS also changes with refinement. The mesh affects the boundary discretization, sampling of the inclusion within elements, and sensitivities used for inversion. These results quantify mesh sensitivity in this case. Drift on real hardware and the numerical convergence rate require separate checks.
@@ -107,7 +115,7 @@ Record independent repeats in the same tank under four conditions. Keep contact 
 
 Compare a one-step inversion with fixed contact, contact-sensitivity projection, and joint estimation of conductivity and contact impedance. Report the false-target rate when the target is unchanged. When the target changes, report contrast retention, localization error, and mean conductivity error in fixed regions. Set regularization, decision thresholds, and noise estimates from the development measurements. Use a separate evaluation set spanning several target distances and allow an indeterminate result. A real change close to an electrode may be harder to separate from contact drift, which can be tested by stratifying results by distance from the disturbed electrode. A testable prediction is that projection will reduce the regional artifact when only contact changes and retain enough contrast when only the target changes. If projection also markedly reduces target contrast, restrict its use or choose a drive and readout protocol more sensitive to the target.
 
-**Conclusion.** In this circular tank simulation, contact drift at a single electrode creates a false target near the boundary. Use independent stable frames to establish the noise floor, then vary contact and the target independently to see whether correction removes the artifact while retaining the true signal. [Try the online experiment]({{ '/en/group/research/eit-lab/' | relative_url }}) · [Related article on wrong priors and held-out voltages]({{ '/en/knowledge/eit/held-out-voltage-and-wrong-priors/' | relative_url }})
+**Conclusion.** In this circular tank simulation, contact drift at a single electrode creates a false target near the boundary. Use independent stable frames to establish the noise floor, then vary contact and the target independently to see whether correction removes the artifact while retaining the true signal. [Try the online experiment]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings) · [Related article on wrong priors and held-out voltages]({{ '/en/knowledge/eit/held-out-voltage-and-wrong-priors/' | relative_url }})
 
 ## References
 {: #references }
