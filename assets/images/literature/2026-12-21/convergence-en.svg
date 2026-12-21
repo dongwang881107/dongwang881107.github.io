@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" role="img" aria-labelledby="title desc">
+<title id="title">Relative H¹ difference between levels</title>
+<desc id="desc">Logarithmic axes. As 1/h increases from 4 to 32 with p = 5 and ε = 10⁻⁵, the final relative differences are approximately 4.95 × 10⁻¹¹ (q = 2, α = 1.35) and 5.75 × 10⁻⁹ (q = 1, α = 1.5).</desc>
+<rect width="600" height="430" fill="#fbfdff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="300" y="41" font-size="28" fill="#143852" font-weight="700" text-anchor="middle">Relative H¹ difference between levels</text>
+<polyline points="51,76 86,76" fill="none" stroke="#00766f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68.5" cy="76" r="6.2" fill="#00766f"/>
+<text x="97" y="83" font-size="22" fill="#00766f" font-weight="650" text-anchor="start">q = 2,  α = 1.35</text>
+<polyline points="334,76 369,76" fill="none" stroke="#b44a15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<rect x="345.9" y="70.4" width="11.2" height="11.2" rx="0.9" fill="#b44a15"/>
+<text x="380" y="83" font-size="22" fill="#b44a15" font-weight="650" text-anchor="start">q = 1,  α = 1.5</text>
+<polyline points="96,340 450,340" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="347" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻¹¹</text>
+<polyline points="96,301.17 450,301.17" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="308.17" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻¹⁰</text>
+<polyline points="96,262.33 450,262.33" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="269.33" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻⁹</text>
+<polyline points="96,223.5 450,223.5" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="230.5" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻⁸</text>
+<polyline points="96,184.67 450,184.67" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="191.67" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻⁷</text>
+<polyline points="96,145.83 450,145.83" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="152.83" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻⁶</text>
+<polyline points="96,107 450,107" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="114" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁻⁵</text>
+<polyline points="96,107 96,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="96" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">4</text>
+<polyline points="214,107 214,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="214" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">8</text>
+<polyline points="332,107 332,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="332" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">16</text>
+<polyline points="450,107 450,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="450" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">32</text>
+<polyline points="96,107 96,340" fill="none" stroke="#60778d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96,340 450,340" fill="none" stroke="#60778d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="409" font-size="22" fill="#143852" font-weight="600" text-anchor="middle">1/h      ·      p = 5      ·      ε = 10⁻⁵</text>
+<polyline points="96,144.07 214,197.09 332,254.88 450,313.02" fill="none" stroke="#00766f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="144.07" r="6.2" fill="#00766f"/>
+<circle cx="214" cy="197.09" r="6.2" fill="#00766f"/>
+<circle cx="332" cy="254.88" r="6.2" fill="#00766f"/>
+<circle cx="450" cy="313.02" r="6.2" fill="#00766f"/>
+<text x="462" y="320.02" font-size="20" fill="#00766f" font-weight="700" text-anchor="start">4.95 × 10⁻¹¹</text>
+<polyline points="96,131.12 214,169.22 332,216.88 450,232.82" fill="none" stroke="#b44a15" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+<rect x="90.4" y="125.52" width="11.2" height="11.2" rx="0.9" fill="#b44a15"/>
+<rect x="208.4" y="163.62" width="11.2" height="11.2" rx="0.9" fill="#b44a15"/>
+<rect x="326.4" y="211.28" width="11.2" height="11.2" rx="0.9" fill="#b44a15"/>
+<rect x="444.4" y="227.22" width="11.2" height="11.2" rx="0.9" fill="#b44a15"/>
+<text x="462" y="239.82" font-size="20" fill="#b44a15" font-weight="700" text-anchor="start">5.75 × 10⁻⁹</text>
+</g>
+</svg>

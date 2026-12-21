@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" role="img" aria-labelledby="title desc">
+<title id="title">Condition number of the discrete system</title>
+<desc id="desc">Logarithmic axes. The four curves for p from 1 to 4 rise with refinement. At a fixed mesh size, a higher degree gives a larger condition number.</desc>
+<rect width="600" height="430" fill="#fbfdff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="300" y="41" font-size="28" fill="#143852" font-weight="700" text-anchor="middle">Condition number of the discrete system</text>
+<polyline points="29,76 64,76" fill="none" stroke="#225590" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46.5" cy="76" r="6.2" fill="#225590"/>
+<text x="75" y="83" font-size="22" fill="#225590" font-weight="650" text-anchor="start">p = 1</text>
+<polyline points="172,76 207,76" fill="none" stroke="#00766f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="183.9" y="70.4" width="11.2" height="11.2" rx="0.9" fill="#00766f"/>
+<text x="218" y="83" font-size="22" fill="#00766f" font-weight="650" text-anchor="start">p = 2</text>
+<polyline points="315,76 350,76" fill="none" stroke="#78538d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="332.5,69 339.5,76 332.5,83 325.5,76" fill="#78538d"/>
+<text x="361" y="83" font-size="22" fill="#78538d" font-weight="650" text-anchor="start">p = 3</text>
+<polyline points="458,76 493,76" fill="none" stroke="#b44a15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="475.5,69 482.5,81.5 468.5,81.5" fill="#b44a15"/>
+<text x="504" y="83" font-size="22" fill="#b44a15" font-weight="650" text-anchor="start">p = 4</text>
+<polyline points="96,340 548,340" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="347" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁴</text>
+<polyline points="96,293.4 548,293.4" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="300.4" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁵</text>
+<polyline points="96,246.8 548,246.8" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="253.8" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁶</text>
+<polyline points="96,200.2 548,200.2" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="207.2" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁷</text>
+<polyline points="96,153.6 548,153.6" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="160.6" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁸</text>
+<polyline points="96,107 548,107" fill="none" stroke="#d3e2ec" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="83" y="114" font-size="22" fill="#415e70" font-weight="550" text-anchor="end">10⁹</text>
+<polyline points="96,107 96,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="96" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">4</text>
+<polyline points="246.67,107 246.67,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="246.67" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">8</text>
+<polyline points="397.33,107 397.33,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="397.33" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">16</text>
+<polyline points="548,107 548,340" fill="none" stroke="#d3e2ec" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="548" y="370" font-size="22" fill="#415e70" font-weight="550" text-anchor="middle">32</text>
+<polyline points="96,107 96,340" fill="none" stroke="#60778d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96,340 548,340" fill="none" stroke="#60778d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="409" font-size="22" fill="#143852" font-weight="600" text-anchor="middle">Inverse mesh size  1/h</text>
+<polyline points="96,311.52 246.67,282.98 397.33,252.39 548,219.47" fill="none" stroke="#225590" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="311.52" r="6.2" fill="#225590"/>
+<circle cx="246.67" cy="282.98" r="6.2" fill="#225590"/>
+<circle cx="397.33" cy="252.39" r="6.2" fill="#225590"/>
+<circle cx="548" cy="219.47" r="6.2" fill="#225590"/>
+<polyline points="96,281.07 246.67,251.45 397.33,217.99 548,179.93" fill="none" stroke="#00766f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="90.4" y="275.47" width="11.2" height="11.2" rx="0.9" fill="#00766f"/>
+<rect x="241.07" y="245.85" width="11.2" height="11.2" rx="0.9" fill="#00766f"/>
+<rect x="391.73" y="212.39" width="11.2" height="11.2" rx="0.9" fill="#00766f"/>
+<rect x="542.4" y="174.33" width="11.2" height="11.2" rx="0.9" fill="#00766f"/>
+<polyline points="96,263.12 246.67,232.12 397.33,195.97 548,154.75" fill="none" stroke="#78538d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="96,256.12 103,263.12 96,270.12 89,263.12" fill="#78538d"/>
+<polygon points="246.67,225.12 253.67,232.12 246.67,239.12 239.67,232.12" fill="#78538d"/>
+<polygon points="397.33,188.97 404.33,195.97 397.33,202.97 390.33,195.97" fill="#78538d"/>
+<polygon points="548,147.75 555,154.75 548,161.75 541,154.75" fill="#78538d"/>
+<polyline points="96,250.05 246.67,217.6 397.33,179.37 548,136.21" fill="none" stroke="#b44a15" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="96,243.05 103,255.55 89,255.55" fill="#b44a15"/>
+<polygon points="246.67,210.6 253.67,223.1 239.67,223.1" fill="#b44a15"/>
+<polygon points="397.33,172.37 404.33,184.87 390.33,184.87" fill="#b44a15"/>
+<polygon points="548,129.21 555,141.71 541,141.71" fill="#b44a15"/>
+</g>
+</svg>

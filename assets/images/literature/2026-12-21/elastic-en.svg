@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" role="img" aria-labelledby="title desc">
+<title id="title">Estimated orders in linear elasticity</title>
+<desc id="desc">Estimated orders for p = 1, 2 and 3 in each row. α = 1.5, ε = 0.1, 0.97 / 1.88 / 2.80. α = 1.5, ε = 10⁻⁵, 0.97 / 1.91 / 2.75. α = 1, ε = 0.1, 0.98 / 1.88 / 2.81. α = 1, ε = 10⁻⁵, 0.98 / 1.50 / 0.68.</desc>
+<rect width="600" height="430" fill="#fbfdff"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="300" y="40" font-size="28" fill="#143852" font-weight="700" text-anchor="middle">Estimated orders in linear elasticity</text>
+<text x="60" y="89" font-size="23" fill="#415e70" font-weight="650" text-anchor="middle">α</text>
+<text x="146" y="89" font-size="23" fill="#415e70" font-weight="650" text-anchor="middle">ε</text>
+<text x="253" y="89" font-size="23" fill="#415e70" font-weight="650" text-anchor="middle">p = 1</text>
+<text x="382" y="89" font-size="23" fill="#415e70" font-weight="650" text-anchor="middle">p = 2</text>
+<text x="511" y="89" font-size="23" fill="#415e70" font-weight="650" text-anchor="middle">p = 3</text>
+<text x="60" y="141" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">1.5</text>
+<text x="146" y="141" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">0.1</text>
+<rect x="191" y="105" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="253" y="142" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">0.97</text>
+<rect x="320" y="105" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="382" y="142" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">1.88</text>
+<rect x="449" y="105" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="511" y="142" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">2.80</text>
+<text x="60" y="201" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">1.5</text>
+<text x="146" y="201" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">10⁻⁵</text>
+<rect x="191" y="165" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="253" y="202" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">0.97</text>
+<rect x="320" y="165" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="382" y="202" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">1.91</text>
+<rect x="449" y="165" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="511" y="202" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">2.75</text>
+<text x="60" y="261" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">1</text>
+<text x="146" y="261" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">0.1</text>
+<rect x="191" y="225" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="253" y="262" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">0.98</text>
+<rect x="320" y="225" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="382" y="262" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">1.88</text>
+<rect x="449" y="225" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="511" y="262" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">2.81</text>
+<text x="60" y="321" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">1</text>
+<text x="146" y="321" font-size="23" fill="#143852" font-weight="600" text-anchor="middle">10⁻⁵</text>
+<rect x="191" y="285" width="124" height="55" rx="4" fill="#006d66"/>
+<text x="253" y="322" font-size="28" fill="#ffffff" font-weight="700" text-anchor="middle">0.98</text>
+<rect x="320" y="285" width="124" height="55" rx="4" fill="#d2ebe9"/>
+<text x="382" y="322" font-size="28" fill="#115652" font-weight="700" text-anchor="middle">1.50</text>
+<rect x="449" y="285" width="124" height="55" rx="4" fill="#ffe0bf"/>
+<text x="511" y="322" font-size="28" fill="#8c380a" font-weight="700" text-anchor="middle">0.68</text>
+<text x="300" y="372" font-size="21" fill="#143852" font-weight="600" text-anchor="middle">Cell color shows estimated order divided by p</text>
+<rect x="52" y="391" width="23" height="21" rx="2" fill="#ffe0bf"/>
+<text x="84" y="409" font-size="20" fill="#143852" font-weight="600" text-anchor="start">&lt; 50%</text>
+<rect x="208" y="391" width="23" height="21" rx="2" fill="#d2ebe9"/>
+<text x="240" y="409" font-size="20" fill="#143852" font-weight="600" text-anchor="start">50% – &lt; 90%</text>
+<rect x="425" y="391" width="23" height="21" rx="2" fill="#006d66"/>
+<text x="457" y="409" font-size="20" fill="#143852" font-weight="600" text-anchor="start">≥ 90%</text>
+</g>
+</svg>
