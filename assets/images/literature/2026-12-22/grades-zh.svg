@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="460" viewBox="0 0 640 460" role="img" aria-labelledby="title desc">
+<title id="title">专家与网络对同一批视频的评分</title>
+<desc id="desc">共 1491 段视频。专家定为 4 级的 386 段中，网络也将 233 段定为 4 级。网络给出的 352 段 4 级视频中，有 119 段被专家评为 1 至 3 级。</desc>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="640" height="460" fill="#ffffff" rx="0"/>
+<text x="320" y="38" text-anchor="middle" font-size="29" font-weight="700" fill="#15334a">专家与网络对同一批视频的评分</text>
+<text x="322" y="77" text-anchor="middle" font-size="22" font-weight="700" fill="#416079">专家评分</text>
+<text x="65" y="114" text-anchor="middle" font-size="21" font-weight="700" fill="#416079">网络评分</text>
+<text x="169" y="114" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">1</text>
+<text x="65" y="157" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">1</text>
+<text x="270" y="114" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">2</text>
+<text x="65" y="212" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">2</text>
+<text x="371" y="114" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">3</text>
+<text x="65" y="267" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">3</text>
+<text x="479" y="114" text-anchor="middle" font-size="23" font-weight="700" fill="#a5410d">4</text>
+<text x="65" y="330" text-anchor="middle" font-size="23" font-weight="700" fill="#a5410d">4</text>
+<text x="578" y="114" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">合计</text>
+<text x="65" y="389" text-anchor="middle" font-size="23" font-weight="700" fill="#416079">合计</text>
+<rect x="122" y="124" width="94" height="50" fill="#006e65" rx="4"/>
+<text x="169" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="white">134</text>
+<rect x="223" y="124" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="270" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">77</text>
+<rect x="324" y="124" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="371" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">22</text>
+<rect x="432" y="124" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="479" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">5</text>
+<rect x="531" y="124" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="578" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">238</text>
+<rect x="122" y="179" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="169" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">78</text>
+<rect x="223" y="179" width="94" height="50" fill="#006e65" rx="4"/>
+<text x="270" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="white">239</text>
+<rect x="324" y="179" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="371" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">144</text>
+<rect x="432" y="179" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="479" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">35</text>
+<rect x="531" y="179" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="578" y="213" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">496</text>
+<rect x="122" y="234" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="169" y="268" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">14</text>
+<rect x="223" y="234" width="94" height="50" fill="#deefef" rx="4"/>
+<text x="270" y="268" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">89</text>
+<rect x="324" y="234" width="94" height="50" fill="#006e65" rx="4"/>
+<text x="371" y="268" text-anchor="middle" font-size="26" font-weight="700" fill="white">189</text>
+<rect x="432" y="234" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="479" y="268" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">113</text>
+<rect x="531" y="234" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="578" y="268" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">405</text>
+<rect x="122" y="297" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="169" y="331" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">2</text>
+<rect x="223" y="297" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="270" y="331" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">18</text>
+<rect x="324" y="297" width="94" height="50" fill="#ffebdc" rx="4"/>
+<text x="371" y="331" text-anchor="middle" font-size="26" font-weight="700" fill="#a5410d">99</text>
+<rect x="432" y="297" width="94" height="50" fill="#006e65" rx="4"/>
+<text x="479" y="331" text-anchor="middle" font-size="26" font-weight="700" fill="white">233</text>
+<rect x="531" y="297" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="578" y="331" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">352</text>
+<rect x="122" y="356" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="169" y="390" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">228</text>
+<rect x="223" y="356" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="270" y="390" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">423</text>
+<rect x="324" y="356" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="371" y="390" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">454</text>
+<rect x="432" y="356" width="94" height="50" fill="#f0f5fa" rx="4"/>
+<text x="479" y="390" text-anchor="middle" font-size="26" font-weight="700" fill="#15334a">386</text>
+<rect x="531" y="356" width="94" height="50" fill="#15334a" rx="4"/>
+<text x="578" y="390" text-anchor="middle" font-size="26" font-weight="700" fill="white">1491</text>
+<line x1="425" y1="91" x2="425" y2="405" stroke="#b35c32" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="22" y1="291" x2="622" y2="291" stroke="#b35c32" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="88" y="421" width="19" height="19" fill="#006e65" rx="3"/>
+<text x="115" y="439" text-anchor="start" font-size="20" font-weight="600" fill="#006e65">分级相同</text>
+<rect x="293" y="421" width="19" height="19" fill="#ffd4b6" rx="3"/>
+<text x="320" y="439" text-anchor="start" font-size="20" font-weight="600" fill="#a5410d">跨越 3 与 4 级分界</text>
+</g>
+</svg>
