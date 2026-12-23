@@ -7,6 +7,7 @@ const labels = {
   en: {
     absoluteTitles: { truth: 'True phantom', a: 'A · Absolute conductivity', b: 'B · Absolute conductivity' },
     differenceTitles: { truth: 'Reference phantom with target', a: 'A · Δσ without drift', b: 'B · Δσ with contact drift' },
+    stableB: 'B · Δσ without drift',
     zeroSummary: 'All elements have zero conductivity change.',
     delta: 'Change in reconstruction, B − A',
     drive: (source, sink) => `Current enters E${source} and leaves E${sink}.`,
@@ -30,6 +31,7 @@ const labels = {
     missing: '—',
     metric: 'Metric',
     voltageShift: 'Voltage change vs. A',
+    differenceRms: 'Voltage difference from reference (RMS)',
     residual: 'Voltage fit residual (RMS)',
     truthError: 'Conductivity error vs. truth',
     fieldRms: 'Conductivity error (RMS)',
@@ -44,6 +46,7 @@ const labels = {
   zh: {
     absoluteTitles: { truth: '模体真值', a: 'A 组 · 绝对电导率', b: 'B 组 · 绝对电导率' },
     differenceTitles: { truth: '参考模体（含目标）', a: 'A 组 · Δσ（无漂移）', b: 'B 组 · Δσ（接触漂移）' },
+    stableB: 'B 组 · Δσ（无漂移）',
     zeroSummary: '所有单元的电导率变化均为零。',
     delta: '重建差值 B − A',
     drive: (source, sink) => `电流由 E${source} 注入，E${sink} 流出。`,
@@ -67,6 +70,7 @@ const labels = {
     missing: '—',
     metric: '指标',
     voltageShift: '整组电压相对 A 的变化',
+    differenceRms: '相对参考帧的电压差（均方根）',
     residual: '电压拟合残差（均方根）',
     truthError: '相对真值的电导率误差',
     fieldRms: '电导率误差（均方根）',
@@ -461,6 +465,7 @@ function updateMetrics(node, result, text, format) {
   const r = reconstructionKind;
   const rows = [
     [text.voltageShift, 'voltageChangePercent', '%'],
+    [text.differenceRms, 'differenceMv', ' mV'],
     [text.residual, 'fitResidualMv', ' mV'],
     [text.truthError, 'relativeErrorPercent', '%'],
     [r === 'difference' ? text.apparentRms : text.fieldRms, 'artifactRmsSm', ' S/m']
@@ -479,6 +484,7 @@ function updateMetrics(node, result, text, format) {
   const body = table.createTBody();
   for (const [label, metric, units] of rows) {
     if (metric === 'relativeErrorPercent' && r === 'difference') continue;
+    if (metric === 'differenceMv' && r !== 'difference') continue;
     const row = body.insertRow();
     const th = document.createElement('th');
     th.scope = 'row';
@@ -486,11 +492,16 @@ function updateMetrics(node, result, text, format) {
     row.append(th);
     for (const entry of [A, B]) {
       const td = row.insertCell();
-      const val = entry[metric];
+      let val = entry[metric];
+      if (metric === 'differenceMv') {
+        const values = val.flat();
+        val = Math.hypot(...values) / Math.sqrt(values.length);
+      }
       if (Number.isFinite(val)) {
         const value = document.createElement('span');
         value.className = 'eit-live-metric-value';
-        value.textContent = units === '%' ? `${format(val)}%` : format(val);
+        const driftMetric = r === 'difference' && (metric === 'differenceMv' || metric === 'artifactRmsSm');
+        value.textContent = driftMetric && val >= 1e-5 ? val.toFixed(5) : units === '%' ? `${format(val)}%` : format(val);
         td.append(value);
         if (units !== '%') td.append(units);
       } else {
@@ -514,16 +525,20 @@ export function renderComparison(root, result, settings, driveIndex = 0) {
   const isDifference = reconstructionKind === 'difference';
   const colors = themeColors(root);
   const reconRange = isDifference
-    ? signedRange([A.reconstruction, B.reconstruction], 0.005)
+    ? signedRange([A.reconstruction, B.reconstruction], 0.03)
     : absoluteRange([truth, A.reconstruction, B.reconstruction]);
   const truthRange = isDifference ? absoluteRange([truth]) : reconRange;
   const delta = subtract(B.reconstruction, A.reconstruction);
-  const deltaRange = signedRange([delta], 0.005);
+  // A is identically zero in drift mode. Keep the study scale across meshes,
+  // expanding it only if the chosen perturbation exceeds the reference range.
+  const deltaRange = isDifference ? reconRange : signedRange([delta], 0.005);
   const reconPalette = isDifference ? palettes.signed : palettes.conductivity;
   const driveLabel = text.drive(...drive);
-  const driftElectrode = isDifference ? Number(settings.electrode) : null;
+  const stable = isDifference && settings.driftZ === settings.baseZ;
+  const driftElectrode = isDifference && !stable ? Number(settings.electrode) : null;
   const driftLabel = driftElectrode ? ` ${text.driftElectrode(driftElectrode)}` : '';
-  const mapTitles = isDifference ? text.differenceTitles : text.absoluteTitles;
+  const mapTitles = stable ? { ...text.differenceTitles, b: text.stableB }
+    : isDifference ? text.differenceTitles : text.absoluteTitles;
   for (const [key, label] of Object.entries(mapTitles)) {
     const title = select(root, 'map-title', key);
     if (title && title.textContent !== label) title.textContent = label;

@@ -3,79 +3,89 @@ layout: default
 ---
 {% assign copy = site.data.home.zh %}
 {% assign locale_prefix = '' %}
-{% assign appointment = site.data.cv.appointments | first %}
-{% assign home_institution = appointment.institution[page.lang] %}
-{% assign home_school = appointment.unit[page.lang] %}
 {% if page.lang == 'en' %}
   {% assign copy = site.data.home.en %}
   {% assign locale_prefix = '/en' %}
 {% endif %}
+{% assign appointment = site.data.cv.appointments | first %}
+{% assign home_institution = appointment.institution[page.lang] %}
+{% assign home_school = appointment.unit[page.lang] %}
 {% assign cv_url = locale_prefix | append: '/cv/' | relative_url %}
-{% assign group_url = locale_prefix | append: '/group/' | relative_url %}
-<div class="home-layout">
-  <section class="profile-rail" aria-labelledby="profile-name">
-    <figure class="profile-photo">
-      <img src="{{ '/assets/images/dong-wang.jpg' | relative_url }}" width="900" height="920"
-        alt="{% if page.lang == 'en' %}Dong Wang{% else %}王冬{% endif %}">
-    </figure>
-    <div class="profile-identity">
-      {% if page.lang == 'en' %}
-        <h1 id="profile-name">Dong Wang <span lang="zh-CN">王冬</span></h1>
-      {% else %}
-        <h1 id="profile-name">王冬 <span lang="en">Dong Wang</span></h1>
-      {% endif %}
-      <p class="profile-affiliation">
-        {% include entity-link.html text=home_institution %}<br>
-        {% include entity-link.html text=home_school %}
-      </p>
-      <p class="profile-field">{{ copy.field | escape }}</p>
-    </div>
-    <div class="profile-contact">
-      <address class="profile-emails">
-        {% for email in site.data.profile.emails %}
-          <a href="mailto:{{ email | escape }}">{{ email | escape }}</a>
-        {% endfor %}
-      </address>
-      <div class="profile-links">
-        <a href="{{ cv_url }}">{{ copy.cv | escape }}</a>
-        <a href="https://scholar.google.com/citations?user=354GQLQAAAAJ" lang="en">Google Scholar</a>
-        <a href="https://github.com/dongwang881107" lang="en">GitHub</a>
-      </div>
-    </div>
-  </section>
+{% assign outputs_url = locale_prefix | append: '/publications/' | relative_url %}
+{% assign lab = site.data.group_progress.lab %}
+{% assign notes = site.knowledge_notes | where: 'lang', page.lang | where_exp: 'note', 'note.sample != true' | sort: 'updated' | reverse %}
+{% assign archive = site.data.conference_archive %}
 
-  <div class="home-scholarship">
-    <section class="home-section home-about" aria-labelledby="about-heading">
-      <h2 id="about-heading">{{ copy.about_heading | escape }}</h2>
-      <p class="intro-text">{{ copy.intro | escape }}</p>
-      <h3>{{ copy.background_heading | escape }}</h3>
-      <p>{{ copy.background | escape }}</p>
-    </section>
+<section class="home-profile" aria-labelledby="profile-name">
+  <img class="profile-photo" src="{{ '/assets/images/dong-wang.jpg' | relative_url }}" width="900" height="920"
+    alt="{% if page.lang == 'en' %}Dong Wang{% else %}王冬{% endif %}">
+  <div class="profile-identity">
+    <h1 id="profile-name">
+      {% if page.lang == 'en' %}Dong Wang <span lang="zh-CN">王冬</span>{% else %}王冬 <span lang="en">Dong Wang</span>{% endif %}
+    </h1>
+    <p class="profile-affiliation">
+      <strong>{{ appointment.role[page.lang] | escape }}</strong>
+      <span>{% include entity-link.html text=home_institution %}</span>
+      <span>{% include entity-link.html text=home_school %}</span>
+    </p>
+  </div>
+  <p class="profile-intro">{{ copy.intro | escape }}</p>
+  <div class="profile-contact">
+    <address>
+      {% for email in site.data.profile.emails %}
+        <a href="mailto:{{ email | escape }}">{{ email | escape }}</a>
+      {% endfor %}
+    </address>
+    <div class="profile-links">
+      <a href="{{ cv_url }}">{% include home-glyph.html name='cv' %}{{ copy.cv | escape }}</a>
+      <a href="https://scholar.google.com/citations?user=354GQLQAAAAJ" lang="en">{% include home-glyph.html name='scholar' %}Google Scholar</a>
+      <a href="https://github.com/dongwang881107" lang="en">{% include home-glyph.html name='code' %}GitHub</a>
+    </div>
+  </div>
+  <a class="home-lab" href="{{ lab.path | prepend: locale_prefix | relative_url }}">
+    <img src="{{ '/assets/images/eit-field.svg' | relative_url }}" width="300" height="180" alt="">
+    <span class="home-lab-title">{{ lab.title[page.lang] | escape }} <span aria-hidden="true">→</span></span>
+    <span class="home-lab-caption">{{ copy.lab_caption | escape }}</span>
+  </a>
+</section>
 
-    <section class="home-section" aria-labelledby="research-heading">
+<div class="home-columns">
+  <div>
+    <section aria-labelledby="research-heading">
       <h2 id="research-heading">{{ copy.research_heading | escape }}</h2>
       <ul class="research-list">
         {% for direction in copy.research %}
           <li>
-            <h3>{{ direction.title | escape }}</h3>
-            <p>{{ direction.description | escape }}</p>
+            {% include home-glyph.html name=forloop.index %}
+            <div>
+              <h3>{{ direction.title | escape }}</h3>
+              <p>{{ direction.description | escape }}</p>
+              <div class="topic-links">
+                {% for link in direction.links %}
+                  <a href="{{ link.url | prepend: locale_prefix | relative_url | escape }}">{{ link.label | escape }}</a>
+                {% endfor %}
+              </div>
+            </div>
           </li>
         {% endfor %}
       </ul>
     </section>
 
-    <section class="home-section" aria-labelledby="publications-heading">
+    <section aria-labelledby="publications-heading">
       <div class="section-heading">
         <h2 id="publications-heading">{{ copy.publications_heading | escape }}</h2>
-        <a href="{{ cv_url }}#Publications">{{ copy.publications_link | escape }}</a>
+        <a href="{{ outputs_url }}">{{ copy.publications_link | escape }} <span aria-hidden="true">→</span></a>
       </div>
-      <ul class="selected-publications" lang="en">
+      <ul class="selected-publications">
         {% for paper in site.data.profile.publications %}
+          {% assign citation = site.data.cv.publications.journals | where: 'paper', paper.doi | first %}
           <li>
             <span class="publication-year">{{ paper.year }}</span>
             <div>
-              <h3><a href="{{ paper.doi | escape }}">{{ paper.title | escape }}</a></h3>
-              <p><cite>{{ paper.journal | escape }}</cite></p>
+              <h3 lang="en"><a href="{{ paper.doi | escape }}">{{ paper.title | escape }}</a></h3>
+              <p><cite lang="en">{{ paper.journal | escape }}</cite>
+                {% if citation.code %}<a href="{{ citation.code | escape }}">{{ copy.code }} <span aria-hidden="true">↗</span></a>{% endif %}
+              </p>
             </div>
           </li>
         {% endfor %}
@@ -83,48 +93,78 @@ layout: default
     </section>
   </div>
 
-  <aside class="home-resources">
+  <aside>
+    <section aria-labelledby="updates-heading">
+      <h2 id="updates-heading">{{ copy.updates | escape }}</h2>
+      {% assign highlight = site.literature | where: 'lang', page.lang | where_exp: 'issue', 'issue.paper != nil' | where_exp: 'issue', 'issue.sample != true' | sort: 'date' | last %}
+      {% assign latest_day = notes | first %}
+      {% assign latest_note = notes | where: 'updated', latest_day.updated | sort: 'series_order' | last %}
+      <ul class="home-news">
+        {% if highlight %}
+          <li><a href="{{ highlight.url | relative_url }}">
+            <span>{{ copy.literature }} <time datetime="{{ highlight.date | date_to_xmlschema }}">{{ highlight.date | date: '%Y-%m-%d' }}</time></span>
+            {{ highlight.title | escape }}
+          </a></li>
+        {% endif %}
+        {% if latest_note %}
+          <li><a href="{{ latest_note.url | relative_url }}">
+            <span>{{ copy.knowledge }} <time datetime="{{ latest_note.updated | date: '%Y-%m-%d' }}">{{ latest_note.updated | date: '%Y-%m-%d' }}</time></span>
+            {{ latest_note.title | escape }}
+          </a></li>
+        {% endif %}
+      </ul>
+    </section>
     <section aria-labelledby="resources-heading">
       <h2 id="resources-heading">{{ copy.resources_heading | escape }}</h2>
-      {% assign resources = site.data.navigation | where_exp: "entry", "entry.summary" %}
-      {% assign latest_highlight = site.literature | where: 'lang', page.lang | where_exp: 'issue', 'issue.paper != nil' | where_exp: 'issue', 'issue.sample != true' | sort: 'date' | last %}
       <ul class="resource-list">
+        {% assign resources = site.data.navigation | where: 'menu', 'resources' %}
         {% for entry in resources %}
-          {% assign entry_url = locale_prefix | append: entry.url | relative_url %}
           <li>
-            <h3><a href="{{ entry_url }}">{% if page.lang == 'en' %}{{ entry.label_en | escape }}{% else %}{{ entry.label | escape }}{% endif %}</a></h3>
+            <a href="{{ entry.url | prepend: locale_prefix | relative_url }}">
+              {% if page.lang == 'en' %}{{ entry.label_en | escape }}{% else %}{{ entry.label | escape }}{% endif %}
+              <span aria-hidden="true">→</span>
+            </a>
             <p>{% if page.lang == 'en' %}{{ entry.summary_en | escape }}{% else %}{{ entry.summary | escape }}{% endif %}</p>
-            {% if entry.id == 'literature' and latest_highlight %}
-              <a class="row-detail" href="{{ latest_highlight.url | relative_url }}">
-                <span>{{ latest_highlight.title | escape }}</span>
-                <span class="resource-date">{{ latest_highlight.date | date: '%Y-%m-%d' }}</span>
-              </a>
+            {% if entry.id == 'conferences' %}
+              <a class="archive-shortcut" href="{{ entry.url | prepend: locale_prefix | relative_url }}#view-papers">{{ copy.archive }} · {{ archive.edition_count }} {{ copy.editions }} · {{ archive.record_count }} {{ copy.records }}</a>
             {% endif %}
           </li>
         {% endfor %}
       </ul>
     </section>
-
     <section aria-labelledby="group-heading">
-      <h2 id="group-heading">{{ copy.group_heading | escape }}</h2>
+      <div class="section-heading">
+        <h2 id="group-heading">{{ copy.group_heading | escape }}</h2>
+        <a href="{{ '/group/updates/' | prepend: locale_prefix | relative_url }}">{{ copy.group_link }} <span aria-hidden="true">→</span></a>
+      </div>
       {% assign latest_updates = site.group_updates | where: 'lang', page.lang | where_exp: 'item', 'item.sample != true' | sort: 'date' | reverse %}
-      {% if latest_updates.size > 0 %}
-        <ul class="resource-list">
-          {% for update in latest_updates limit: 3 %}
-            <li>
-              <h3><a href="{{ update.url | relative_url }}">{{ update.title | escape }}</a></h3>
-              <p><time datetime="{{ update.date | date_to_xmlschema }}">{{ update.date | date: '%Y-%m-%d' }}</time>{% if update.kind %} · {{ update.kind | escape }}{% endif %}</p>
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="home-empty muted">{{ copy.group_empty | escape }}</p>
-      {% endif %}
-      <a class="group-link" href="{{ group_url }}">{{ copy.group_link | escape }}</a>
+      <ul class="home-news">
+        {% for update in latest_updates limit: 3 %}
+          <li><a href="{{ update.url | relative_url }}">
+            <span>{{ update.kind | escape }} <time datetime="{{ update.date | date_to_xmlschema }}">{{ update.date | date: '%Y-%m-%d' }}</time></span>
+            {{ update.title | escape }}
+          </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section aria-labelledby="collaboration-heading">
+      <h2 id="collaboration-heading">{{ copy.collaboration }}</h2>
+      <p>{{ copy.contact | escape }}</p>
+      <div class="topic-links">
+        <a href="mailto:{{ site.data.profile.emails.first | escape }}">{{ copy.contact_link }}</a>
+        <a href="{{ '/group/' | prepend: locale_prefix | relative_url }}#team">{{ copy.team_link }}</a>
+      </div>
     </section>
   </aside>
+  <section class="home-background" aria-labelledby="background-heading">
+    <h2 id="background-heading">{{ copy.background_heading | escape }}</h2>
+    <p>{{ copy.background | escape }}</p>
+    <div class="topic-links">
+      <a href="{{ outputs_url }}#projects">{{ copy.projects }}</a>
+      <a href="{{ outputs_url }}#patents">{{ copy.patents }}</a>
+    </div>
+  </section>
 </div>
-
 {% if page.lang != 'en' %}
   <div class="legacy-links">
     {% for entry in site.data.legacy_sections %}

@@ -19,7 +19,7 @@ alternate_url: /en/knowledge/eit/contact-impedance-drift/
 ## 1. 问题与难点
 {: #question }
 
-设盐水槽里放着一块导电材料，位置和电导率始终相同。先采一帧稳定电压，再改变 E4 的电极界面。若差分反演只允许槽内电导率变化，它会用哪些空间结构解释新的电压？这个问题也解释了[在线实验室]({{ '/group/research/eit-lab/' | relative_url }})的一个现象。A 是仿真的共同参考，减去自身后电压差恰好为零，因此 A 图有完整的重建结果，其变化量处处为零。模体图中的圆形夹杂物属于两帧共有的**绝对电导率**。B 图显示的是两帧之间的**估计变化**。
+设盐水槽里放着一块导电材料，位置和电导率始终相同。先采一帧稳定电压，再改变 E4 的电极界面。若差分反演只允许槽内电导率变化，它会用哪些空间结构解释新的电压？这个问题也解释了[在线实验室]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings)的一个现象。A 是仿真的共同参考，减去自身后电压差恰好为零，因此 A 图有完整的重建结果，其变化量处处为零。模体图中的圆形夹杂物属于两帧共有的**绝对电导率**。B 图显示的是两帧之间的**估计变化**。
 
 困难在于，接触阻抗、目标电导率、边界几何和电极位移共享同一组边界电压。就算剔除了驱动电极上的电压读数，驱动边界上的电流分布仍会改变。仅凭一张异常图或一个较小的电压拟合残差，无法判断异常来自哪个因素。真实设备中，串联电阻、接触面积减小和电极完全脱落也对应不同的误差机制。 [1](#ref-cem) · [2](#ref-boyle) · [4](#ref-projection)
 
@@ -53,6 +53,11 @@ alternate_url: /en/knowledge/eit/contact-impedance-drift/
 ## 3. 受控仿真与网格敏感性
 {: #simulation }
 
+<aside class="lab-replay">
+  <a href="{{ '/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings">运行 E4 接触漂移实验 <span aria-hidden="true">→</span></a>
+  <p>保持模体不变，先比较 A、B 两组。再把 B 组 E4 的接触阻抗调回 0.005 Ω·m²，观察伪影是否消失。</p>
+</aside>
+
 **固定量。** 仿真取半径 10 cm、有效厚度 5 cm 的圆槽横截面，使用 16 个等距电极。背景电导率为 0.25 S/m，圆形夹杂物为 0.55 S/m，半径 2.2 cm，圆心坐标 (3.5, 2.25) cm。采用 1 mA 相邻注流，16 组激励各保留 13 个避开驱动电极的相邻读数，共 208 个电压差记录，其中包含互易对应的读数。接触使用面积归一化阻抗 Ω·m²。
 
 **干预与反演。** 参考和 A 的全部电极均设为 0.005 Ω·m²。B 只将 E4 改为 0.020 Ω·m²，几何和内部电导率逐帧固定。两帧正演使用 P1 三角有限元。差分反演在均匀背景处构造灵敏度，用 37 个归一化高斯基函数表示更新，取 <span class="literature-math">λ = 0.04‖J<sub>σ</sub>‖<sub>2</sub></span>（实现用幂迭代估计谱范数）。网格细化时保留物理设置、基函数生成方式与选参规则。仿真没有添加仪器噪声。
@@ -64,12 +69,15 @@ alternate_url: /en/knowledge/eit/contact-impedance-drift/
 
 电压差以 mV 计，RMS 在 208 个记录上取均方根。伪影以 S/m 计，RMS 是全域估计变化量的面积加权均方根，本实验的真实变化处处为零。稳定 A 帧的两个 RMS 在所有网格上均为零，因为 A 本身就是参考。这一自差对照核查了计算链，实际采集中的零变化底噪应通过独立重复帧估计。
 
+点击表中的单元数，可用对应网格复现这一行的实验。
+{: #mesh-results }
+
 | 节点 | 单元 | 电压 RMS | 伪影 RMS |
 | ---: | ---: | ---: | ---: |
-| 225 | 384 | 0.05260 | 0.00407 |
-| 833 | 1,536 | 0.02909 | 0.00223 |
-| 1,825 | 3,456 | 0.02435 | 0.00186 |
-| 3,201 | 6,144 | 0.02245 | 0.00171 |
+| 225 | [384]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=384#experiment-settings) | 0.05260 | 0.00407 |
+| 833 | [1,536]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=1536#experiment-settings) | 0.02909 | 0.00223 |
+| 1,825 | [3,456]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=3456#experiment-settings) | 0.02435 | 0.00186 |
+| 3,201 | [6,144]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift&mesh=6144#experiment-settings) | 0.02245 | 0.00171 |
 {: .literature-results }
 
 四种网格中，最大绝对伪影都出现在 E4 附近，且符号均为负。正演电压 RMS 也随网格细化而变化。边界离散、夹杂物的单元内采样和逆问题的离散灵敏度都随网格改变，因此这组数据衡量的是该算例的网格敏感性。实际设备的漂移幅值与数值收敛率需要另外验证。
@@ -107,7 +115,7 @@ alternate_url: /en/knowledge/eit/contact-impedance-drift/
 
 比较固定接触的一步反演、接触方向投影和电导率／接触阻抗联合估计。报告无目标变化时的假目标率，以及真目标变化时的对比度保留率、定位误差与固定区域的平均电导率误差。正则化、判定阈值和重复采集噪声在开发组确定，验收组覆盖多种距离，并保留“无法区分”这一结果。近电极真变化与接触方向可能更难分离，可以按目标距受扰电极的距离分层检验。一个可直接检验的预测是，投影在“仅改变接触”时降低区域伪影，同时在“仅改变目标”时保留足够的目标对比度。若后一项也明显下降，则应缩小投影适用范围，或为该目标选择更有分辨力的注流与读出。
 
-**结论。** 在本页的圆槽仿真里，一个电极接触漂移已经足以产生邻近边界的假目标。工程上要先用独立稳定帧估计噪声，再用真假目标交叉干预判断补偿是否有效。 [在线复现实验]({{ '/group/research/eit-lab/' | relative_url }}) · [相关专题。留出电压能识别错误先验吗？]({{ '/knowledge/eit/held-out-voltage-and-wrong-priors/' | relative_url }})
+**结论。** 在本页的圆槽仿真里，一个电极接触漂移已经足以产生邻近边界的假目标。工程上要先用独立稳定帧估计噪声，再用真假目标交叉干预判断补偿是否有效。 [在线复现实验]({{ '/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings) · [相关专题。留出电压能识别错误先验吗？]({{ '/knowledge/eit/held-out-voltage-and-wrong-priors/' | relative_url }})
 
 ## 参考文献
 {: #references }

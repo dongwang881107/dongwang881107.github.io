@@ -21,6 +21,7 @@
 }
 
 .eit-live-form {
+  scroll-margin-top: 3.6rem;
   padding: clamp(.8rem, 2.2vw, 1.2rem);
   border: 1px solid var(--line);
   border-block-start: 2px solid var(--accent);
@@ -65,6 +66,7 @@
 .eit-live-field select,
 .eit-live-field input,
 .eit-live-drive select,
+.eit-live [data-live-share-url],
 .eit-live-reset {
   max-width: 100%;
   min-height: 2.65rem;
@@ -138,6 +140,24 @@
 
 .eit-live-reset:hover {
   border-color: var(--accent);
+}
+
+.eit-live-reset:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.eit-live [data-live-share]:enabled {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.eit-live [data-live-share-url] {
+  width: 100%;
+}
+
+.eit-live [data-live-share-status]:not(:empty) {
+  margin-block-start: .55rem;
 }
 
 .eit-live-result-bar {

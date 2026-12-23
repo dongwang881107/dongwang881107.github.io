@@ -6,7 +6,7 @@
   const data = JSON.parse(source.textContent);
   const english = document.documentElement.lang === 'en';
   const paper = main.querySelector('[data-entity-paper]');
-  const reader = ['home', 'cv', 'group'].includes(main.dataset.entitySection);
+  const reader = ['home', 'cv', 'publications', 'group'].includes(main.dataset.entitySection);
   const records = [...data.institutions];
   if (reader) records.push(...data.people);
   if (main.dataset.entityPath.endsWith('/knowledge/eit/held-out-voltage-and-wrong-priors/')) {

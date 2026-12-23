@@ -52,3 +52,23 @@
     toggle.hidden = false;
   });
 })();
+
+// Native disclosures remain usable without scripts.
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  function closeMenus(event) {
+    for (const menu of nav.querySelectorAll('details[open]')) {
+      if (!menu.contains(event.target) || (event.type === 'click' && event.target.closest('a'))) menu.open = false;
+    }
+  }
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('focusin', closeMenus);
+  nav.addEventListener('keydown', (event) => {
+    const menu = event.target.closest('details[open]');
+    if (event.key === 'Escape' && menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+});

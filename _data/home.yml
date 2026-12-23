@@ -1,43 +1,83 @@
 zh:
-  about_heading: 个人简介
-  field: 医学成像 · 反问题 · 科学计算
-  intro: 我的研究聚焦医学成像与分析中的数学模型和算法，结合压缩感知、反问题和深度学习，研究 MRI、CT、PET 和 EIT 的图像重建与分析。
+  intro: 我的研究方向是医学成像、反问题与科学计算。我用变分正则化、压缩感知和深度学习，从有限且含噪的测量中重建图像，重点关注电阻抗成像、快速 MRI 和低剂量 PET/CT。
   cv: 个人简历
+  lab_caption: 调节电极参数，实时对比重建结果
   research_heading: 研究方向
-  resources_heading: 研究资料
-  publications_heading: 代表成果
-  publications_link: 查看论文列表
+  resources_heading: 学术资源
+  publications_heading: 代表论文
+  publications_link: 全部科研成果
+  code: 代码
+  updates: 近期更新
   group_heading: 课题组动态
-  group_link: 查看课题组
-  group_empty: 首批动态整理中。
+  group_link: 更多动态
+  collaboration: 科研合作
+  contact: 欢迎就电阻抗成像、医学影像重建与反问题开展学术交流。
+  contact_link: 邮件联系
+  team_link: 了解合作团队
+  literature: 文献热点
+  knowledge: 知识库
+  archive: CCF 论文库
+  editions: 届会议
+  records: 条记录
   background_heading: 学术经历
   background: 获南京理工大学控制科学与工程博士学位，曾在东南大学数学学院与丘成桐中心担任至善博士后，并在南京应用数学中心从事科研。主持的国家自然科学基金青年科学基金项目聚焦低剂量 PET 重建与病灶识别，已于 2025 年 12 月结题。
+  projects: 科研项目
+  patents: 发明专利
   research:
     - title: 电阻抗成像与反问题
-      description: 研究电导率成像中的测量建模、数据利用与绝对重建。
+      description: 从边界电压重建电导率，分析电极接触、边界形状和激励方式对重建的影响。
+      links:
+        - { label: 接触漂移实验, url: '/group/research/eit-lab/?experiment=drift#experiment-settings' }
+        - { label: 专题解析, url: /knowledge/eit/contact-impedance-drift/ }
     - title: 医学影像重建
-      description: 研究低剂量 PET/CT、快速 MRI 等成像任务中的模型、正则化与数值求解。
+      description: 研究怎样在减少 PET/CT 辐射剂量和缩短 MRI 采集时间时保留图像细节。
+      links:
+        - { label: PET/CT 论文, url: '/publications/?q=PET#papers' }
+        - { label: MRI 论文, url: '/publications/?q=MR#papers' }
     - title: 医学影像分析
-      description: 将数学模型与深度学习应用于影像分割、配准、融合与生成。
+      description: 研究图像分割、配准、融合与生成，关注肿瘤边界与视网膜血管等细节。
+      links:
+        - { label: 图像分割论文, url: '/publications/?q=segmentation#papers' }
+        - { label: MICCAI 分割研究, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }
 
 en:
-  about_heading: About
-  field: Medical Imaging · Inverse Problems · Scientific Computing
-  intro: I develop mathematical models and algorithms for medical imaging and analysis. My work combines compressed sensing, inverse problems, and deep learning for image reconstruction and analysis in MRI, CT, PET, and EIT.
-  cv: Curriculum Vitae
+  intro: I study inverse problems and scientific computing in medical imaging, with a focus on recovering images from limited, noisy measurements. My work combines variational regularization, compressed sensing and deep learning for electrical impedance tomography, fast MRI and low-dose PET/CT.
+  cv: Curriculum vitae
+  lab_caption: Adjust electrodes and compare reconstructions
   research_heading: Research
-  resources_heading: Research Resources
-  publications_heading: Selected Publications
-  publications_link: View publications
-  group_heading: Group Updates
-  group_link: View the research group
-  group_empty: The first updates are in preparation.
-  background_heading: Academic Background
+  resources_heading: Resources
+  publications_heading: Selected publications
+  publications_link: All research outputs
+  code: Code
+  updates: Recent updates
+  group_heading: Group news
+  group_link: More news
+  collaboration: Collaboration
+  contact: I welcome discussions about electrical impedance tomography, medical image reconstruction and inverse problems.
+  contact_link: Email me
+  team_link: Meet the group
+  literature: Literature Highlights
+  knowledge: Knowledge Base
+  archive: CCF Paper Library
+  editions: editions
+  records: records
+  background_heading: Academic background
   background: I received my Ph.D. in Control Science and Engineering from Nanjing University of Science and Technology. I was a Zhishan Postdoctoral Fellow at Southeast University’s School of Mathematics and S. T. Yau Center and conducted research at the Nanjing Center for Applied Mathematics. My NSFC Young Scientists Fund project on low-dose PET reconstruction and lesion recognition was completed in December 2025.
+  projects: Projects
+  patents: Patents
   research:
-    - title: Electrical Impedance Tomography and Inverse Problems
-      description: Measurement models, use of measurement data, and absolute conductivity reconstruction.
-    - title: Medical Image Reconstruction
-      description: Modeling, regularization, and numerical methods for low-dose PET/CT and fast MRI.
-    - title: Medical Image Analysis
-      description: Mathematical modeling and deep learning for segmentation, registration, fusion, and generation.
+    - title: Electrical impedance tomography and inverse problems
+      description: How do electrode contact, boundary geometry and drive patterns affect conductivity estimates from boundary voltages?
+      links:
+        - { label: Contact drift experiment, url: '/group/research/eit-lab/?experiment=drift#experiment-settings' }
+        - { label: Research note, url: /knowledge/eit/contact-impedance-drift/ }
+    - title: Medical image reconstruction
+      description: I develop methods to preserve image detail at lower radiation doses in PET/CT and with shorter MRI scans.
+      links:
+        - { label: PET/CT papers, url: '/publications/?q=PET#papers' }
+        - { label: MRI papers, url: '/publications/?q=MR#papers' }
+    - title: Medical image analysis
+      description: I combine mathematical models and deep learning for segmentation, registration, fusion and synthesis, with particular interest in tumor boundaries and retinal vessels.
+      links:
+        - { label: Segmentation papers, url: '/publications/?q=segmentation#papers' }
+        - { label: Segmentation at MICCAI, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }
