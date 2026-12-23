@@ -1,117 +1,42 @@
 {
-  "as_of": "2026-12-09",
-  "through": "2027-06-07",
+  "as_of": "2026-12-23",
+  "through": "2027-06-21",
   "verified_as_of": "2026-12-08",
   "horizon_days": 180,
   "events": [
     {
-      "kind": "conference",
-      "conference": "NeurIPS 2026",
-      "label_zh": "Sydney整体活动",
-      "label_en": "Sydney programme",
-      "start": "2026-12-06",
-      "end": "2026-12-12",
-      "source": "https://neurips.cc/Conferences/2026/Dates",
-      "ccf": "A",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "conference",
-      "conference": "NeurIPS 2026",
-      "label_zh": "Sydney主会",
-      "label_en": "Sydney main conference",
-      "start": "2026-12-08",
-      "end": "2026-12-10",
-      "source": "https://neurips.cc/Conferences/2026/Dates",
-      "ccf": "A",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "conference",
-      "conference": "NeurIPS 2026",
-      "label_zh": "Atlanta卫星整体活动",
-      "label_en": "Atlanta satellite programme",
-      "start": "2026-12-09",
-      "end": "2026-12-13",
-      "source": "https://neurips.cc/Conferences/2026/Dates",
-      "ccf": "A",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "conference",
-      "conference": "NeurIPS 2026",
-      "label_zh": "Paris卫星整体活动",
-      "label_en": "Paris satellite programme",
-      "start": "2026-12-09",
-      "end": "2026-12-13",
-      "source": "https://neurips.cc/Conferences/2026/Dates",
-      "ccf": "A",
-      "checked": "2026-12-08"
-    },
-    {
       "kind": "submission",
-      "conference": "MIDL 2027 · Full Papers / Main Track",
-      "label_zh": "已注册摘要的Full论文全文截止",
-      "label_en": "Full paper deadline for registered abstracts",
-      "start": "2026-12-12",
-      "clock": "19:59",
-      "timezone": "Asia/Shanghai",
-      "original": {
-        "date": "2026-12-11",
-        "clock": "23:59",
-        "timezone": "UTC-12:00"
-      },
-      "source": "https://2027.midl.io/important-dates",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "conference",
-      "conference": "ACCV 2026",
-      "label_zh": "主会会期",
-      "label_en": "Main conference",
-      "start": "2026-12-16",
-      "end": "2026-12-18",
-      "source": "https://accv2026.org/",
-      "ccf": "C",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "decision",
-      "conference": "ICLR 2027",
-      "label_zh": "最终结果",
-      "label_en": "Final decision",
-      "start": "2026-12-16",
-      "source": "https://iclr.cc/Conferences/2027/Dates",
-      "ccf": "A",
-      "checked": "2026-12-08"
-    },
-    {
-      "kind": "submission",
+      "uid": "ICME-2027-paper_deadline",
       "conference": "ICME 2027",
       "label_zh": "Regular/Special Session全文截止",
       "label_en": "Regular / Special Session paper deadline",
-      "start": "2026-12-30",
+      "start": "2027-01-10",
+      "expires": "2027-01-11T00:00:00+08:00",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "ICASSP-2027-decision",
       "conference": "ICASSP 2027",
       "label_zh": "录用通知",
       "label_en": "Acceptance notification",
       "start": "2027-01-13",
+      "expires": "2027-01-14T00:00:00+08:00",
       "source": "https://2027.ieeeicassp.org/call-for-papers/",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "ICML-2027-abstract_deadline",
       "conference": "ICML 2027",
       "label_zh": "摘要截止",
       "label_en": "Abstract deadline",
       "start": "2027-01-15",
       "clock": "19:59",
+      "expires": "2027-01-14T23:59:00-12:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-01-14",
@@ -120,25 +45,29 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "AISTATS-2027-decision",
       "conference": "AISTATS 2027",
       "label_zh": "录用通知",
       "label_en": "Acceptance notification",
       "start": "2027-01-20",
+      "expires": "2027-01-21T00:00:00+08:00",
       "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
       "ccf": "C",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "ICML-2027-paper_deadline",
       "conference": "ICML 2027",
       "label_zh": "全文及附录截止",
       "label_en": "Full paper and appendix deadline",
       "start": "2027-01-23",
       "clock": "19:59",
+      "expires": "2027-01-22T23:59:00-12:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-01-22",
@@ -147,26 +76,30 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "COLT-2027-paper_deadline",
       "conference": "COLT 2027",
       "label_zh": "全文截止",
       "label_en": "Full paper deadline",
       "start": "2027-01-29",
       "timezone": "UTC-12:00",
+      "expires": "2027-01-30T00:00:00-12:00",
       "source": "https://learningtheory.org/colt2027/cfp.html",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "MICCAI-2027-abstract_deadline",
       "conference": "MICCAI 2027",
       "label_zh": "投稿意向（摘要注册）截止",
       "label_en": "Intention-to-submit registration deadline",
       "start": "2027-02-12",
       "clock": "15:59",
+      "expires": "2027-02-11T23:59:00-08:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-02-11",
@@ -175,15 +108,17 @@
       },
       "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "MIDL-2027-decision",
       "conference": "MIDL 2027 · Full Papers / Main Track",
       "label_zh": "录用通知",
       "label_en": "Acceptance notification",
       "start": "2027-02-13",
       "clock": "19:59",
+      "expires": "2027-02-12T23:59:00-12:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-02-12",
@@ -191,37 +126,43 @@
         "timezone": "UTC-12:00"
       },
       "source": "https://2027.midl.io/important-dates",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "conference",
+      "uid": "AAAI-2027-conference",
       "conference": "AAAI 2027",
       "label_zh": "会议整体会期",
       "label_en": "Full conference dates",
       "start": "2027-02-16",
       "end": "2027-02-23",
+      "expires": "2027-02-24T00:00:00+08:00",
       "source": "https://aaai.org/conference/aaai/aaai-27/",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "CVPR-2027-decision",
       "conference": "CVPR 2027",
       "label_zh": "最终结果",
       "label_en": "Final decision",
       "start": "2027-02-25",
       "timezone": "UTC-12:00",
+      "expires": "2027-02-26T00:00:00-12:00",
       "source": "https://cvpr.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "MICCAI-2027-paper_deadline",
       "conference": "MICCAI 2027",
       "label_zh": "全文及补充材料截止",
       "label_en": "Full paper and supplementary material deadline",
       "start": "2027-02-26",
       "clock": "15:59",
+      "expires": "2027-02-25T23:59:00-08:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-02-25",
@@ -230,25 +171,74 @@
       },
       "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "submission",
+      "uid": "UAI-2027-paper_deadline",
+      "conference": "UAI 2027",
+      "label_zh": "全文及补充材料截止",
+      "label_en": "Full paper and supplementary material deadline",
+      "start": "2027-02-27",
+      "clock": "19:59",
+      "expires": "2027-02-26T23:59:00-12:00",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-02-26",
+        "clock": "23:59",
+        "timezone": "UTC-12:00"
+      },
+      "source": "https://auai.org/uai2027/important_dates",
+      "ccf": "B",
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "submission",
+      "uid": "ICCV-2027-registration_deadline",
+      "conference": "ICCV 2027",
+      "label_zh": "论文注册截止",
+      "label_en": "Paper registration deadline",
+      "start": "2027-03-04",
+      "timezone": "UTC-12:00",
+      "expires": "2027-03-05T00:00:00-12:00",
+      "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "ccf": "A",
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "submission",
+      "uid": "ICCV-2027-paper_deadline",
+      "conference": "ICCV 2027",
+      "label_zh": "全文截止",
+      "label_en": "Full paper deadline",
+      "start": "2027-03-11",
+      "timezone": "UTC-12:00",
+      "expires": "2027-03-12T00:00:00-12:00",
+      "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "ccf": "A",
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "ICME-2027-decision",
       "conference": "ICME 2027",
       "label_zh": "Regular录用通知",
       "label_en": "Regular paper acceptance notification",
       "start": "2027-03-24",
+      "expires": "2027-03-25T00:00:00+08:00",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "submission",
+      "uid": "ICIP-2027-paper_deadline",
       "conference": "ICIP 2027",
       "label_zh": "Regular/Special Session全文截止（6页含参考文献）",
       "label_en": "Regular / Special Session paper deadline (6 pages including references)",
       "start": "2027-04-01",
       "clock": "19:59",
+      "expires": "2027-03-31T23:59:00-12:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-03-31",
@@ -257,57 +247,67 @@
       },
       "source": "https://2027.ieeeicip.org/important-dates/",
       "ccf": "C",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "conference",
+      "uid": "ICLR-2027-conference",
       "conference": "ICLR 2027",
       "label_zh": "主会",
       "label_en": "Main conference",
       "start": "2027-04-26",
       "end": "2027-04-28",
+      "expires": "2027-04-29T00:00:00+08:00",
       "source": "https://iclr.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "conference",
+      "uid": "AISTATS-2027-conference",
       "conference": "AISTATS 2027",
       "label_zh": "会议会期",
       "label_en": "Conference",
       "start": "2027-05-03",
       "end": "2027-05-06",
+      "expires": "2027-05-07T00:00:00+08:00",
       "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
       "ccf": "C",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "COLT-2027-decision",
       "conference": "COLT 2027",
       "label_zh": "作者通知最晚日期",
       "label_en": "Latest author notification date",
       "start": "2027-05-03",
+      "expires": "2027-05-04T00:00:00+08:00",
       "source": "https://learningtheory.org/colt2027/cfp.html",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "ICML-2027-decision",
       "conference": "ICML 2027",
       "label_zh": "最终结果",
       "label_en": "Final decision",
       "start": "2027-05-03",
+      "expires": "2027-05-04T00:00:00+08:00",
       "source": "https://icml.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "decision",
+      "uid": "MICCAI-2027-early_acceptance",
       "conference": "MICCAI 2027",
       "label_zh": "早期录用通知及评审发布",
       "label_en": "Early acceptance and release of reviews",
       "start": "2027-05-07",
       "clock": "14:59",
+      "expires": "2027-05-06T23:59:00-07:00",
       "timezone": "Asia/Shanghai",
       "original": {
         "date": "2027-05-06",
@@ -316,18 +316,71 @@
       },
       "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
     },
     {
       "kind": "conference",
+      "uid": "ICASSP-2027-conference",
       "conference": "ICASSP 2027",
       "label_zh": "会议会期",
       "label_en": "Conference",
       "start": "2027-05-16",
       "end": "2027-05-21",
+      "expires": "2027-05-22T00:00:00+08:00",
       "source": "https://2027.ieeeicassp.org/",
       "ccf": "B",
-      "checked": "2026-12-08"
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "decision",
+      "uid": "UAI-2027-decision",
+      "conference": "UAI 2027",
+      "label_zh": "录用通知",
+      "label_en": "Acceptance notification",
+      "start": "2027-06-02",
+      "clock": "19:59",
+      "expires": "2027-06-01T23:59:00-12:00",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-06-01",
+        "clock": "23:59",
+        "timezone": "UTC-12:00"
+      },
+      "source": "https://auai.org/uai2027/important_dates",
+      "ccf": "B",
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "decision",
+      "uid": "ICCV-2027-decision",
+      "conference": "ICCV 2027",
+      "label_zh": "录用通知",
+      "label_en": "Acceptance notification",
+      "start": "2027-06-09",
+      "timezone": "UTC-12:00",
+      "expires": "2027-06-10T00:00:00-12:00",
+      "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
+      "ccf": "A",
+      "checked": "2026-12-23"
+    },
+    {
+      "kind": "decision",
+      "uid": "MICCAI-2027-decision",
+      "conference": "MICCAI 2027",
+      "label_zh": "最终录用通知",
+      "label_en": "Acceptance notification",
+      "start": "2027-06-12",
+      "clock": "14:59",
+      "expires": "2027-06-11T23:59:00-07:00",
+      "timezone": "Asia/Shanghai",
+      "original": {
+        "date": "2027-06-11",
+        "clock": "23:59",
+        "timezone": "America/Los_Angeles"
+      },
+      "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
+      "ccf": "B",
+      "checked": "2026-12-23"
     }
   ],
   "pending": [
@@ -338,10 +391,10 @@
       "source": "https://ieeebibm.org/"
     },
     {
-      "conference": "BMVC",
-      "label_zh": "下一届日程待官方公布。",
-      "label_en": "The next edition's schedule has yet to be announced.",
-      "source": "https://www.bmva.org/bmvc"
+      "conference": "BMVC 2027",
+      "source": "https://bmvc2027.bmva.org/dates/",
+      "label_zh": "会期已公布，投稿和录用通知日期待确认。",
+      "label_en": "Meeting dates announced. Submission and notification dates are still pending."
     },
     {
       "conference": "ECCV",
@@ -354,12 +407,6 @@
       "label_zh": "官网日程暂定，等待确认。",
       "label_en": "The dates on the official site are tentative.",
       "source": "https://www.icpr2027.com/web/dates"
-    },
-    {
-      "conference": "UAI",
-      "label_zh": "下一届日程待官方公布。",
-      "label_en": "The next edition's schedule has yet to be announced.",
-      "source": "https://www.auai.org/"
     }
   ],
   "series": [
@@ -375,8 +422,11 @@
         {
           "zh": "论文注册截止",
           "en": "Paper registration deadline",
+          "type": "registration_deadline",
+          "first": "2026-11-11",
           "start": "2026-11-11",
           "clock": "19:59",
+          "expires": "2026-11-10T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-11-10",
@@ -389,8 +439,11 @@
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-11-17",
           "start": "2026-11-17",
           "clock": "19:59",
+          "expires": "2026-11-16T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-11-16",
@@ -403,8 +456,11 @@
         {
           "zh": "补充材料截止",
           "en": "Supplementary material deadline",
+          "type": "supplement_deadline",
+          "first": "2026-11-24",
           "start": "2026-11-24",
           "clock": "19:59",
+          "expires": "2026-11-23T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-11-23",
@@ -417,41 +473,56 @@
         {
           "zh": "作者回应窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-01-25",
           "start": "2027-01-25",
           "end": "2027-02-01",
           "timezone": "UTC-12:00",
+          "expires": "2027-02-02T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
         },
         {
           "zh": "评审发给作者",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-01-25",
           "start": "2027-01-25",
           "timezone": "UTC-12:00",
+          "expires": "2027-01-26T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
         },
         {
           "zh": "最终结果",
           "en": "Final decision",
+          "type": "decision",
+          "first": "2027-02-25",
           "start": "2027-02-25",
           "timezone": "UTC-12:00",
+          "expires": "2027-02-26T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/Dates"
         },
         {
           "zh": "教程及研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2027-06-20",
           "start": "2027-06-20",
           "end": "2027-06-21",
+          "expires": "2027-06-22T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/Dates"
         },
         {
           "zh": "主会",
           "en": "Main conference",
+          "type": "conference",
+          "first": "2027-06-22",
           "start": "2027-06-22",
           "end": "2027-06-24",
+          "expires": "2027-06-25T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://cvpr.thecvf.com/Conferences/2027/Dates"
         }
@@ -459,8 +530,11 @@
       "next": {
         "zh": "评审发给作者",
         "en": "Reviews released to authors",
+        "type": "reviews_release",
+        "first": "2027-01-25",
         "start": "2027-01-25",
         "timezone": "UTC-12:00",
+        "expires": "2027-01-26T00:00:00-12:00",
         "confidence": "verified",
         "url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
       },
@@ -477,27 +551,103 @@
       "phase": "waiting",
       "milestones": [
         {
+          "zh": "论文注册截止",
+          "en": "Paper registration deadline",
+          "type": "registration_deadline",
+          "first": "2027-03-04",
+          "start": "2027-03-04",
+          "timezone": "UTC-12:00",
+          "expires": "2027-03-05T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
+          "zh": "全文截止",
+          "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2027-03-11",
+          "start": "2027-03-11",
+          "timezone": "UTC-12:00",
+          "expires": "2027-03-12T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
+          "zh": "评审意见公布",
+          "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-05-05",
+          "start": "2027-05-05",
+          "timezone": "UTC-12:00",
+          "expires": "2027-05-06T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
+          "zh": "作者回应窗口",
+          "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-05-05",
+          "start": "2027-05-05",
+          "end": "2027-05-12",
+          "timezone": "UTC-12:00",
+          "expires": "2027-05-13T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
+          "zh": "录用通知",
+          "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-06-09",
+          "start": "2027-06-09",
+          "timezone": "UTC-12:00",
+          "expires": "2027-06-10T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
+          "zh": "终稿截止",
+          "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-07-09",
+          "start": "2027-07-09",
+          "timezone": "UTC-12:00",
+          "expires": "2027-07-10T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
+        },
+        {
           "zh": "教程及研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2027-10-03",
           "start": "2027-10-03",
           "end": "2027-10-04",
+          "expires": "2027-10-05T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
         },
         {
           "zh": "主会",
           "en": "Main conference",
+          "type": "conference",
+          "first": "2027-10-05",
           "start": "2027-10-05",
           "end": "2027-10-07",
+          "expires": "2027-10-08T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
         }
       ],
       "next": {
-        "zh": "教程及研讨会",
-        "en": "Workshops",
-        "start": "2027-10-03",
-        "end": "2027-10-04",
+        "zh": "论文注册截止",
+        "en": "Paper registration deadline",
+        "type": "registration_deadline",
+        "first": "2027-03-04",
+        "start": "2027-03-04",
+        "timezone": "UTC-12:00",
+        "expires": "2027-03-05T00:00:00-12:00",
         "confidence": "verified",
         "url": "https://iccv.thecvf.com/Conferences/2027/Dates"
       },
@@ -524,114 +674,142 @@
       "year": 2026,
       "home": "https://neurips.cc/Conferences/2026",
       "cfp": "published",
-      "phase": "meeting",
+      "phase": "held",
       "milestones": [
         {
           "zh": "摘要截止",
           "en": "Abstract deadline",
+          "type": "abstract_deadline",
+          "first": "2026-05-04",
           "start": "2026-05-04",
           "timezone": "UTC-12:00",
+          "expires": "2026-05-05T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-05-06",
           "start": "2026-05-06",
           "timezone": "UTC-12:00",
+          "expires": "2026-05-07T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "评审发给作者",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2026-07-22",
           "start": "2026-07-22",
           "timezone": "UTC-12:00",
+          "expires": "2026-07-23T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "作者及评审讨论",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2026-07-27",
           "start": "2026-07-27",
           "end": "2026-08-03",
           "timezone": "UTC-12:00",
+          "expires": "2026-08-04T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2026-09-24",
           "start": "2026-09-24",
           "timezone": "UTC-12:00",
+          "expires": "2026-09-25T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "早注册截止",
           "en": "Early registration deadline",
+          "type": "early_registration",
+          "first": "2026-10-30",
           "start": "2026-10-30",
           "timezone": "UTC-12:00",
+          "expires": "2026-10-31T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "主轨终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2026-11-06",
           "start": "2026-11-06",
           "timezone": "UTC-12:00",
+          "expires": "2026-11-07T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "Sydney整体活动",
           "en": "Sydney programme",
+          "type": "conference_session",
+          "first": "2026-12-06",
           "start": "2026-12-06",
           "end": "2026-12-12",
+          "expires": "2026-12-13T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "Sydney主会",
           "en": "Sydney main conference",
+          "type": "conference",
+          "first": "2026-12-08",
           "start": "2026-12-08",
           "end": "2026-12-10",
+          "expires": "2026-12-11T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "Atlanta卫星整体活动",
           "en": "Atlanta satellite programme",
+          "type": "conference_session",
+          "first": "2026-12-09",
           "start": "2026-12-09",
           "end": "2026-12-13",
+          "expires": "2026-12-14T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "Paris卫星整体活动",
           "en": "Paris satellite programme",
+          "type": "conference_session",
+          "first": "2026-12-09",
           "start": "2026-12-09",
           "end": "2026-12-13",
+          "expires": "2026-12-14T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         },
         {
           "zh": "Sydney研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2026-12-11",
           "start": "2026-12-11",
           "end": "2026-12-12",
+          "expires": "2026-12-13T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://neurips.cc/Conferences/2026/Dates"
         }
       ],
-      "next": {
-        "zh": "Sydney主会",
-        "en": "Sydney main conference",
-        "start": "2026-12-08",
-        "end": "2026-12-10",
-        "confidence": "verified",
-        "url": "https://neurips.cc/Conferences/2026/Dates"
-      },
       "portal": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
       "reviews": "unverified"
     },
@@ -647,15 +825,21 @@
         {
           "zh": "投稿系统计划开放",
           "en": "Submission opens",
+          "type": "submission_open",
+          "first": "2027-01-08",
           "start": "2027-01-08",
+          "expires": "2027-01-09T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027/CallForPapers"
         },
         {
           "zh": "摘要截止",
           "en": "Abstract deadline",
+          "type": "abstract_deadline",
+          "first": "2027-01-15",
           "start": "2027-01-15",
           "clock": "19:59",
+          "expires": "2027-01-14T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-01-14",
@@ -668,8 +852,11 @@
         {
           "zh": "全文及附录截止",
           "en": "Full paper and appendix deadline",
+          "type": "paper_deadline",
+          "first": "2027-01-23",
           "start": "2027-01-23",
           "clock": "19:59",
+          "expires": "2027-01-22T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-01-22",
@@ -682,38 +869,53 @@
         {
           "zh": "第一阶段拒稿通知最晚日期",
           "en": "First-stage rejection notification",
+          "type": "first_stage_rejection",
+          "first": "2027-02-23",
           "start": "2027-02-23",
+          "expires": "2027-02-24T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027/Dates"
         },
         {
           "zh": "最终结果",
           "en": "Final decision",
+          "type": "decision",
+          "first": "2027-05-03",
           "start": "2027-05-03",
+          "expires": "2027-05-04T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027/Dates"
         },
         {
           "zh": "会议整体会期",
           "en": "Full conference dates",
+          "type": "conference",
+          "first": "2027-07-31",
           "start": "2027-07-31",
           "end": "2027-08-06",
+          "expires": "2027-08-07T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027"
         },
         {
           "zh": "主会技术场次",
           "en": "Main technical sessions",
+          "type": "conference_session",
+          "first": "2027-08-02",
           "start": "2027-08-02",
           "end": "2027-08-04",
+          "expires": "2027-08-05T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027"
         },
         {
           "zh": "研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2027-08-05",
           "start": "2027-08-05",
           "end": "2027-08-06",
+          "expires": "2027-08-07T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://icml.cc/Conferences/2027"
         }
@@ -721,7 +923,10 @@
       "next": {
         "zh": "投稿系统计划开放",
         "en": "Submission opens",
+        "type": "submission_open",
+        "first": "2027-01-08",
         "start": "2027-01-08",
+        "expires": "2027-01-09T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://icml.cc/Conferences/2027/CallForPapers"
       },
@@ -735,21 +940,27 @@
       "year": 2027,
       "home": "https://iclr.cc/Conferences/2027",
       "cfp": "published",
-      "phase": "reviewing",
+      "phase": "preconference",
       "milestones": [
         {
           "zh": "摘要截止",
           "en": "Abstract deadline",
+          "type": "abstract_deadline",
+          "first": "2026-09-18",
           "start": "2026-09-18",
           "timezone": "UTC-12:00",
+          "expires": "2026-09-19T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/AuthorGuidelines"
         },
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-09-26",
           "start": "2026-09-26",
           "clock": "19:59",
+          "expires": "2026-09-25T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-09-25",
@@ -762,55 +973,76 @@
         {
           "zh": "作者与评审讨论",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2026-11-05",
           "start": "2026-11-05",
           "end": "2026-11-18",
+          "expires": "2026-11-19T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         },
         {
           "zh": "初始评审发布",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2026-11-05",
           "start": "2026-11-05",
+          "expires": "2026-11-06T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         },
         {
           "zh": "评审与AC讨论/元评审窗口",
           "en": "Meta-review period",
+          "type": "meta_review",
+          "first": "2026-11-19",
           "start": "2026-11-19",
           "end": "2026-12-16",
+          "expires": "2026-12-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         },
         {
           "zh": "最终结果",
           "en": "Final decision",
+          "type": "decision",
+          "first": "2026-12-16",
           "start": "2026-12-16",
+          "expires": "2026-12-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         },
         {
           "zh": "主会",
           "en": "Main conference",
+          "type": "conference",
+          "first": "2027-04-26",
           "start": "2027-04-26",
           "end": "2027-04-28",
+          "expires": "2027-04-29T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         },
         {
           "zh": "研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2027-04-29",
           "start": "2027-04-29",
           "end": "2027-04-30",
+          "expires": "2027-05-01T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://iclr.cc/Conferences/2027/Dates"
         }
       ],
       "next": {
-        "zh": "评审与AC讨论/元评审窗口",
-        "en": "Meta-review period",
-        "start": "2026-11-19",
-        "end": "2026-12-16",
+        "zh": "主会",
+        "en": "Main conference",
+        "type": "conference",
+        "first": "2027-04-26",
+        "start": "2027-04-26",
+        "end": "2027-04-28",
+        "expires": "2027-04-29T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://iclr.cc/Conferences/2027/Dates"
       },
@@ -829,22 +1061,31 @@
         {
           "zh": "作者注册开放",
           "en": "Registration opens",
+          "type": "registration_open",
+          "first": "2026-06-17",
           "start": "2026-06-17",
+          "expires": "2026-06-18T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "投稿开放",
           "en": "Submission opens",
+          "type": "submission_open",
+          "first": "2026-06-30",
           "start": "2026-06-30",
+          "expires": "2026-07-01T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "摘要截止",
           "en": "Abstract deadline",
+          "type": "abstract_deadline",
+          "first": "2026-07-22",
           "start": "2026-07-22",
           "clock": "19:59",
+          "expires": "2026-07-21T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-21",
@@ -857,8 +1098,11 @@
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-07-29",
           "start": "2026-07-29",
           "clock": "19:59",
+          "expires": "2026-07-28T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-28",
@@ -871,8 +1115,11 @@
         {
           "zh": "补充材料截止",
           "en": "Supplementary material deadline",
+          "type": "supplement_deadline",
+          "first": "2026-08-01",
           "start": "2026-08-01",
           "clock": "19:59",
+          "expires": "2026-07-31T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-31",
@@ -885,46 +1132,65 @@
         {
           "zh": "第一阶段结果",
           "en": "First-stage decision",
+          "type": "phase1_decision",
+          "first": "2026-09-24",
           "start": "2026-09-24",
+          "expires": "2026-09-25T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "作者反馈窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2026-10-24",
           "start": "2026-10-24",
           "end": "2026-10-31",
           "timezone": "UTC-12:00",
+          "expires": "2026-11-01T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "最终结果",
           "en": "Final decision",
+          "type": "decision",
+          "first": "2026-11-30",
           "start": "2026-11-30",
+          "expires": "2026-12-01T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2026-12-14",
           "start": "2026-12-14",
+          "expires": "2026-12-15T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         },
         {
           "zh": "会议整体会期",
           "en": "Full conference dates",
+          "type": "conference",
+          "first": "2027-02-16",
           "start": "2027-02-16",
           "end": "2027-02-23",
+          "expires": "2027-02-24T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://aaai.org/conference/aaai/aaai-27/"
         }
       ],
       "next": {
-        "zh": "终稿截止",
-        "en": "Camera-ready deadline",
-        "start": "2026-12-14",
+        "zh": "会议整体会期",
+        "en": "Full conference dates",
+        "type": "conference",
+        "first": "2027-02-16",
+        "start": "2027-02-16",
+        "end": "2027-02-23",
+        "expires": "2027-02-24T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://aaai.org/conference/aaai/aaai-27/"
       },
@@ -943,8 +1209,11 @@
         {
           "zh": "会议整体会期",
           "en": "Full conference dates",
+          "type": "conference",
+          "first": "2027-11-08",
           "start": "2027-11-08",
           "end": "2027-11-12",
+          "expires": "2027-11-13T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.acmmm.org/"
         }
@@ -952,8 +1221,11 @@
       "next": {
         "zh": "会议整体会期",
         "en": "Full conference dates",
+        "type": "conference",
+        "first": "2027-11-08",
         "start": "2027-11-08",
         "end": "2027-11-12",
+        "expires": "2027-11-13T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://2027.acmmm.org/"
       },
@@ -971,8 +1243,11 @@
         {
           "zh": "投稿意向（摘要注册）截止",
           "en": "Intention-to-submit registration deadline",
+          "type": "abstract_deadline",
+          "first": "2027-02-12",
           "start": "2027-02-12",
           "clock": "15:59",
+          "expires": "2027-02-11T23:59:00-08:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-02-11",
@@ -985,8 +1260,11 @@
         {
           "zh": "全文及补充材料截止",
           "en": "Full paper and supplementary material deadline",
+          "type": "paper_deadline",
+          "first": "2027-02-26",
           "start": "2027-02-26",
           "clock": "15:59",
+          "expires": "2027-02-25T23:59:00-08:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-02-25",
@@ -999,16 +1277,22 @@
         {
           "zh": "作者回应窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-05-07",
           "start": "2027-05-07",
           "end": "2027-05-13",
+          "expires": "2027-05-14T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html"
         },
         {
           "zh": "早期录用通知及评审发布",
           "en": "Early acceptance and release of reviews",
+          "type": "early_acceptance",
+          "first": "2027-05-07",
           "start": "2027-05-07",
           "clock": "14:59",
+          "expires": "2027-05-06T23:59:00-07:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-05-06",
@@ -1021,8 +1305,11 @@
         {
           "zh": "最终录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-06-12",
           "start": "2027-06-12",
           "clock": "14:59",
+          "expires": "2027-06-11T23:59:00-07:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-06-11",
@@ -1035,30 +1322,42 @@
         {
           "zh": "回应后录用论文终稿截止",
           "en": "Camera-ready deadline for papers accepted after rebuttal",
+          "type": "camera_ready",
+          "first": "2027-06-25",
           "start": "2027-06-25",
+          "expires": "2027-06-26T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
         },
         {
           "zh": "作者注册截止",
           "en": "Author registration deadline",
+          "type": "author_registration",
+          "first": "2027-06-25",
           "start": "2027-06-25",
+          "expires": "2027-06-26T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
         },
         {
           "zh": "会议整体会期（当届官网）",
           "en": "Full conference dates",
+          "type": "conference",
+          "first": "2027-09-27",
           "start": "2027-09-27",
           "end": "2027-10-01",
+          "expires": "2027-10-02T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/default.asp"
         },
         {
           "zh": "主会技术场次",
           "en": "Main technical sessions",
+          "type": "conference_session",
+          "first": "2027-09-28",
           "start": "2027-09-28",
           "end": "2027-09-30",
+          "expires": "2027-10-01T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
         }
@@ -1066,8 +1365,11 @@
       "next": {
         "zh": "投稿意向（摘要注册）截止",
         "en": "Intention-to-submit registration deadline",
+        "type": "abstract_deadline",
+        "first": "2027-02-12",
         "start": "2027-02-12",
         "clock": "15:59",
+        "expires": "2027-02-11T23:59:00-08:00",
         "timezone": "Asia/Shanghai",
         "original": {
           "date": "2027-02-11",
@@ -1141,13 +1443,16 @@
       "year": 2027,
       "home": "https://2027.midl.io/",
       "cfp": "published",
-      "phase": "cfp",
+      "phase": "reviewing",
       "milestones": [
         {
           "zh": "Full论文摘要注册截止",
           "en": "Full paper abstract registration deadline",
+          "type": "abstract_deadline",
+          "first": "2026-12-01",
           "start": "2026-12-01",
           "clock": "19:59",
+          "expires": "2026-11-30T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-11-30",
@@ -1160,8 +1465,11 @@
         {
           "zh": "已注册摘要的Full论文全文截止",
           "en": "Full paper deadline for registered abstracts",
+          "type": "paper_deadline",
+          "first": "2026-12-12",
           "start": "2026-12-12",
           "clock": "19:59",
+          "expires": "2026-12-11T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-12-11",
@@ -1174,8 +1482,11 @@
         {
           "zh": "评审提交截止",
           "en": "Review deadline",
+          "type": "review_due",
+          "first": "2027-01-11",
           "start": "2027-01-11",
           "clock": "19:59",
+          "expires": "2027-01-10T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-01-10",
@@ -1188,26 +1499,35 @@
         {
           "zh": "作者回应窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-01-18",
           "start": "2027-01-18",
           "end": "2027-01-24",
           "timezone": "UTC-12:00",
+          "expires": "2027-01-25T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://2027.midl.io/important-dates"
         },
         {
           "zh": "讨论窗口",
           "en": "Author–reviewer discussion",
+          "type": "discussion",
+          "first": "2027-01-24",
           "start": "2027-01-24",
           "end": "2027-01-31",
           "timezone": "UTC-12:00",
+          "expires": "2027-02-01T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://2027.midl.io/important-dates"
         },
         {
           "zh": "录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-02-13",
           "start": "2027-02-13",
           "clock": "19:59",
+          "expires": "2027-02-12T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-02-12",
@@ -1220,8 +1540,11 @@
         {
           "zh": "终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-03-13",
           "start": "2027-03-13",
           "clock": "19:59",
+          "expires": "2027-03-12T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-03-12",
@@ -1234,20 +1557,26 @@
         {
           "zh": "主会",
           "en": "Main conference",
+          "type": "conference",
+          "first": "2027-07-14",
           "start": "2027-07-14",
           "end": "2027-07-16",
+          "expires": "2027-07-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.midl.io/important-dates"
         }
       ],
       "next": {
-        "zh": "已注册摘要的Full论文全文截止",
-        "en": "Full paper deadline for registered abstracts",
-        "start": "2026-12-12",
+        "zh": "评审提交截止",
+        "en": "Review deadline",
+        "type": "review_due",
+        "first": "2027-01-11",
+        "start": "2027-01-11",
         "clock": "19:59",
+        "expires": "2027-01-10T23:59:00-12:00",
         "timezone": "Asia/Shanghai",
         "original": {
-          "date": "2026-12-11",
+          "date": "2027-01-10",
           "clock": "23:59",
           "timezone": "UTC-12:00"
         },
@@ -1269,43 +1598,61 @@
         {
           "zh": "全文截止（CFP版本）",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-09-23",
           "start": "2026-09-23",
+          "expires": "2026-09-24T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
           "zh": "录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-01-13",
           "start": "2027-01-13",
+          "expires": "2027-01-14T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
           "zh": "终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-01-27",
           "start": "2027-01-27",
+          "expires": "2027-01-28T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
           "zh": "作者注册截止",
           "en": "Author registration deadline",
+          "type": "author_registration",
+          "first": "2027-02-10",
           "start": "2027-02-10",
+          "expires": "2027-02-11T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
           "zh": "论文集开放预览计划开始",
           "en": "Proceedings preview",
+          "type": "proceedings_preview",
+          "first": "2027-04-16",
           "start": "2027-04-16",
+          "expires": "2027-04-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/call-for-papers/"
         },
         {
           "zh": "会议会期",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-05-16",
           "start": "2027-05-16",
           "end": "2027-05-21",
+          "expires": "2027-05-22T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicassp.org/"
         }
@@ -1313,7 +1660,10 @@
       "next": {
         "zh": "录用通知",
         "en": "Acceptance notification",
+        "type": "decision",
+        "first": "2027-01-13",
         "start": "2027-01-13",
+        "expires": "2027-01-14T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://2027.ieeeicassp.org/call-for-papers/"
       },
@@ -1346,8 +1696,11 @@
         {
           "zh": "Regular/Special Session全文截止（6页含参考文献）",
           "en": "Regular / Special Session paper deadline (6 pages including references)",
+          "type": "paper_deadline",
+          "first": "2027-04-01",
           "start": "2027-04-01",
           "clock": "19:59",
+          "expires": "2027-03-31T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-03-31",
@@ -1360,15 +1713,21 @@
         {
           "zh": "评审向作者发布",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-06-25",
           "start": "2027-06-25",
+          "expires": "2027-06-26T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicip.org/important-dates/"
         },
         {
           "zh": "作者回应截止",
           "en": "Author response deadline",
+          "type": "author_response_deadline",
+          "first": "2027-07-08",
           "start": "2027-07-08",
           "clock": "19:59",
+          "expires": "2027-07-07T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-07-07",
@@ -1381,15 +1740,21 @@
         {
           "zh": "Regular论文录用通知",
           "en": "Regular paper acceptance notification",
+          "type": "decision",
+          "first": "2027-08-06",
           "start": "2027-08-06",
+          "expires": "2027-08-07T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicip.org/important-dates/"
         },
         {
           "zh": "Regular论文终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-08-12",
           "start": "2027-08-12",
           "clock": "19:59",
+          "expires": "2027-08-11T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-08-11",
@@ -1402,8 +1767,11 @@
         {
           "zh": "Regular论文作者注册截止",
           "en": "Author registration deadline",
+          "type": "author_registration",
+          "first": "2027-08-26",
           "start": "2027-08-26",
           "clock": "19:59",
+          "expires": "2027-08-25T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2027-08-25",
@@ -1416,8 +1784,11 @@
         {
           "zh": "会议会期",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-11-29",
           "start": "2027-11-29",
           "end": "2027-12-03",
+          "expires": "2027-12-04T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicip.org/"
         }
@@ -1425,8 +1796,11 @@
       "next": {
         "zh": "Regular/Special Session全文截止（6页含参考文献）",
         "en": "Regular / Special Session paper deadline (6 pages including references)",
+        "type": "paper_deadline",
+        "first": "2027-04-01",
         "start": "2027-04-01",
         "clock": "19:59",
+        "expires": "2027-03-31T23:59:00-12:00",
         "timezone": "Asia/Shanghai",
         "original": {
           "date": "2027-03-31",
@@ -1450,8 +1824,11 @@
         {
           "zh": "摘要注册截止",
           "en": "Abstract deadline",
+          "type": "abstract_deadline",
+          "first": "2026-09-30",
           "start": "2026-09-30",
           "clock": "19:59",
+          "expires": "2026-09-29T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-09-29",
@@ -1464,8 +1841,11 @@
         {
           "zh": "全文及补充材料截止",
           "en": "Full paper and supplementary material deadline",
+          "type": "paper_deadline",
+          "first": "2026-10-07",
           "start": "2026-10-07",
           "clock": "19:59",
+          "expires": "2026-10-06T23:59:00-12:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-10-06",
@@ -1478,45 +1858,63 @@
         {
           "zh": "评审窗口",
           "en": "Review period",
+          "type": "review_period",
+          "first": "2026-10-15",
           "start": "2026-10-15",
           "end": "2026-11-05",
+          "expires": "2026-11-06T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         },
         {
           "zh": "作者回应开始（结束日未公布）",
           "en": "Author response opens",
+          "type": "author_response_start",
+          "first": "2026-11-16",
           "start": "2026-11-16",
+          "expires": "2026-11-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         },
         {
           "zh": "评审向作者发布/回应开始",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2026-11-16",
           "start": "2026-11-16",
+          "expires": "2026-11-17T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         },
         {
           "zh": "作者与审稿人讨论",
           "en": "Author–reviewer discussion",
+          "type": "discussion",
+          "first": "2026-11-23",
           "start": "2026-11-23",
           "end": "2026-12-03",
+          "expires": "2026-12-04T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         },
         {
           "zh": "录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-01-20",
           "start": "2027-01-20",
+          "expires": "2027-01-21T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         },
         {
           "zh": "会议会期",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-05-03",
           "start": "2027-05-03",
           "end": "2027-05-06",
+          "expires": "2027-05-07T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
         }
@@ -1524,7 +1922,10 @@
       "next": {
         "zh": "录用通知",
         "en": "Acceptance notification",
+        "type": "decision",
+        "first": "2027-01-20",
         "start": "2027-01-20",
+        "expires": "2027-01-21T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://virtual.aistats.org/Conferences/2027/CallForPapers"
       },
@@ -1535,22 +1936,191 @@
       "id": "UAI",
       "name": "UAI",
       "group": "方法与交叉会议",
-      "year": null,
-      "home": "https://www.auai.org/",
-      "cfp": "not_verified",
-      "phase": "waiting",
-      "milestones": [],
+      "year": 2027,
+      "home": "https://www.auai.org/uai2027/",
+      "cfp": "published",
+      "phase": "cfp",
+      "milestones": [
+        {
+          "zh": "投稿开放",
+          "en": "Submission opens",
+          "type": "submission_open",
+          "first": "2027-01-26",
+          "start": "2027-01-26",
+          "clock": "19:59",
+          "expires": "2027-01-25T23:59:00-12:00",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-01-25",
+            "clock": "23:59",
+            "timezone": "UTC-12:00"
+          },
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/call_for_papers"
+        },
+        {
+          "zh": "全文及补充材料截止",
+          "en": "Full paper and supplementary material deadline",
+          "type": "paper_deadline",
+          "first": "2027-02-27",
+          "start": "2027-02-27",
+          "clock": "19:59",
+          "expires": "2027-02-26T23:59:00-12:00",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-02-26",
+            "clock": "23:59",
+            "timezone": "UTC-12:00"
+          },
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "作者回应与讨论",
+          "en": "Author–reviewer discussion",
+          "type": "discussion",
+          "first": "2027-04-23",
+          "start": "2027-04-23",
+          "end": "2027-05-07",
+          "timezone": "UTC-12:00",
+          "expires": "2027-05-08T00:00:00-12:00",
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "评审意见公布",
+          "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-04-24",
+          "start": "2027-04-24",
+          "clock": "19:59",
+          "expires": "2027-04-23T23:59:00-12:00",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-04-23",
+            "clock": "23:59",
+            "timezone": "UTC-12:00"
+          },
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "录用通知",
+          "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-06-02",
+          "start": "2027-06-02",
+          "clock": "19:59",
+          "expires": "2027-06-01T23:59:00-12:00",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-06-01",
+            "clock": "23:59",
+            "timezone": "UTC-12:00"
+          },
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "终稿截止",
+          "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-07-09",
+          "start": "2027-07-09",
+          "clock": "19:59",
+          "expires": "2027-07-08T23:59:00-12:00",
+          "timezone": "Asia/Shanghai",
+          "original": {
+            "date": "2027-07-08",
+            "clock": "23:59",
+            "timezone": "UTC-12:00"
+          },
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "教程",
+          "en": "Tutorials",
+          "type": "tutorials",
+          "first": "2027-08-16",
+          "start": "2027-08-16",
+          "expires": "2027-08-17T00:00:00+08:00",
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "主会",
+          "en": "Main conference",
+          "type": "conference",
+          "first": "2027-08-17",
+          "start": "2027-08-17",
+          "end": "2027-08-19",
+          "expires": "2027-08-20T00:00:00+08:00",
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        },
+        {
+          "zh": "研讨会",
+          "en": "Workshops",
+          "type": "workshops",
+          "first": "2027-08-20",
+          "start": "2027-08-20",
+          "expires": "2027-08-21T00:00:00+08:00",
+          "confidence": "verified",
+          "url": "https://auai.org/uai2027/important_dates"
+        }
+      ],
+      "next": {
+        "zh": "投稿开放",
+        "en": "Submission opens",
+        "type": "submission_open",
+        "first": "2027-01-26",
+        "start": "2027-01-26",
+        "clock": "19:59",
+        "expires": "2027-01-25T23:59:00-12:00",
+        "timezone": "Asia/Shanghai",
+        "original": {
+          "date": "2027-01-25",
+          "clock": "23:59",
+          "timezone": "UTC-12:00"
+        },
+        "confidence": "verified",
+        "url": "https://auai.org/uai2027/call_for_papers"
+      },
       "reviews": "unverified"
     },
     {
       "id": "BMVC",
       "name": "BMVC",
       "group": "方法与交叉会议",
-      "year": null,
-      "home": "https://www.bmva.org/bmvc",
+      "year": 2027,
+      "home": "https://bmvc2027.bmva.org/dates/",
       "cfp": "not_verified",
       "phase": "waiting",
-      "milestones": [],
+      "milestones": [
+        {
+          "zh": "会议会期",
+          "en": "Conference",
+          "type": "conference",
+          "first": "2027-09-13",
+          "start": "2027-09-13",
+          "end": "2027-09-16",
+          "expires": "2027-09-17T00:00:00+08:00",
+          "confidence": "verified",
+          "url": "https://bmvc2027.bmva.org/dates/"
+        }
+      ],
+      "next": {
+        "zh": "会议会期",
+        "en": "Conference",
+        "type": "conference",
+        "first": "2027-09-13",
+        "start": "2027-09-13",
+        "end": "2027-09-16",
+        "expires": "2027-09-17T00:00:00+08:00",
+        "confidence": "verified",
+        "url": "https://bmvc2027.bmva.org/dates/"
+      },
       "reviews": "unverified"
     },
     {
@@ -1565,44 +2135,62 @@
         {
           "zh": "Regular/Special Session全文截止",
           "en": "Regular / Special Session paper deadline",
-          "start": "2026-12-30",
+          "type": "paper_deadline",
+          "first": "2027-01-10",
+          "start": "2027-01-10",
+          "expires": "2027-01-11T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/about/important-dates"
         },
         {
           "zh": "作者回应窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-02-26",
           "start": "2027-02-26",
           "end": "2027-03-04",
+          "expires": "2027-03-05T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/about/important-dates"
         },
         {
           "zh": "Regular录用通知",
           "en": "Regular paper acceptance notification",
+          "type": "decision",
+          "first": "2027-03-24",
           "start": "2027-03-24",
+          "expires": "2027-03-25T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/about/important-dates"
         },
         {
           "zh": "Regular作者注册截止",
           "en": "Author registration deadline",
+          "type": "author_registration",
+          "first": "2027-05-10",
           "start": "2027-05-10",
+          "expires": "2027-05-11T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/about/important-dates"
         },
         {
           "zh": "Regular终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-05-10",
           "start": "2027-05-10",
+          "expires": "2027-05-11T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/about/important-dates"
         },
         {
           "zh": "会议会期",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-07-13",
           "start": "2027-07-13",
           "end": "2027-07-17",
+          "expires": "2027-07-18T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://2027.ieeeicme.org/authors/call-for-papers"
         }
@@ -1610,7 +2198,10 @@
       "next": {
         "zh": "Regular/Special Session全文截止",
         "en": "Regular / Special Session paper deadline",
-        "start": "2026-12-30",
+        "type": "paper_deadline",
+        "first": "2027-01-10",
+        "start": "2027-01-10",
+        "expires": "2027-01-11T00:00:00+08:00",
         "confidence": "verified",
         "url": "https://2027.ieeeicme.org/about/important-dates"
       },
@@ -1623,13 +2214,16 @@
       "year": 2026,
       "home": "https://accv2026.org/",
       "cfp": "published",
-      "phase": "preconference",
+      "phase": "held",
       "milestones": [
         {
           "zh": "论文注册截止",
           "en": "Paper registration deadline",
+          "type": "registration_deadline",
+          "first": "2026-07-04",
           "start": "2026-07-04",
           "clock": "07:59",
+          "expires": "2026-07-03T23:59:00+00:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-03",
@@ -1642,8 +2236,11 @@
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2026-07-06",
           "start": "2026-07-06",
           "clock": "07:59",
+          "expires": "2026-07-05T23:59:00+00:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-05",
@@ -1656,8 +2253,11 @@
         {
           "zh": "补充材料截止",
           "en": "Supplementary material deadline",
+          "type": "supplement_deadline",
+          "first": "2026-07-09",
           "start": "2026-07-09",
           "clock": "07:59",
+          "expires": "2026-07-08T23:59:00+00:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-07-08",
@@ -1670,30 +2270,42 @@
         {
           "zh": "作者回应窗口",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2026-08-26",
           "start": "2026-08-26",
           "end": "2026-09-02",
+          "expires": "2026-09-03T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://accv2026.org/"
         },
         {
           "zh": "评审向作者发布",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2026-08-26",
           "start": "2026-08-26",
+          "expires": "2026-08-27T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://accv2026.org/"
         },
         {
           "zh": "录用通知",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2026-09-20",
           "start": "2026-09-20",
+          "expires": "2026-09-21T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://accv2026.org/"
         },
         {
           "zh": "终稿截止",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2026-10-05",
           "start": "2026-10-05",
           "clock": "07:59",
+          "expires": "2026-10-04T23:59:00+00:00",
           "timezone": "Asia/Shanghai",
           "original": {
             "date": "2026-10-04",
@@ -1706,28 +2318,26 @@
         {
           "zh": "教程及研讨会",
           "en": "Workshops",
+          "type": "workshops",
+          "first": "2026-12-14",
           "start": "2026-12-14",
           "end": "2026-12-15",
+          "expires": "2026-12-16T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://accv2026.org/"
         },
         {
           "zh": "主会会期",
           "en": "Main conference",
+          "type": "conference",
+          "first": "2026-12-16",
           "start": "2026-12-16",
           "end": "2026-12-18",
+          "expires": "2026-12-19T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://accv2026.org/"
         }
       ],
-      "next": {
-        "zh": "教程及研讨会",
-        "en": "Workshops",
-        "start": "2026-12-14",
-        "end": "2026-12-15",
-        "confidence": "verified",
-        "url": "https://accv2026.org/"
-      },
       "portal": "https://openreview.net/group?id=afcv.org/ACCV/2026/Conference",
       "reviews": "unverified"
     },
@@ -1743,67 +2353,94 @@
         {
           "zh": "论文注册截止（官网暂定）",
           "en": "Paper registration deadline",
+          "type": "registration_deadline",
+          "first": "2027-03-01",
           "start": "2027-03-01",
           "timezone": "UTC-12:00",
+          "expires": "2027-03-02T00:00:00-12:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "全文截止（官网暂定）",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2027-03-08",
           "start": "2027-03-08",
           "timezone": "UTC-12:00",
+          "expires": "2027-03-09T00:00:00-12:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "评审向作者发布（官网暂定）",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-05-10",
           "start": "2027-05-10",
+          "expires": "2027-05-11T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "作者回应截止（官网暂定）",
           "en": "Author response deadline",
+          "type": "author_response_deadline",
+          "first": "2027-05-17",
           "start": "2027-05-17",
+          "expires": "2027-05-18T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "作者通知（官网暂定）",
           "en": "Acceptance notification",
+          "type": "decision",
+          "first": "2027-06-14",
           "start": "2027-06-14",
+          "expires": "2027-06-15T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "终稿截止（官网暂定）",
           "en": "Camera-ready deadline",
+          "type": "camera_ready",
+          "first": "2027-06-28",
           "start": "2027-06-28",
+          "expires": "2027-06-29T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "线上会场开放（官网暂定）",
           "en": "Online programme opens",
+          "type": "programme_open",
+          "first": "2027-09-27",
           "start": "2027-09-27",
+          "expires": "2027-09-28T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/web/dates"
         },
         {
           "zh": "线上会议第一段（官网暂定）",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-10-04",
           "start": "2027-10-04",
           "end": "2027-10-06",
+          "expires": "2027-10-07T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/"
         },
         {
           "zh": "线上会议第二段（官网暂定）",
           "en": "Conference session",
+          "type": "conference_session",
+          "first": "2027-10-14",
           "start": "2027-10-14",
           "end": "2027-10-15",
+          "expires": "2027-10-16T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://www.icpr2027.com/"
         }
@@ -1833,45 +2470,63 @@
         {
           "zh": "全文截止",
           "en": "Full paper deadline",
+          "type": "paper_deadline",
+          "first": "2027-01-29",
           "start": "2027-01-29",
           "timezone": "UTC-12:00",
+          "expires": "2027-01-30T00:00:00-12:00",
           "confidence": "verified",
           "url": "https://learningtheory.org/colt2027/cfp.html"
         },
         {
           "zh": "作者回应窗口（官网预计，不作提醒）",
           "en": "Author response window",
+          "type": "author_response",
+          "first": "2027-03-29",
           "start": "2027-03-29",
           "end": "2027-04-02",
+          "expires": "2027-04-03T00:00:00+08:00",
           "confidence": "tentative",
           "url": "https://learningtheory.org/colt2027/cfp.html"
         },
         {
           "zh": "初始评审发布（预计）",
           "en": "Reviews released to authors",
+          "type": "reviews_release",
+          "first": "2027-03-29",
           "start": "2027-03-29",
+          "expires": "2027-03-30T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://learningtheory.org/colt2027/"
         },
         {
           "zh": "初次作者回应截止",
           "en": "Author response deadline",
+          "type": "author_response_deadline",
+          "first": "2027-04-02",
           "start": "2027-04-02",
+          "expires": "2027-04-03T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://learningtheory.org/colt2027/"
         },
         {
           "zh": "作者通知最晚日期",
           "en": "Latest author notification date",
+          "type": "decision",
+          "first": "2027-05-03",
           "start": "2027-05-03",
+          "expires": "2027-05-04T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://learningtheory.org/colt2027/cfp.html"
         },
         {
           "zh": "会议会期",
           "en": "Conference",
+          "type": "conference",
+          "first": "2027-06-28",
           "start": "2027-06-28",
           "end": "2027-07-02",
+          "expires": "2027-07-03T00:00:00+08:00",
           "confidence": "verified",
           "url": "https://learningtheory.org/colt2027/"
         }
@@ -1879,8 +2534,11 @@
       "next": {
         "zh": "全文截止",
         "en": "Full paper deadline",
+        "type": "paper_deadline",
+        "first": "2027-01-29",
         "start": "2027-01-29",
         "timezone": "UTC-12:00",
+        "expires": "2027-01-30T00:00:00-12:00",
         "confidence": "verified",
         "url": "https://learningtheory.org/colt2027/cfp.html"
       },

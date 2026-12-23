@@ -73,3 +73,98 @@ for (const [protocol, modelA, voltage, forwardError, inverseError] of denseRefer
     assert.deepEqual(forward.cases.B.reconstruction, inverse.cases.B.reconstruction);
   });
 }
+
+const comparison = { experiment: 'algorithms', protocol: 'adjacent', baseZ: 0.005, x: 0.035, y: 0.0225 };
+const rms = array => Math.hypot(...array) / Math.sqrt(array.length);
+
+test('the algorithm comparison uses the original CEM inverse at zero noise and default λ', () => {
+  const { cases: { A, B }, measurement } = solveComparison({ ...comparison, noisePercent: 0, methodB: 'tikhonov' });
+  const reference = solveComparison({ ...comparison, experiment: 'models', mode: 'inverse', modelA: 'cem', modelB: 'cem' });
+  assert.equal(measurement.noiseRmsMv, 0);
+  assert.deepEqual(A.voltageMv, reference.cases.A.voltageMv);
+  assert.deepEqual(A.reconstruction, reference.cases.A.reconstruction);
+  assert.deepEqual(B.reconstruction, A.reconstruction);
+  close(A.fitResidualMv, A.cleanResidualMv, 'zero noise');
+});
+
+test('the same seed and protocol reproduce one shared observation with the requested noise RMS', () => {
+  const settings = { ...comparison, seed: 12345, noisePercent: 2, protocol: 'opposite' };
+  const { cases: { A, B }, measurement } = solveComparison(settings);
+  const { cleanMv, noiseMv, noiseRmsMv } = measurement;
+  assert.deepEqual(A.voltageMv, B.voltageMv);
+  assert.deepEqual(A.currentDensityApm2, B.currentDensityApm2);
+  const clean = cleanMv.flat();
+  const noise = noiseMv.flat();
+  close(rms(noise), 0.02 * rms(clean), 'noise ratio');
+  close(rms(noise), noiseRmsMv, 'noise RMS');
+  const measured = A.voltageMv.flat();
+  measured.forEach((v, i) => close(v, clean[i] + noise[i], 'observation'));
+  for (const frame of [A, B]) {
+    const predicted = frame.fittedMv.flat();
+    close(frame.cleanResidualMv, rms(predicted.map((v, i) => v - clean[i])), 'clean residual');
+    close(frame.fitResidualMv, rms(predicted.map((v, i) => v - measured[i])), 'fit residual');
+  }
+  const swapped = solveComparison({ ...settings, methodA: 'noser', methodB: 'tikhonov' });
+  assert.deepEqual(swapped.measurement.noiseMv, noiseMv);
+  assert.notDeepEqual(A.reconstruction, B.reconstruction);
+  assert.deepEqual(swapped.cases.A.reconstruction, B.reconstruction);
+  assert.deepEqual(swapped.cases.B.reconstruction, A.reconstruction);
+  const tuned = solveComparison({ ...settings, lambdaA: 0.3 });
+  assert.notDeepEqual(tuned.cases.A.reconstruction, A.reconstruction);
+  assert.deepEqual(tuned.cases.B.reconstruction, B.reconstruction);
+  const resampled = solveComparison({ ...settings, seed: 12346 });
+  assert.deepEqual(resampled.measurement.cleanMv, cleanMv);
+  assert.notDeepEqual(resampled.measurement.noiseMv, noiseMv);
+});
+
+// Replay from the public export in observation space, without using the
+// solver's Gram matrix, factorization or gradient implementation.
+test('exported coefficients satisfy both regularized normal equations and Landweber updates', () => {
+  const settings = { ...comparison, protocol: 'skip4', lambdaA: 0.02, lambdaB: 0.085 };
+  const { cases, measurement, verification } = JSON.parse(JSON.stringify(solveComparison(settings)));
+  const J = measurement.jacobianVPerSm;
+  const columns = J[0].map((_, j) => J.map(row => row[j]));
+  assert.equal(columns.length, 37);
+  const baseline = measurement.baselineMv.flat();
+  const r = cases.A.voltageMv.flat().map((v, i) => (v - baseline[i]) / 1000);
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+  const gradient = c => {
+    const residual = J.map((row, i) => r[i] - dot(row, c));
+    return columns.map(column => dot(column, residual));
+  };
+  const norms = columns.map(column => Math.hypot(...column));
+  const mean = norms.reduce((a, b) => a + b, 0) / norms.length;
+  for (const [side, { algorithm }] of Object.entries(cases)) {
+    const g = gradient(algorithm.coefficients);
+    const penalty = verification.spectralScale * settings['lambda' + side] ** 2;
+    g.forEach((v, i) => close(v, penalty * (side === 'A' ? 1 : norms[i] / mean) * algorithm.coefficients[i], 'stationarity'));
+  }
+  const iteration = solveComparison({ ...settings, methodA: 'landweber', methodB: 'landweber', iterationsA: 1, iterationsB: 25 });
+  const step = 1 / Math.max(...columns.map(a => columns.reduce((sum, b) => sum + Math.abs(dot(a, b)), 0)));
+  close(step, iteration.cases.A.algorithm.step, 'step');
+  let coefficients = columns.map(() => 0);
+  for (let k = 1; k <= 25; k++) {
+    coefficients = gradient(coefficients).map((v, i) => coefficients[i] + step * v);
+    if (k !== 1 && k !== 25) continue;
+    const frame = iteration.cases[k === 1 ? 'A' : 'B'];
+    coefficients.forEach((v, i) => close(frame.algorithm.coefficients[i], v, 'iteration ' + k));
+  }
+  assert.notDeepEqual(iteration.cases.A.reconstruction, iteration.cases.B.reconstruction);
+});
+
+test('the linked 4% noise example separates fitting error from reconstruction error', () => {
+  const { cases: { A, B } } = solveComparison({
+    ...comparison, methodA: 'tikhonov', methodB: 'tikhonov', lambdaA: 0.003, lambdaB: 0.02, noisePercent: 4, seed: 42,
+  });
+  assert.ok(A.fitResidualMv < B.fitResidualMv);
+  assert.ok(A.cleanResidualMv > B.cleanResidualMv);
+  assert.ok(A.relativeErrorPercent > B.relativeErrorPercent);
+});
+
+test('reject invalid reconstruction, noise and early stopping settings', () => {
+  for (const invalid of [
+    { methodA: 'unknown' }, { lambdaA: 0 }, { lambdaB: 1.01 },
+    { noisePercent: NaN }, { noisePercent: 6 }, { seed: 0 }, { seed: 1.5 },
+    { methodB: 'landweber', iterationsB: 5001 }, { methodA: 'landweber', iterationsA: 2.3 },
+  ]) assert.throws(() => solveComparison({ ...comparison, ...invalid }), RangeError);
+});

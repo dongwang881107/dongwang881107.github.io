@@ -1,0 +1,30 @@
+experiments:
+  - slug: contact-impedance-drift
+    title: {zh-CN: 接触漂移与伪影, en: Contact drift and artifacts}
+    kind: {zh-CN: 四种网格仿真, en: Four simulated meshes}
+    code: reproduce.mjs
+    result: contact-drift-results.json
+  - slug: kit4-ring-phantom
+    title: {zh-CN: 环形模体的方向匹配, en: Ring phantom orientation}
+    kind: {zh-CN: KIT4 公开水槽数据, en: Public KIT4 tank data}
+    code: match_ring_orientation.py
+    result: ring-orientation-matches.csv
+  - slug: ktc2023-held-out-protocol-rank
+    title: {zh-CN: 留出电压的独立性, en: Independence of held-out voltages}
+    kind: {zh-CN: KTC2023 空槽测量, en: KTC2023 empty tank}
+    code: protocol-check.py
+    result: empty-tank-residuals.csv
+  - slug: weak-target-and-global-scores
+    title: {zh-CN: 弱目标与全图评分, en: Weak targets and global scores}
+    kind: {zh-CN: 合成图像对照, en: Synthetic images}
+    code: reproduce.py
+    result: target-metrics.csv
+topics:
+  - id: eit_observation
+    label: {zh-CN: EIT 与观测, en: EIT and observations}
+  - id: incomplete_inverse
+    label: {zh-CN: 不完整观测下的反问题, en: Inverse problems with incomplete data}
+  - id: diffusion_inverse
+    label: {zh-CN: 扩散模型与反问题, en: Diffusion models for inverse problems}
+  - id: selfsup_imaging
+    label: {zh-CN: 自监督成像, en: Self-supervised imaging}

@@ -1,0 +1,5 @@
+<li data-type="{{ include.type }}"{% if include.expires %} data-expires="{{ include.expires | escape }}"{% endif %} data-tags="{{ include.tags | strip_html | normalize_whitespace | escape }}"{% if include.key %} data-key="{{ include.key | replace_first: '/en/', '/' | remove_first: '/' | escape }}"{% endif %}>
+  <div class="result-meta">{% for type_id in types %}{% if type_id == include.type %}{{ names[forloop.index0] }}{% endif %}{% endfor %}{% if include.meta and include.meta != empty %} · {{ include.meta | escape }}{% endif %}</div>
+  <a href="{{ include.url | escape }}">{{ include.title | strip_html | escape_once }}</a>
+  {% if include.detail and include.detail != empty %}<p>{{ include.detail | strip_html | escape }}</p>{% endif %}
+</li>

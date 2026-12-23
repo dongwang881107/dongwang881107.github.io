@@ -52,7 +52,10 @@ layout: default
 <div class="home-columns">
   <div>
     <section aria-labelledby="research-heading">
-      <h2 id="research-heading">{{ copy.research_heading | escape }}</h2>
+      <div class="section-heading">
+        <h2 id="research-heading">{{ copy.research_heading | escape }}</h2>
+        <a href="{{ locale_prefix | append: '/research/' | relative_url }}">{% if page.lang == 'en' %}Open resources{% else %}开放资源{% endif %} →</a>
+      </div>
       <ul class="research-list">
         {% for direction in copy.research %}
           <li>

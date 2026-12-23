@@ -1,0 +1,64 @@
+# The order of notes is the suggested reading order. Use EIT slugs and quoted publication dates.
+- id: sampling
+  title: { zh-CN: 采样与可辨识性, en: Sampling and identifiability }
+  question:
+    zh-CN: 增加电压读数，能给反演增加多少独立信息？
+    en: How much independent information does an extra voltage reading provide?
+  notes:
+    - finite-electrode-identifiability
+    - voltage-completion-and-independent-data
+    - ktc2023-held-out-protocol-rank
+    - multifrequency-material-separation
+  issues: ['2026-11-30', '2026-12-23']
+  bridge:
+    zh-CN: 对照 3D EIT 的双分支融合与电子断层成像的缺楔实验，区分重复利用电压和增加观测角度。
+    en: Compare reusing the same voltages in 3D EIT with changing the range of viewing angles in electron tomography.
+  experiment: /group/research/eit-lab/?experiment=models&protocol=opposite#experiment-settings
+  action: { zh-CN: 从相对激励开始，切换协议并比较电压, en: Start with opposite drives and compare voltage patterns }
+- id: electrodes
+  title: { zh-CN: 电极与模型误差, en: Electrodes and model error }
+  question:
+    zh-CN: 图像边缘出现异常，是目标移动，还是电极接触改变了？
+    en: Did a target move, or did the electrode contact change?
+  notes:
+    - contact-impedance-drift
+    - electrode-motion-and-conductivity
+    - mesh-refinement-and-reconstruction
+  issues: ['2026-12-21', '2026-12-05']
+  bridge:
+    zh-CN: 排查电极接触之后，再看狭缝附近的正演误差和相邻目标的分辨极限。
+    en: After checking electrode contact, examine forward errors in narrow gaps and the resolution of neighboring targets.
+  experiment: /group/research/eit-lab/?experiment=drift#experiment-settings
+  action: { zh-CN: 改变单个电极的接触阻抗，观察伪影, en: Vary contact impedance at one electrode and inspect the artifact }
+- id: validation
+  title: { zh-CN: 重建与验证, en: Reconstruction and validation }
+  question:
+    zh-CN: 电压拟合得很好，如何确认图像中保留了目标的细节？
+    en: If the voltages fit well, what evidence supports the reconstructed detail?
+  notes:
+    - weak-target-and-global-scores
+    - kit4-ring-phantom
+    - held-out-voltage-and-wrong-priors
+    - conductivity-interval-calibration
+    - learning-across-geometries-and-devices
+  issues: ['2026-11-20', '2026-11-21']
+  bridge:
+    zh-CN: 比较 CT 的正则化选参与 MRI 的像素区间校准，看看两种方法各自能保证什么。
+    en: Compare what regularization in CT and calibrated pixel intervals in MRI can each tell us about a reconstruction.
+  experiment: /group/research/eit-lab/?experiment=algorithms#experiment-settings
+  action: { zh-CN: 用同一组电压比较反演算法, en: Compare inverse methods on the same voltages }
+- id: dynamics
+  title: { zh-CN: 动态定位与触觉, en: Localization and touch }
+  question:
+    zh-CN: 从一次触碰到一段轨迹，位置、力度和时序分别能验证什么？
+    en: What can we verify about position, force and timing as a touch moves?
+  notes:
+    - event-triggered-localization
+    - touch-location-and-force
+    - touch-tracking-and-skipped-frames
+  issues: ['2026-11-25', '2026-12-14']
+  bridge:
+    zh-CN: 触觉成像需要校准力度、跟踪位置。肺部 EIT 的潮气量校准和视频去噪的跨帧检验提供了两种对照。
+    en: Compare force calibration with tidal-volume calibration in lung EIT, and tracking stability with frame-to-frame consistency in video denoising.
+  experiment: /group/research/eit-lab/?experiment=models#experiment-settings
+  action: { zh-CN: 移动圆形目标，检查单帧定位偏差, en: Move the disk and inspect single-frame localization }

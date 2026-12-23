@@ -15,6 +15,7 @@
         <select name="experiment">
           <option value="models">{{ lab.experiments.models | escape }}</option>
           <option value="drift">{{ lab.experiments.drift | escape }}</option>
+          <option value="algorithms">{{ lab.experiments.algorithms | escape }}</option>
         </select>
       </label>
       <label class="eit-live-field" data-live-models><span>{{ lab.mode | escape }}</span>
@@ -22,6 +23,9 @@
           <option value="forward">{{ lab.comparisons.forward | escape }}</option>
           <option value="inverse">{{ lab.comparisons.inverse | escape }}</option>
         </select>
+      </label>
+      <label class="eit-live-field" data-live-algorithms hidden><span>{{ lab.noisePercent | escape }}</span>
+        <input name="noisePercent" type="number" inputmode="decimal" min="0" max="5" step="any" value="0.5" required>
       </label>
       <label class="eit-live-field"><span>{{ lab.protocol | escape }}</span>
         <select name="protocol">
@@ -40,6 +44,7 @@
     <p class="eit-live-note">
       <span data-live-note>{{ lab.messages.forward | escape }}</span>
       <a data-drift-study hidden href="{{ '/knowledge/eit/contact-impedance-drift/' | prepend: prefix | relative_url }}#mesh-results">{{ lab.study | escape }}</a>
+      <a data-noise-example hidden href="{{ '/group/research/eit-lab/' | prepend: prefix | relative_url }}?experiment=algorithms&amp;methodA=tikhonov&amp;methodB=tikhonov&amp;lambdaA=0.003&amp;lambdaB=0.02&amp;noisePercent=4&amp;seed=42#experiment-settings">{{ lab.noiseExample | escape }}</a>
     </p>
     <div class="eit-live-fields">
       <label class="eit-live-field" data-live-models><span>{{ lab.modelA | escape }}</span>
@@ -63,6 +68,9 @@
       <label class="eit-live-field"><span>{{ lab.baseZ | escape }}</span>
         <input name="baseZ" type="number" inputmode="decimal" min="0.0005" max="0.05" step="any" value="0.005" required>
       </label>
+      <label class="eit-live-field" data-live-algorithms hidden><span>{{ lab.seed | escape }}</span>
+        <input name="seed" type="number" inputmode="numeric" min="1" max="999999" step="1" value="42" required>
+      </label>
       <label class="eit-live-field" data-live-drift hidden><span>{{ lab.electrode | escape }}</span>
         <select name="electrode">
           {% for number in (1..16) %}<option value="{{ number }}"{% if number == 4 %} selected{% endif %}>E{{ number }}</option>{% endfor %}
@@ -71,6 +79,24 @@
       <label class="eit-live-field" data-live-drift hidden><span>{{ lab.driftZ | escape }}</span>
         <input name="driftZ" type="number" inputmode="decimal" min="0.0005" max="0.05" step="any" value="0.02" required>
       </label>
+    </div>
+    <div class="eit-live-fields" data-algorithm-row hidden>
+      {% assign sides = 'A,B' | split: ',' %}
+      {% for side in sides %}
+        <label class="eit-live-field" data-live-algorithms><span>{{ side }} {{ lab.method | escape }}</span>
+          <select name="method{{ side }}">
+            <option value="tikhonov">Tikhonov</option>
+            <option value="noser"{% if side == 'B' %} selected{% endif %}>NOSER</option>
+            <option value="landweber">Landweber</option>
+          </select>
+        </label>
+        <label class="eit-live-field" data-live-algorithms data-lambda="{{ side }}"><span>{{ side }} {{ lab.lambda | escape }}</span>
+          <input name="lambda{{ side }}" type="number" inputmode="decimal" min="0.001" max="1" step="any" value="0.04" required>
+        </label>
+        <label class="eit-live-field" data-live-algorithms data-iterations="{{ side }}" hidden><span>{{ side }} {{ lab.iterations | escape }}</span>
+          <input name="iterations{{ side }}" type="number" inputmode="numeric" min="1" max="5000" step="1" value="100" required>
+        </label>
+      {% endfor %}
     </div>
     <div class="eit-live-target">
       <h3>{{ lab.target | escape }}</h3>
@@ -101,4 +127,4 @@
   {% include eit-live-method.html %}
   <script type="application/json" data-live-text>{{ lab.messages | jsonify }}</script>
 </div>
-<script type="module" src="{{ '/assets/eit-lab/live.js' | relative_url }}?v=mesh-1"></script>
+<script type="module" src="{{ '/assets/eit-lab/live.js' | relative_url }}?v=algorithms-1"></script>

@@ -8,6 +8,24 @@
   const normalize = text => text.normalize('NFKC').toLowerCase();
   const records = [...document.querySelectorAll('.paper-type .cv-citation')].map(row => {
     const links = [...row.querySelectorAll('.cv-citation-links a')].map(link => link.getAttribute('href'));
+    const citation = row.querySelector('[lang="en"]').textContent.replaceAll('*', '').trim();
+    const source = links.find(link => link.startsWith('https://doi.org/')) || links[0];
+    const reference = [citation, source].filter(Boolean).join(' ');
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copy-citation';
+    const label = english ? 'Copy citation' : '复制引用';
+    copy.textContent = label;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(reference);
+        copy.textContent = english ? 'Copied' : '已复制';
+        setTimeout(() => { copy.textContent = label; }, 2000);
+      } catch {
+        window.prompt(english ? 'Copy citation' : '请复制以下引文', reference);
+      }
+    });
+    (row.querySelector('.cv-citation-links') || row).append(copy);
     return {
       row,
       citation: normalize(row.querySelector('[lang="en"]').textContent),

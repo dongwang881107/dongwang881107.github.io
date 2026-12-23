@@ -10,6 +10,12 @@ zh-CN:
   archives: 历年论文集
   profiles: 会议画像
   calendar: 近期节点
+  calendar_snapshot: 源数据
+  calendar_checked: 近期节点复核
+  calendar_download: 下载全部日程（.ics）
+  calendar_single: 加入日历
+  calendar_note: 仅导出区间内尚未结束的已核实节点。仅有日期的节点作为全天事项导出。投稿前请再核对官网。
+  calendar_expired: 本期日程已结束，请查阅下方各会议官网了解新安排。
   directory: 各会议的完整日程
   next: 下一届待官宣
   directory_note: 展开会议可查看已记录的投稿、评审与会期节点。注明时刻的日期已换算为北京时间，其余保留来源日期。
@@ -28,7 +34,7 @@ zh-CN:
     reviewing: 投稿截止后
     discussion: 回应或评审期
     cfp: 已发布征稿
-    waiting: 等待公告
+    waiting: 征稿待核实
   closed: 已过会期
   announcement: 征稿公告已发布
   no_cfp: 征稿公告待核实
@@ -74,6 +80,12 @@ en:
   archives: Proceedings
   profiles: Venue profiles
   calendar: Upcoming milestones
+  calendar_snapshot: Source snapshot
+  calendar_checked: Milestones reviewed
+  calendar_download: Download all dates (.ics)
+  calendar_single: Add to calendar
+  calendar_note: Excludes past and tentative dates. Date-only entries are all-day events. Check the official site before submitting.
+  calendar_expired: This calendar window has ended. See the official conference sites below for newer dates.
   directory: Schedules by conference
   next: Next edition unannounced
   directory_note: Expand a meeting for its submission, review and conference dates. Exact times use Beijing time. Date-only entries retain the source calendar date.
@@ -92,7 +104,7 @@ en:
     reviewing: After submission deadline
     discussion: Response or review period
     cfp: Call published
-    waiting: Awaiting announcement
+    waiting: Call unconfirmed
   closed: Meeting ended
   announcement: Call for papers published
   no_cfp: Call for papers unconfirmed

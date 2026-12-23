@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign entries = site.pages | concat: site.documents %}
+{% for entry in entries %}
+  {% assign end = entry.url | slice: -1 %}
+  {% if end == '/' and entry.title and entry.sample != true and entry.section != 'search' %}
+    <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc>{% if entry.updated %}<lastmod>{{ entry.updated | date: '%Y-%m-%d' }}</lastmod>{% elsif entry.collection == 'literature' or entry.collection == 'group_updates' %}<lastmod>{{ entry.date | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+  {% endif %}
+{% endfor %}
+</urlset>

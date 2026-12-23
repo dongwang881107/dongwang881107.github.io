@@ -1,32 +1,82 @@
-{% include section-heading.html %}
+{% include reading-header.html %}
 {% assign copy = site.data.archive_labels[page.lang].literature %}
-
 {% assign issues = site.literature | where: 'lang', page.lang | sort: 'date' | reverse %}
 {% assign highlights = issues | where_exp: 'issue', 'issue.paper != nil' | where_exp: 'issue', 'issue.sample != true' %}
+{% assign en_reading = false %}
+{% if page.lang == 'en' %}{% assign en_reading = true %}{% endif %}
+
+<div class="reading-index" data-highlights>
 {% if highlights.size > 0 %}
-  {% assign latest = highlights | first %}
-  <section aria-labelledby="literature-archive-title">
-    <h2 id="literature-archive-title">{{ copy.latest | escape }}</h2>
-    <div class="archive-list">
-      {% include issue-summary.html issue=latest %}
+  <form class="reading-filters" role="search" hidden
+    aria-label="{% if en_reading %}Find a paper analysis{% else %}检索文献热点{% endif %}">
+    <div class="reading-search">
+      <input type="search" name="q" autocomplete="off"
+        aria-label="{% if en_reading %}Search highlights{% else %}搜索文献热点{% endif %}"
+        placeholder="{% if en_reading %}Title, author, keyword, venue or DOI{% else %}中英文题名、作者、关键词、来源或 DOI{% endif %}">
+      <button type="button" data-expand aria-controls="reading-fields" aria-expanded="false">{% if en_reading %}Filters{% else %}筛选{% endif %}</button>
+      <button type="reset">{% if en_reading %}Reset{% else %}重置{% endif %}</button>
     </div>
-  </section>
-  {% if highlights.size > 1 %}
-    <section aria-labelledby="literature-past-title">
-      <h2 id="literature-past-title">{{ copy.archive | escape }}</h2>
+    <div id="reading-fields" class="reading-fields">
+      {% for facet in site.data.reading_topics %}
+        <label>{{ facet.title[page.lang] | escape }}
+          <select name="{{ facet.id | escape }}">
+            <option value="">{% if en_reading %}All{% else %}全部{% endif %}</option>
+            {% for choice in facet.options %}
+              <option value="{{ choice.id | escape }}">{{ choice.title[page.lang] | escape }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endfor %}
+      <label>{% if en_reading %}Issue month{% else %}解析年月{% endif %}
+        <select name="month">
+          <option value="">{% if en_reading %}All{% else %}全部{% endif %}</option>
+          {% assign previous_month = '' %}
+          {% for issue in highlights %}
+            {% assign month = issue.date | date: '%Y-%m' %}
+            {% if month != previous_month %}
+              <option value="{{ month }}">{{ month }}</option>
+              {% assign previous_month = month %}
+            {% endif %}
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="reading-status">
+      <output role="status" aria-live="polite"></output>
+      <small>{% if en_reading %}Source labels follow the published notes.{% else %}来源分级沿用各期原有标注。{% endif %}</small>
+    </div>
+  </form>
+  <script type="application/json" data-facets>{{ site.data.reading_topics | jsonify }}</script>
+  <div id="reading-results" tabindex="-1">
+    <section aria-labelledby="literature-archive-title">
+      <h2 id="literature-archive-title">{{ copy.latest | escape }}</h2>
       <div class="archive-list">
-        {% for issue in highlights offset:1 %}
-          {% include issue-summary.html issue=issue %}
-        {% endfor %}
+        {% assign latest = highlights | first %}
+        {% include issue-summary.html issue=latest %}
       </div>
     </section>
-  {% endif %}
+    {% if highlights.size > 1 %}
+      <section aria-labelledby="literature-past-title">
+        <h2 id="literature-past-title">{{ copy.archive | escape }}</h2>
+        <div class="archive-list">
+          {% for issue in highlights offset:1 %}
+            {% include issue-summary.html issue=issue %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+  <nav class="reading-pager" aria-label="{% if en_reading %}Highlight pages{% else %}文献热点分页{% endif %}" hidden>
+    <button type="button" data-step="-1">{% if en_reading %}Previous{% else %}上一页{% endif %}</button>
+    <span></span>
+    <button type="button" data-step="1">{% if en_reading %}Next{% else %}下一页{% endif %}</button>
+  </nav>
 {% else %}
   <p class="muted">{{ copy.empty | escape }}</p>
 {% endif %}
 
 {% if issues.size > highlights.size %}
-  <details class="archive-list">
+  <details class="archive-list" data-early>
     <summary>{{ copy.legacy | escape }}</summary>
     {% for issue in issues %}
       {% if issue.paper == nil or issue.sample == true %}
@@ -35,3 +85,5 @@
     {% endfor %}
   </details>
 {% endif %}
+</div>
+<script defer src="{{ '/assets/reading-index.js' | relative_url }}"></script>

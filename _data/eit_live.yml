@@ -16,8 +16,14 @@ zh-CN:
   mesh: 有限元网格（三角单元）
   current: 激励电流（mA）
   study: 对照专题中的四组结果
+  noiseExample: 载入 4% 噪声示例，观察为何电压拟合更好，图像误差反而更大
   modelA: A 组边界模型
   modelB: B 组边界模型
+  method: 组反演算法
+  lambda: 组正则化 λ（0.001–1）
+  iterations: 组迭代次数（1–5000）
+  noisePercent: 电压噪声（0–5%）
+  seed: 噪声种子（1–999999）
   baseZ: CEM 基准接触阻抗（Ω·m²）
   electrode: 接触改变的电极
   driftZ: B 组该电极的接触阻抗（Ω·m²）
@@ -33,6 +39,7 @@ zh-CN:
   experiments:
     models: 比较边界模型
     drift: 接触漂移会产生假目标吗？
+    algorithms: 比较反演算法与噪声影响
   comparisons:
     forward: 改变生成电压的模型
     inverse: 固定电压，改变反演模型
@@ -48,12 +55,14 @@ zh-CN:
     forward: A、B 分别生成仿真电压，再用同一个 CEM 反演。其他参数共用。
     inverse: 两组使用同一批 CEM 仿真电压，各自按所选边界模型反演。
     drift: 模体保持不变。A 组接触保持稳定，B 组可调节一个电极的接触阻抗。两组均与同一参考帧做差分。
+    algorithms: A、B 共用同一组 CEM 电压与噪声。试着固定算法，只改变一组的 λ 或迭代次数，对照电压残差和电导率误差。噪声百分比以无噪声电压的均方根为基准，更换种子可重新采样。
     start: 正在计算正演与重建…
     update: 正在重新计算。图表暂显示上一次结果。
     ready: 本次求解已完成
     copied: 已复制实验链接，打开即可复现当前设置与所选激励。
     manualCopy: 无法自动复制，请手动复制下方的实验链接。
     invalid: 请输入有效的接触阻抗，范围为 0.0005 至 0.050 Ω·m²。
+    invalidAlgorithm: 请检查噪声和算法参数的取值范围。种子和迭代次数须为整数。
     error: 本次参数下未能完成求解。试着恢复默认参数。
     unavailable: 浏览器未能启动仿真。可重新打开页面或查看参考案例。
     channels: 个电压对
@@ -75,8 +84,14 @@ en:
   mesh: Mesh (triangles)
   current: Drive current (mA)
   study: Compare the four published mesh results
+  noiseExample: Load a 4% noise example where a closer voltage fit gives a larger image error
   modelA: Boundary model A
   modelB: Boundary model B
+  method: · Reconstruction
+  lambda: · Regularization λ (0.001–1)
+  iterations: · Iterations (1–5000)
+  noisePercent: Voltage noise (0–5%)
+  seed: Noise seed (1–999999)
   baseZ: Baseline CEM contact impedance (Ω·m²)
   electrode: Electrode with contact drift
   driftZ: Contact impedance on that electrode in B (Ω·m²)
@@ -92,6 +107,7 @@ en:
   experiments:
     models: Compare boundary models
     drift: Can contact drift produce a false target?
+    algorithms: Compare algorithms and noise
   comparisons:
     forward: Change the model that generates the voltages
     inverse: Keep voltages fixed and change the inverse model
@@ -107,12 +123,14 @@ en:
     forward: A and B generate their own simulated voltages. Both use the same CEM inverse model and share the other settings.
     inverse: A and B share the same simulated CEM voltages. Each uses its own selected inverse model.
     drift: The phantom stays fixed. Contact is stable in A. In B, adjust the contact impedance of one electrode. Both reconstructions use the same reference frame.
+    algorithms: A and B use the same CEM voltages and noise sample. Try the same method with different λ values or iteration counts. Compare voltage residuals with conductivity errors. Noise is a percentage of the clean voltage RMS. Change the seed to draw a new sample.
     start: Solving the forward and inverse problems…
     update: Recalculating. The plots currently show the previous result.
     ready: Solve complete
     copied: Link copied. Open it to restore these settings and the selected drive pair.
     manualCopy: Could not copy automatically. Copy the experiment link below.
     invalid: Enter a valid contact impedance between 0.0005 and 0.050 Ω·m².
+    invalidAlgorithm: Check the noise and algorithm ranges. The seed and iteration counts must be integers.
     error: The solver could not finish with these settings. Try restoring the defaults.
     unavailable: The browser could not start the simulation. Reload the page or open the reference cases.
     channels: voltage pairs

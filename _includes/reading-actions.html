@@ -1,0 +1,21 @@
+{% if page.lang == 'en' %}
+  {% assign minutes = content | strip_html | number_of_words | divided_by: 220.0 | ceil | at_least: 1 %}
+{% else %}
+  {% assign minutes = content | strip_html | normalize_whitespace | size | divided_by: 420.0 | ceil | at_least: 1 %}
+{% endif %}
+<div hidden class="reader-tools" data-reader="{{ page.url | replace_first: '/en/', '/' | remove_first: '/' | escape }}">
+  <span class="muted">{% if page.lang == 'en' %}{{ minutes }} min read{% else %}约 {{ minutes }} 分钟读完{% endif %}</span>
+  <button type="button" data-save aria-pressed="false">{% if page.lang == 'en' %}Save{% else %}收藏{% endif %}</button>
+  <button type="button" data-copy>{% if page.lang == 'en' %}Copy link{% else %}复制链接{% endif %}</button>
+  <button type="button" data-qr="{{ '/assets/vendor/qrcode-1.4.4.js' | relative_url }}">{% if page.lang == 'en' %}QR code{% else %}二维码{% endif %}</button>
+  <a href="{{ '/feed.xml' | prepend: article_prefix | relative_url }}">RSS</a>
+  <output aria-live="polite"></output>
+  <input type="text" readonly hidden aria-label="URL">
+  <dialog aria-labelledby="scan-title">
+    <h2 id="scan-title">{% if page.lang == 'en' %}Read on your phone{% else %}扫码阅读{% endif %}</h2>
+    <img alt="{{ page.title | escape }}">
+    <p>{{ page.url | absolute_url | escape }}</p>
+    <form method="dialog"><button>{% if page.lang == 'en' %}Close{% else %}关闭{% endif %}</button></form>
+  </dialog>
+</div>
+<script src="{{ '/assets/reading.js' | relative_url }}" defer></script>

@@ -95,6 +95,7 @@ def timing(event):
         return {
             "start": local_day.isoformat(),
             "clock": local.strftime("%H:%M"),
+            "expires": original.isoformat(timespec="seconds"),
             "timezone": BEIJING.key,
             "original": {
                 "date": original.date().isoformat(),
@@ -110,14 +111,36 @@ def timing(event):
     fields = {"start": start.isoformat()}
     if event.get("end_date"):
         fields["end"] = end.isoformat()
-    if not source_zone:
-        return fields, start, end
-
-    fields["timezone"] = source_zone
-    zone = AOE if source_zone == "UTC-12:00" else ZoneInfo(source_zone)
+    if source_zone:
+        fields["timezone"] = source_zone
+    # This boundary only controls list visibility. An unspecified time zone
+    # follows the site's calendar; date-only events stay all-day in iCalendar.
+    zone = AOE if source_zone == "UTC-12:00" else ZoneInfo(source_zone or BEIJING.key)
+    fields["expires"] = datetime.combine(end + timedelta(days=1), time.min, zone).isoformat()
     first = datetime.combine(start, time.min, zone).astimezone(BEIJING).date()
     last = datetime.combine(end, time.max, zone).astimezone(BEIJING).date()
     return fields, first, last
+
+
+def apply_checks(watchlist, checks):
+    """Apply separately verified updates only to the matching source snapshot in memory."""
+    if checks["snapshot"] != watchlist["verified_as_of"]:
+        return
+    stamp = checks["checked"]
+    for key, url in checks["sources"].items():
+        watchlist["sources"].append({"source_id": key, "url": url, "status": "ok"})
+    for edition in watchlist["editions"]:
+        for event in edition["events"]:
+            if event.get("start_date") in checks["confirmed"].get(event["source_id"], []):
+                event["date_checked_as_of"] = stamp
+        update = checks["editions"].get(edition["edition_id"])
+        if not update:
+            continue
+        edition.update({key: value for key, value in update.items() if key != "events"})
+        replaced = {event["event_type"] for event in update["events"]}
+        edition["events"] = [e for e in edition["events"] if e["event_type"] not in replaced]
+        edition["events"].extend(dict(e, confidence="verified", reminder_eligible=True,
+                                      date_checked_as_of=stamp) for e in update["events"])
 
 
 def checked_on(event, edition, source):
@@ -175,6 +198,7 @@ def series_directory(series, editions, sources, as_of):
             default = EVENTS[kind][1] if kind in EVENTS else MILESTONES.get(kind, kind.replace("_", " ").capitalize())
             milestones.append({
                 "zh": event["label"], "en": ENGLISH_LABELS.get(event["label"], default),
+                "type": kind, "first": first.isoformat(),
                 **fields, "confidence": event["confidence"], "url": official_url(source),
             })
             if event["confidence"] == "verified":
@@ -232,6 +256,12 @@ def export_schedule(watchlist, as_of, horizon_days):
         conference = f"{name} {edition['year']}"
         if edition["track"] != "Main Conference":
             conference += f" · {edition['track']}"
+        if edition.get("pending_submissions"):
+            pending[conference] = {
+                "conference": conference, "source": official_url(sources[edition["official_home_source_id"]]),
+                "label_zh": "会期已公布，投稿和录用通知日期待确认。",
+                "label_en": "Meeting dates announced. Submission and notification dates are still pending.",
+            }
 
         for event in edition["events"]:
             spec = EVENTS.get(event["event_type"])
@@ -257,6 +287,7 @@ def export_schedule(watchlist, as_of, horizon_days):
             seen.add(key)
             row = {
                 "kind": kind,
+                "uid": f"{edition['series_id']}-{edition['year']}-{event['event_type']}",
                 "conference": conference,
                 "label_zh": label,
                 "label_en": ENGLISH_LABELS.get(label, default_label),
@@ -287,7 +318,7 @@ def main():
     output_path = Path(__file__).resolve().parents[1] / "_data" / "conference_schedule.json"
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("watchlist", type=Path, help="Path to the tracking project's watchlist.json")
-    parser.add_argument("--as-of", type=date.fromisoformat, help="Window start (defaults to the snapshot verification date)")
+    parser.add_argument("--as-of", type=date.fromisoformat, help="Window start (defaults to the latest applicable review)")
     parser.add_argument("--days", type=int, default=180, help="Days after the window start to include")
     parser.add_argument("--output", type=Path, default=output_path)
     args = parser.parse_args()
@@ -295,7 +326,12 @@ def main():
         parser.error("--days must be positive")
 
     watchlist = json.loads(args.watchlist.read_text(encoding="utf-8"))
+    checks = json.loads(Path(__file__).with_name("conference_schedule_checks.json").read_text(encoding="utf-8"))
     as_of = args.as_of or date.fromisoformat(watchlist["verified_as_of"])
+    if checks["snapshot"] == watchlist["verified_as_of"]:
+        as_of = args.as_of or date.fromisoformat(checks["checked"])
+        if as_of >= date.fromisoformat(checks["checked"]):
+            apply_checks(watchlist, checks)
     data = export_schedule(watchlist, as_of, args.days)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None

@@ -1,0 +1,61 @@
+{% assign english = false %}
+{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+{% if page.collection == 'knowledge_notes' %}
+  {% assign siblings = site.knowledge_notes | where: 'lang',page.lang | where_exp: 'd','d.sample != true' | sort: 'series_order' %}
+  {% assign days = siblings | group_by: 'updated' | sort: 'name' %}
+  {% assign siblings = '' | split: '' %}
+  {% for day in days %}{% assign siblings = siblings | concat: day.items %}{% endfor %}
+{% elsif page.collection == 'literature' %}
+  {% assign siblings = site.literature | where: 'lang',page.lang | where_exp: 'd','d.sample != true' | sort: 'date' %}
+{% else %}
+  {% assign siblings = site.group_updates | where: 'lang',page.lang | where_exp: 'd','d.sample != true' | sort: 'date' %}
+{% endif %}
+{% assign older = nil %}{% assign newer = nil %}
+{% for item in siblings %}
+  {% if item.url == page.url %}
+    {% assign newer = siblings[forloop.index] %}
+    {% break %}
+  {% endif %}
+  {% assign older = item %}
+{% endfor %}
+{% assign slug = page.url | split: '/' | last %}
+{% assign route = nil %}
+{% for path in site.data.reading_paths %}
+  {% if path.notes contains slug or path.issues contains slug %}{% assign route = path %}{% break %}{% endif %}
+{% endfor %}
+<footer class="reading-next">
+  {% if route %}
+    <section>
+      <h2>{% if english %}Reading path{% else %}延伸阅读{% endif %} · {{ route.title[page.lang] | escape }}</h2>
+      <p>{{ route.question[page.lang] | escape }} {{ route.bridge[page.lang] | escape }}</p>
+      {% assign route_docs = site.knowledge_notes | concat: site.literature | where: 'lang',page.lang | where_exp: 'd','d.sample != true' %}
+      {% assign route_ids = route.notes | concat: route.issues %}
+      <ul>
+        {% for id in route_ids %}
+          {% if id == slug %}{% continue %}{% endif %}
+          {% for doc in route_docs %}
+            {% assign doc_id = doc.url | split: '/' | last %}
+            {% if doc_id == id %}
+              <li><a href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a></li>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </ul>
+      <p><a href="{{ route.experiment | prepend: article_prefix | relative_url | escape }}">{{ route.action[page.lang] | escape }} →</a></p>
+      <a href="{{ '/knowledge/' | prepend: article_prefix | relative_url }}?path={{ route.id }}">{% if english %}Full reading path{% else %}查看完整阅读路径{% endif %}</a>
+    </section>
+  {% elsif page.topics.size > 0 %}
+    <section>
+      <h2>{% if english %}Explore related topics{% else %}按主题继续阅读{% endif %}</h2>
+      {% for topic in page.topics limit: 4 %}
+        <a class="label" href="{{ '/search/' | prepend: article_prefix | relative_url }}?q={{ topic | url_encode }}">{{ topic | escape }}</a>
+      {% endfor %}
+    </section>
+  {% endif %}
+  <nav aria-label="{% if english %}Other articles{% else %}相邻文章{% endif %}">
+    {% if older %}<a href="{{ older.url | relative_url }}"><small>← {% if english %}Previous{% else %}上一篇{% endif %}</small>{{ older.title | escape }}</a>{% endif %}
+    {% if newer %}<a href="{{ newer.url | relative_url }}"><small>{% if english %}Next{% else %}下一篇{% endif %} →</small>{{ newer.title | escape }}</a>{% endif %}
+  </nav>
+  <a href="#main-content">{% if english %}Back to top{% else %}返回顶部{% endif %} ↑</a>
+</footer>

@@ -171,6 +171,8 @@
 .conference-count {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .conference-category:not([hidden]) + .conference-category:not([hidden]) {
@@ -257,6 +259,36 @@
 
 .conference-event-source time {
   white-space: nowrap;
+}
+
+.conference-calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.conference-calendar-actions span {
+  flex: 1 1 18rem;
+}
+
+.conference-calendar-actions button,
+.conference-event-source button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.conference-event-source button {
+  border: 0;
+  padding: .32rem 0;
+  font-size: inherit;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .15em;
 }
 
 .conference-pending .conference-event-label {

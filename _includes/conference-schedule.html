@@ -28,11 +28,23 @@
       </dd>
     </div>
     <div>
-      <dt>{{ schedule_copy.snapshot | escape }}</dt>
+      <dt>{{ wb.calendar_snapshot | escape }}</dt>
       <dd><time datetime="{{ schedule_data.verified_as_of | escape }}">{{ schedule_data.verified_as_of | escape }}</time></dd>
     </div>
+    {% assign recent_checks = schedule_data.events | map: 'checked' | compact | sort %}
+    {% if recent_checks.size > 0 %}
+      <div>
+        <dt>{{ wb.calendar_checked | escape }}</dt>
+        <dd>{% if recent_checks.first != recent_checks.last %}{{ recent_checks.first }} – {% endif %}{{ recent_checks.last }}</dd>
+      </div>
+    {% endif %}
   </dl>
   <p class="conference-date-note">{{ schedule_copy.date_note | escape }}</p>
+  <div class="conference-calendar-actions" hidden>
+    <button type="button" class="conference-view-button" data-calendar-all>{{ wb.calendar_download }}</button>
+    <span>{{ wb.calendar_note }}</span>
+  </div>
+  <p class="conference-date-note" data-calendar-expired="{{ schedule_data.through }}" hidden>{{ wb.calendar_expired }}</p>
 
   {% for key in schedule_categories %}
     {% assign events = schedule_data.events | where: 'kind', key %}
@@ -46,7 +58,7 @@
             {% else %}
               {% assign event_label = event.label_zh %}
             {% endif %}
-            <li class="conference-event">
+            <li class="conference-event" id="event-{{ event.uid | escape }}" data-calendar-event="{{ event | jsonify | escape }}">
               <div class="conference-event-date">
                 {% if event.clock %}
                   <time datetime="{{ event.start | escape }}T{{ event.clock | escape }}:00+08:00">{{ event.start | escape }} {{ event.clock | escape }}</time>
@@ -83,13 +95,13 @@
                 {% if event.checked %}
                   <span>{{ schedule_copy.checked | escape }} <time datetime="{{ event.checked | escape }}">{{ event.checked | escape }}</time></span>
                 {% endif %}
+                <button type="button" data-calendar-one aria-label="{{ wb.calendar_single }} · {{ event.conference | escape }} · {{ event_label | escape }}" hidden>{{ wb.calendar_single }}</button>
               </div>
             </li>
           {% endfor %}
         </ul>
-      {% else %}
-        <p class="muted">{{ schedule_copy.no_events | escape }}</p>
       {% endif %}
+      <p class="muted" data-calendar-empty{% if events.size > 0 %} hidden{% endif %}>{{ schedule_copy.no_events | escape }}</p>
     </section>
   {% endfor %}
 
@@ -115,3 +127,4 @@
   {% if schedule_data.series %}{% include conference-series-schedules.html series=schedule_data.series %}{% endif %}
   {% include conference-top-link.html label=schedule_copy.views.top %}
 </section>
+<script src="{{ '/assets/conference-calendar.js' | relative_url }}" defer></script>

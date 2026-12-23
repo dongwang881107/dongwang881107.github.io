@@ -10,6 +10,7 @@ const INCLUSION = 0.55;
 const TARGET_RADIUS = 0.022;
 const DRIVE_CURRENT = 0.001;
 const REGULARIZATION = 0.04;
+const ALGORITHMS = new Set(['tikhonov', 'noser', 'landweber']);
 const MODELS = new Set(['cem', 'shunt', 'gap']);
 const PROTOCOLS = {
   adjacent: [1, 16],
@@ -438,15 +439,65 @@ function vectorGradient(rows, residual) {
   return weights;
 }
 
-function regularizedCoefficients(sensitivityRows, gram, residual, ridgeSquared) {
-  const size = sensitivityRows[0].length;
+function regularizedCoefficients(gram, rhs, ridgeSquared, noser) {
+  const size = rhs.length;
   const regularized = skyline(new Int32Array(size));
+  // Scale the NOSER prior to unit mean diagonal. Its overall magnitude is
+  // then comparable with the identity prior and independent of drive current.
+  const diagonal = noser && Float64Array.from(rhs, (_, i) => Math.sqrt(gram[i * (size + 1)]));
+  const mean = noser && diagonal.reduce((a, b) => a + b, 0) / size;
   for (let i = 0; i < size; i++) {
     const row = regularized.offset[i];
     regularized.values.set(gram.subarray(i * size, i * size + i + 1), row);
-    regularized.values[row + i] += ridgeSquared;
+    regularized.values[row + i] += ridgeSquared * (noser ? diagonal[i] / mean : 1);
   }
-  return solveFactor(cholesky(regularized), vectorGradient(sensitivityRows, residual.flat()));
+  return solveFactor(cholesky(regularized), rhs);
+}
+
+function landweber(gram, rhs, iterations) {
+  const size = rhs.length;
+  // For symmetric G = J'J, the largest absolute row sum bounds its spectral
+  // radius. This gives a conservative step even if power iteration is inexact.
+  let bound = 0;
+  for (let i = 0; i < size; i++) {
+    let sum = 0;
+    for (let j = 0; j < size; j++) sum += Math.abs(gram[i * size + j]);
+    bound = Math.max(bound, sum);
+  }
+  const step = 1 / bound;
+  let x = new Float64Array(size);
+  let next = new Float64Array(size);
+  for (let k = 0; k < iterations; k++) {
+    for (let i = 0; i < size; i++) {
+      let gradient = rhs[i];
+      for (let j = 0; j < size; j++) gradient -= gram[i * size + j] * x[j];
+      next[i] = x[i] + step * gradient;
+    }
+    [x, next] = [next, x];
+  }
+  return { coefficients: x, step };
+}
+
+function noiseFor(rows, percent, seed) {
+  // Park–Miller draws in (0,1), then Box–Muller. Normalize the *sample* RMS
+  // across all voltage pairs so the input specifies the realized noise level.
+  const draw = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const z = rows.map(row => row.map(() => Math.sqrt(-2 * Math.log(draw())) * Math.cos(2 * Math.PI * draw())));
+  const scale = percent / 100 * rms(rows.flat()) / rms(z.flat());
+  return z.map(row => row.map(value => value * scale));
+}
+
+function algorithmSettings(input, side) {
+  const method = input['method' + side] ?? (side === 'A' ? 'tikhonov' : 'noser');
+  if (!ALGORITHMS.has(method)) throw new RangeError('Unknown reconstruction method');
+  if (method === 'landweber') {
+    const iterations = input['iterations' + side] ?? 100;
+    if (!Number.isInteger(iterations) || iterations < 1 || iterations > 5000) throw new RangeError('Invalid iteration count');
+    return { method, iterations };
+  }
+  const lambda = input['lambda' + side] ?? REGULARIZATION;
+  if (!Number.isFinite(lambda) || lambda < 0.001 || lambda > 1) throw new RangeError('Invalid relative regularization');
+  return { method, lambda };
 }
 
 function physicalField(basis, coefficients) {
@@ -468,7 +519,7 @@ function contactVector(value, electrode, changed) {
 
 function parseSettings(input) {
   const { experiment, mode, modelA, modelB, protocol, baseZ, driftZ, electrode, x, y, currentA = DRIVE_CURRENT } = input;
-  if (experiment !== 'models' && experiment !== 'drift') throw new RangeError('Unknown experiment');
+  if (!['models', 'drift', 'algorithms'].includes(experiment)) throw new RangeError('Unknown experiment');
   if (experiment === 'models' && (mode !== 'forward' && mode !== 'inverse')) throw new RangeError('Unknown comparison mode');
   if (experiment === 'models' && (!MODELS.has(modelA) || !MODELS.has(modelB))) throw new RangeError('Unknown electrode model');
   if (!Number.isFinite(baseZ) || baseZ <= 0) throw new RangeError('Contact impedance must be positive');
@@ -478,6 +529,13 @@ function parseSettings(input) {
   if (!Number.isFinite(currentA) || currentA <= 0) throw new RangeError('Drive current must be positive');
   if (!Number.isFinite(x) || !Number.isFinite(y) || Math.hypot(x, y) > RADIUS - TARGET_RADIUS) {
     throw new RangeError('The full inclusion must fit inside the circular phantom');
+  }
+  if (experiment === 'algorithms') {
+    const { noisePercent = 0.5, seed = 42 } = input;
+    if (!Number.isFinite(noisePercent) || noisePercent < 0 || noisePercent > 5) throw new RangeError('Invalid voltage noise');
+    if (!Number.isInteger(seed) || seed < 1 || seed > 999999) throw new RangeError('Invalid noise seed');
+    const algorithms = { A: algorithmSettings(input, 'A'), B: algorithmSettings(input, 'B') };
+    return { experiment, protocol, baseZ, x, y, currentA, algorithms, noisePercent, seed };
   }
   return { experiment, mode, modelA, modelB, protocol, baseZ, driftZ, electrode, x, y, currentA };
 }
@@ -514,11 +572,11 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
   function solveComparison(input) {
     const start = performance.now();
     const settings = parseSettings(input);
-    const { experiment, mode, modelA, modelB, baseZ, driftZ, electrode, currentA, x, y } = settings;
+    const { experiment, mode, modelA, modelB, baseZ, driftZ, electrode, currentA, x, y, algorithms } = settings;
     const protocol = electrodeProtocol(settings.protocol);
     const truth = phantom(geometry.elements, x, y);
     const differenceMode = experiment === 'drift';
-    const forwardComparison = !differenceMode && mode === 'forward';
+    const forwardComparison = experiment === 'models' && mode === 'forward';
     const refContact = contactVector(baseZ);
     const generatorA = forwardComparison ? modelA : 'cem';
     const generatorB = forwardComparison ? modelB : 'cem';
@@ -527,9 +585,12 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
       ? observed('cem', truth, contactVector(baseZ, electrode, driftZ), protocol, currentA)
       : generatorB === generatorA ? obsA : observed(generatorB, truth, refContact, protocol, currentA);
     const fixed = prepareInverse('cem', baseZ, protocol, currentA);
-    // Hold one absolute ridge penalty fixed across the A/B comparison.
-    const ridgeSquared = REGULARIZATION ** 2 * dominantEigenvalue(fixed.gram, basis[0].length);
+    // The original model and drift experiments share one CEM ridge penalty.
+    const spectralScale = dominantEigenvalue(fixed.gram, basis[0].length);
+    const ridgeSquared = REGULARIZATION ** 2 * spectralScale;
     const truthNorm = weightedSquare(truth, geometry.elements);
+    const noise = algorithms && noiseFor(obsA.rows, settings.noisePercent, settings.seed);
+    const sharedRows = algorithms && obsA.rows.map((row, i) => row.map((v, j) => v + noise[i][j]));
 
     // In inversion mode the measured data and physical current field are both
     // shared. Only the inverse assumptions change.
@@ -538,12 +599,18 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
     const densityA = density(obsA);
     const densityB = obsB === obsA ? densityA : density(obsB);
 
-    function runCase(observation, generator, assumedModel, currentDensityApm2) {
+    function runCase(observation, generator, assumedModel, currentDensityApm2, algorithm) {
       const started = performance.now();
       const inverse = assumedModel === 'cem' ? fixed : prepareInverse(assumedModel, baseZ, protocol, currentA);
+      const measured = sharedRows || observation.rows;
       const difference = differenceMode ? subtract(observation.rows, obsA.rows) : null;
-      const residual = difference ?? subtract(observation.rows, inverse.baseline.rows);
-      const coefficients = regularizedCoefficients(inverse.rows, inverse.gram, residual, ridgeSquared);
+      const residual = difference ?? subtract(measured, inverse.baseline.rows);
+      const rhs = vectorGradient(inverse.rows, residual.flat());
+      const solution = algorithm?.method === 'landweber'
+        ? landweber(inverse.gram, rhs, algorithm.iterations)
+        : { coefficients: regularizedCoefficients(inverse.gram, rhs,
+          algorithm ? algorithm.lambda ** 2 * spectralScale : ridgeSquared, algorithm?.method === 'noser') };
+      const { coefficients } = solution;
       const estimated = physicalField(basis, coefficients);
       const fitted = observed(assumedModel, estimated, refContact, protocol, currentA);
       const fittedRows = differenceMode ? subtract(fitted.rows, inverse.baseline.rows) : fitted.rows;
@@ -553,11 +620,15 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
         generator,
         assumedModel,
         currentDensityApm2,
-        voltageMv: milli(observation.rows),
+        voltageMv: milli(measured),
+        ...(algorithm && {
+          algorithm: { ...algorithm, step: solution.step, coefficients: Array.from(coefficients) },
+          cleanResidualMv: 1000 * rms(subtract(fittedRows, observation.rows).flat()),
+        }),
         differenceMv: differenceMode ? milli(difference) : null,
         fittedMv: milli(fittedRows),
         reconstruction: differenceMode ? comparisonError : estimated,
-        fitResidualMv: 1000 * rms(subtract(fittedRows, difference ?? observation.rows).flat()),
+        fitResidualMv: 1000 * rms(subtract(fittedRows, difference ?? measured).flat()),
         relativeErrorPercent: differenceMode ? null : 100 * Math.sqrt(errorSquared / truthNorm),
         artifactRmsSm: Math.sqrt(errorSquared / geometry.area),
         conservationErrorA: Math.max(observation.conservationErrorA, fitted.conservationErrorA),
@@ -567,8 +638,9 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
       };
     }
 
-    const A = runCase(obsA, generatorA, forwardComparison || differenceMode ? 'cem' : modelA, densityA);
-    const B = runCase(obsB, generatorB, forwardComparison || differenceMode ? 'cem' : modelB, densityB);
+    const compareModels = experiment === 'models' && mode === 'inverse';
+    const A = runCase(obsA, generatorA, compareModels ? modelA : 'cem', densityA, algorithms?.A);
+    const B = runCase(obsB, generatorB, compareModels ? modelB : 'cem', densityB, algorithms?.B);
     return {
       mesh,
       protocol,
@@ -578,10 +650,19 @@ export function createExperimentSolver({ radialLayers = 6, edgesPerSpacing = 4 }
       driveCurrentA: currentA,
       reconstructionKind: differenceMode ? 'difference' : 'absolute',
       cases: { A, B },
+      ...(algorithms && {
+        measurement: {
+          cleanMv: milli(obsA.rows), baselineMv: milli(fixed.baseline.rows), noiseMv: milli(noise),
+          // Rows follow protocol.readouts.flat(), in V/(S/m) for replaying
+          // the inverse problem directly from the downloaded JSON.
+          jacobianVPerSm: fixed.rows.map(row => Array.from(row)),
+          noiseRmsMv: 1000 * rms(noise.flat()), noisePercent: settings.noisePercent, seed: settings.seed,
+        },
+      }),
       verification: {
         conservationErrorA: Math.max(A.conservationErrorA, B.conservationErrorA),
         relativeReciprocityError: Math.max(A.relativeReciprocityError, B.relativeReciprocityError),
-        regularizationWeight: Math.sqrt(ridgeSquared),
+        ...(algorithms ? { spectralScale } : { regularizationWeight: Math.sqrt(ridgeSquared) }),
       },
       elapsedMs: performance.now() - start,
     };

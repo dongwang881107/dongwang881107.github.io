@@ -1,0 +1,64 @@
+{
+  "snapshot": "2026-12-08",
+  "checked": "2026-12-23",
+  "sources": {
+    "uai27_home": "https://www.auai.org/uai2027/",
+    "uai27_dates": "https://auai.org/uai2027/important_dates",
+    "uai27_call": "https://auai.org/uai2027/call_for_papers",
+    "bmvc27_dates": "https://bmvc2027.bmva.org/dates/"
+  },
+  "confirmed": {
+    "cvpr27_dates": ["2027-02-25", "2027-06-22"],
+    "refresh_icml27_cfp": ["2027-01-08", "2027-01-14", "2027-01-22"],
+    "icml27_dates": ["2027-02-23", "2027-05-03"],
+    "iclr27_dates": ["2027-04-26"],
+    "aaai27_home": ["2027-02-16"],
+    "iccv27_dates": ["2027-10-03", "2027-10-05"],
+    "midl27_dates": ["2027-02-12", "2027-07-14"],
+    "expand_icassp27_cfp": ["2027-01-13", "2027-01-27"],
+    "expand_icassp27_home": ["2027-05-16"],
+    "expand_icip27_dates": ["2027-03-31"],
+    "expand_aistats27_cfp": ["2027-01-20", "2027-05-03"],
+    "expand_icme27_dates": ["2027-02-26", "2027-03-24", "2027-05-10"],
+    "refresh_colt27_cfp": ["2027-01-29", "2027-05-03"],
+    "dec08_miccai27_guidelines": ["2027-02-11", "2027-02-25", "2027-05-06", "2027-06-11"]
+  },
+  "editions": {
+    "ICME-2027-main": {
+      "events": [
+        {"event_type": "paper_deadline", "label": "Regular/Special Session全文截止", "start_date": "2027-01-10", "source_id": "expand_icme27_dates"}
+      ]
+    },
+    "ICCV-2027-main": {
+      "events": [
+        {"event_type": "registration_deadline", "label": "论文注册截止", "start_date": "2027-03-04", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"},
+        {"event_type": "paper_deadline", "label": "全文截止", "start_date": "2027-03-11", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"},
+        {"event_type": "reviews_release", "label": "评审意见公布", "start_date": "2027-05-05", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"},
+        {"event_type": "author_response", "label": "作者回应窗口", "start_date": "2027-05-05", "end_date": "2027-05-12", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"},
+        {"event_type": "decision", "label": "录用通知", "start_date": "2027-06-09", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"},
+        {"event_type": "camera_ready", "label": "终稿截止", "start_date": "2027-07-09", "source_timezone": "UTC-12:00", "source_id": "iccv27_dates"}
+      ]
+    },
+    "UAI-next-unannounced-main": {
+      "year": 2027, "year_confirmation": "confirmed", "official_home_source_id": "uai27_home", "cfp_status": "published",
+      "events": [
+        {"event_type": "submission_open", "label": "投稿开放", "start_date": "2027-01-25", "iso_time": "2027-01-25T23:59:00-12:00", "source_timezone": "UTC-12:00", "source_id": "uai27_call"},
+        {"event_type": "paper_deadline", "label": "全文及补充材料截止", "start_date": "2027-02-26", "iso_time": "2027-02-26T23:59:00-12:00", "source_timezone": "UTC-12:00", "source_id": "uai27_dates"},
+        {"event_type": "reviews_release", "label": "评审意见公布", "start_date": "2027-04-23", "iso_time": "2027-04-23T23:59:00-12:00", "source_timezone": "UTC-12:00", "source_id": "uai27_dates"},
+        {"event_type": "discussion", "label": "作者回应与讨论", "start_date": "2027-04-23", "end_date": "2027-05-07", "source_timezone": "UTC-12:00", "source_id": "uai27_dates"},
+        {"event_type": "decision", "label": "录用通知", "start_date": "2027-06-01", "iso_time": "2027-06-01T23:59:00-12:00", "source_timezone": "UTC-12:00", "source_id": "uai27_dates"},
+        {"event_type": "camera_ready", "label": "终稿截止", "start_date": "2027-07-08", "iso_time": "2027-07-08T23:59:00-12:00", "source_timezone": "UTC-12:00", "source_id": "uai27_dates"},
+        {"event_type": "tutorials", "label": "教程", "start_date": "2027-08-16", "source_id": "uai27_dates"},
+        {"event_type": "conference", "label": "主会", "start_date": "2027-08-17", "end_date": "2027-08-19", "source_id": "uai27_dates"},
+        {"event_type": "workshops", "label": "研讨会", "start_date": "2027-08-20", "source_id": "uai27_dates"}
+      ]
+    },
+    "BMVC-next-unannounced-main": {
+      "year": 2027, "year_confirmation": "confirmed", "official_home_source_id": "bmvc27_dates",
+      "pending_submissions": true,
+      "events": [
+        {"event_type": "conference", "label": "会议会期", "start_date": "2027-09-13", "end_date": "2027-09-16", "source_id": "bmvc27_dates"}
+      ]
+    }
+  }
+}

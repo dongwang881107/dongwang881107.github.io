@@ -16,7 +16,7 @@
       {% assign images = event.images %}
       {% if event.image and images == nil %}{% assign images = '' | split: '' | push: event.image %}{% endif %}
       <li>
-        <article class="group-industry-event">
+        <article id="event-{{ event.date | date: '%Y-%m-%d' }}" class="group-industry-event">
           <div>
             <p class="group-output-meta muted"><time datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: '%Y-%m-%d' }}</time>{% if event.kind[page.lang] %} · {{ event.kind[page.lang] | escape }}{% endif %}</p>
             <h3>{{ event.title[page.lang] | escape }}</h3>

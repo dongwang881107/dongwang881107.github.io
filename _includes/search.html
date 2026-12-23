@@ -1,0 +1,156 @@
+{% assign lang = page.lang %}
+{% assign prefix = '' %}
+{% assign types = 'site,literature,knowledge,paper,group,lab,project,calendar,tool' | split: ',' %}
+{% if lang == 'en' %}
+  {% assign prefix = '/en' %}
+  {% assign names = 'Sections,Literature,Research notes,Papers,Group,Experiments,Projects & patents,Conference dates,Useful links' | split: ',' %}
+{% else %}
+  {% assign names = '栏目,文献热点,知识库,学术论文,课题组,在线实验,项目与专利,会议日程,常用网站' | split: ',' %}
+{% endif %}
+{% assign root = site.baseurl | append: prefix %}
+{% assign sections = 'projects,patents' | split: ',' %}
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.description }}</p>
+</header>
+<section class="finder" data-finder>
+  <div class="finder-box" hidden>
+    <nav class="finder-tabs" aria-label="{% if lang == 'en' %}Library{% else %}阅读与搜索{% endif %}">
+      <a href="?view=all" data-view="all">{% if lang == 'en' %}All{% else %}全部{% endif %}</a>
+      <a href="?view=saved" data-view="saved">{% if lang == 'en' %}Saved{% else %}我的收藏{% endif %}</a>
+      <a href="?view=history" data-view="history">{% if lang == 'en' %}History{% else %}阅读历史{% endif %}</a>
+    </nav>
+    <form role="search" class="finder-form">
+      <input type="search" id="site-query" name="q" aria-label="{{ page.title }}" autocomplete="off" placeholder="{% if lang == 'en' %}Topic, paper title, author or DOI{% else %}搜索主题、论文、作者或 DOI{% endif %}">
+      <select name="category" aria-label="{% if lang == 'en' %}Category{% else %}内容类型{% endif %}">
+        <option value="">{% if lang == 'en' %}All categories{% else %}全部类型{% endif %}</option>
+        {% for type in types %}<option value="{{ type }}">{{ names[forloop.index0] }}</option>{% endfor %}
+      </select>
+      <button type="reset">{% if lang == 'en' %}Reset{% else %}重置{% endif %}</button>
+    </form>
+    <div data-local-options hidden>
+      <span>{% if lang == 'en' %}Only articles on this browser are saved. Both languages share the list.{% else %}仅在当前浏览器保存文章记录，中英文共用同一份列表。{% endif %}</span>
+      <div data-history-options hidden>
+        <label><input type="checkbox" data-record> {% if lang == 'en' %}Remember the last 50 articles{% else %}记录最近读过的 50 篇文章{% endif %}</label>
+        <button type="button" data-clear>{% if lang == 'en' %}Clear history{% else %}清空历史{% endif %}</button>
+      </div>
+    </div>
+    <div data-suggestions>
+      {% assign terms = 'EIT,KIT4,MRI,PET,Landweber' | split: ',' %}
+      {% for term in terms %}<button type="button" data-term="{{ term }}">{{ term }}</button>{% endfor %}
+    </div>
+  </div>
+  <div class="finder-status">
+    <output aria-live="polite"></output>
+    <a data-ccf href="{{ root }}/conferences/#view-papers">{% if lang == 'en' %}Search the CCF paper library separately{% else %}用当前关键词检索 CCF 论文库{% endif %} →</a>
+  </div>
+  <ol class="finder-results" role="list">
+    {% assign docs = site.literature | where: 'lang',lang | where_exp: 'd','d.sample != true' | sort: 'date' | reverse %}
+    {% assign notes = site.knowledge_notes | where: 'lang',lang | where_exp: 'd','d.sample != true' | sort: 'updated' | reverse %}
+    {% assign news = site.group_updates | where: 'lang',lang | where_exp: 'd','d.sample != true' | sort: 'date' | reverse %}
+    {% assign docs = docs | concat: notes | concat: news %}
+    {% assign all_docs = site.literature | concat: site.knowledge_notes | concat: site.group_updates %}
+    {% for d in docs %}
+      {% assign type = d.section %}
+      {% assign link = d.url | relative_url %}
+      {% capture meta %}{{ d.updated | default: d.date | date: '%Y-%m-%d' }}{% if d.paper.venue %} · {{ d.paper.venue }}{% endif %}{% endcapture %}
+      {% assign translated = all_docs | where: 'url', d.alternate_url | first %}
+      {% capture tags %}
+        {{ d.topics | join:' ' }} {{ d.topic }} {{ d.paper.title }} {{ d.paper.doi }} {{ d.paper.tier }} {{ d.paper.authors | join:' ' }}
+        {{ translated.title }} {{ translated.topics | join:' ' }} {{ translated.topic }} {{ translated.paper.tier }}
+        {% if d.paper.doi %}{% for author in site.data.entity_links.paper_authors[d.paper.doi] %}{{ author.names | join:' ' }} {% endfor %}{% endif %}
+      {% endcapture %}
+      {% include search-item.html type=type url=link key=d.url title=d.title meta=meta detail=d.summary tags=tags %}
+    {% endfor %}
+    {% for nav in site.data.navigation %}
+      {% unless nav.url %}{% continue %}{% endunless %}
+      {% assign link = root | append: nav.url %}
+      {% if lang == 'en' %}
+        {% include search-item.html type="site" url=link title=nav.label_en detail=nav.summary_en tags=nav.label %}
+      {% else %}
+        {% include search-item.html type="site" url=link title=nav.label detail=nav.summary tags=nav.label_en %}
+      {% endif %}
+    {% endfor %}
+    {% for event in site.data.conference_schedule.events %}
+      {% assign link = root | append: '/conferences/#event-' | append: event.uid %}
+      {% capture event_name %}{{ event.conference }} · {% if lang == 'en' %}{{ event.label_en }}{% else %}{{ event.label_zh }}{% endif %}{% endcapture %}
+      {% capture when_text %}{{ event.start }}{% if event.clock %} {{ event.clock }} UTC+8{% elsif event.end and event.end != event.start %} – {{ event.end }}{% elsif event.timezone == 'UTC-12:00' %} AoE{% endif %}{% if event.ccf %} · CCF-{{ event.ccf }}{% endif %}{% endcapture %}
+      {% capture tags %}{{ event.label_zh }} {{ event.label_en }}{% endcapture %}
+      {% include search-item.html type="calendar" url=link title=event_name meta=when_text tags=tags expires=event.expires %}
+    {% endfor %}
+    {% assign lab = site.data.eit_live[lang] %}
+    {% assign base = root | append: '/group/research/eit-lab/' %}
+    {% for exp in lab.experiments %}
+      {% assign link = base | append: '?experiment=' | append: exp[0] | append: '#experiment-settings' %}
+      {% assign tags = 'CEM shunt electrode 接触阻抗 激励 电极 网格 模型' %}
+      {% if exp[0] == 'algorithms' %}{% assign tags = 'Tikhonov NOSER Landweber 噪声 迭代 算法 重建 反演 正则化' %}{% endif %}
+      {% assign search_title = exp[1] %}
+      {% include search-item.html type="lab" url=link title=search_title meta="EIT" tags=tags %}
+    {% endfor %}
+    {% assign link = base | append: '#tank-animation' %}
+    {% include search-item.html type="lab" url=link title=lab.animation.title detail=lab.animation.intro tags="EIT 动画" %}
+    {% assign link = root | append: '/research/#lesson' %}
+    {% if lang == 'en' %}{% assign lesson = 'How does regularization suppress noise?' %}{% else %}{% assign lesson = '正则化如何抑制噪声？' %}{% endif %}
+    {% include search-item.html type="lab" url=link title=lesson meta="SVD · Tikhonov" tags="奇异值 反问题 教学 singular values" %}
+    {% for path in site.data.reading_paths %}
+      {% assign link = root | append: '/knowledge/?path=' | append: path.id %}
+      {% assign search_title = path.title[lang] %}
+      {% assign search_detail = path.question[lang] %}
+      {% include search-item.html type="knowledge" url=link title=search_title detail=search_detail meta="EIT" %}
+    {% endfor %}
+    {% assign papers = site.data.cv.publications.journals | concat: site.data.cv.publications.conferences %}
+    {% for paper in papers %}
+      {% assign authors = paper.authors | map: 'name' | join: ', ' %}
+      {% assign source = paper.paper | default: paper.abstract %}
+      {% assign query = source | default: paper.citation | strip_html | url_encode %}
+      {% assign link = root | append: '/publications/?q=' | append: query | append: '#papers' %}
+      {% capture tags %}{{ source }} {{ paper.code }} {% for member in site.data.group.people %}{% if authors contains member.name.en %}{{ member.name.zh-CN }} {% endif %}{% endfor %}{% endcapture %}
+      {% include search-item.html type="paper" url=link title=paper.citation detail=authors meta="Dong Wang" tags=tags %}
+    {% endfor %}
+    {% assign fallback = root | append: '/group/research/#publications' %}
+    {% for pub in site.data.group_publications %}
+      {% assign link = pub.url | default: fallback %}
+      {% assign authors = pub.creators | join: ', ' %}
+      {% capture meta %}{{ pub.year }} · {{ pub.venue }}{% endcapture %}
+      {% capture tags %}{{ pub.url }} {% for member in site.data.group.people %}{% if pub.creators contains member.name.en %}{{ member.name.zh-CN }} {% elsif pub.creators contains member.name.zh-CN %}{{ member.name.en }} {% endif %}{% endfor %}{% endcapture %}
+      {% include search-item.html type="paper" url=link title=pub.title meta=meta detail=authors tags=tags %}
+    {% endfor %}
+    {% for member in site.data.group.people %}
+      {% assign link = root | append: '/group/#member-' | append: forloop.index %}
+      {% assign job = member %}
+      {% if member.current_appointment %}{% assign job = site.data.cv.appointments.first %}{% endif %}
+      {% capture detail %}{{ job.role[lang] }} · {{ member.affiliation[lang] | default: job.institution[lang] }} {{ job.unit[lang] }}{% endcapture %}
+      {% capture tags %}{{ member.name.en }} {{ member.name.zh-CN }} {{ member.research[lang] }} {{ member.focus[lang] }}{% endcapture %}
+      {% assign search_title = member.name[lang] %}
+      {% include search-item.html type="group" url=link title=search_title detail=detail tags=tags %}
+    {% endfor %}
+    {% for event in site.data.group_progress.industry.events %}
+      {% assign date = event.date | date: '%Y-%m-%d' %}
+      {% assign link = root | append: '/group/industry/#event-' | append: date %}
+      {% assign search_title = event.title[lang] %}
+      {% assign search_detail = event.summary[lang] %}
+      {% include search-item.html type="group" url=link title=search_title detail=search_detail meta=date %}
+    {% endfor %}
+    {% for section in sections %}
+      {% assign link = root | append: '/publications/#' | append: section %}
+      {% for work in site.data.cv[section] %}
+        {% assign detail = work.details[lang] | default: work.status[lang] %}
+        {% assign search_title = work.title[lang] %}
+        {% assign search_tags = work.inventors[lang] %}
+        {% include search-item.html type="project" url=link title=search_title detail=detail tags=search_tags %}
+      {% endfor %}
+    {% endfor %}
+    {% for category in site.data.useful_links %}
+      {% assign group_name = category.title[lang] %}
+      {% for tool in category.tools %}
+        {% if tool.inactive %}{% continue %}{% endif %}
+        {% assign tool_desc = tool.description[lang] %}
+        {% capture tags %}{{ tool.description.en }} {{ tool.description.zh-CN }}{% endcapture %}
+        {% include search-item.html type="tool" url=tool.url title=tool.name meta=group_name detail=tool_desc tags=tags %}
+      {% endfor %}
+    {% endfor %}
+  </ol>
+  <button data-more type="button" hidden>{% if lang == 'en' %}Show more{% else %}显示更多{% endif %}</button>
+</section>
+<script defer src="{{ '/assets/reading.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/finder.js' | relative_url }}"></script>

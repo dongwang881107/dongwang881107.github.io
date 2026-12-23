@@ -1,0 +1,34 @@
+{%- assign prefix = '' -%}
+{%- assign feed_name = '王冬 · 文献热点与知识库' -%}
+{%- assign feed_description = '医学成像、反问题与科学计算的论文解析和研究笔记' -%}
+{%- if page.lang == 'en' -%}
+  {%- assign prefix = '/en' -%}
+  {%- assign feed_name = 'Dong Wang · Literature Highlights and Research Notes' -%}
+  {%- assign feed_description = 'Papers and research notes on imaging, inverse problems and scientific computing' -%}
+{%- endif -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ feed_name | xml_escape }}</title>
+  <link>{{ prefix | append: '/' | absolute_url | xml_escape }}</link>
+  <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+  <language>{{ page.lang }}</language>
+  <description>{{ feed_description }}</description>
+  {% assign readings = site.literature | concat: site.knowledge_notes | where: 'lang', page.lang | where_exp: 'entry','entry.sample != true' %}
+  {% capture ordered %}{% for entry in readings %}{{ entry.updated | default: entry.date | date: '%Y%m%d%H%M%S' }}-{{ forloop.index0 }}|{% endfor %}{% endcapture %}
+  {% assign sorted_keys = ordered | split: '|' | sort | reverse %}
+  {% for key in sorted_keys limit: 50 %}
+    {% assign idx = key | split: '-' | last | plus: 0 %}
+    {% assign entry = readings[idx] %}
+    {% assign link = entry.url | absolute_url | xml_escape %}
+    <item>
+      <title>{{ entry.title | xml_escape }}</title>
+      <link>{{ link }}</link>
+      <guid isPermaLink="true">{{ link }}</guid>
+      <pubDate>{{ entry.updated | default: entry.date | date_to_rfc822 }}</pubDate>
+      <category>{{ entry.topic | default: entry.paper.venue | default: entry.section | xml_escape }}</category>
+      <description>{{ entry.summary | strip_html | xml_escape }}</description>
+    </item>
+  {% endfor %}
+</channel>
+</rss>

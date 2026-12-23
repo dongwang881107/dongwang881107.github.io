@@ -8,6 +8,13 @@ layout: default
   {% assign article_parent_url = article_parent_url | prepend: '/en' %}
   {% assign article_parent_label = section_link.label_en %}
 {% endif %}
+{% assign article_prefix = '' %}
+{% if page.lang == 'en' %}{% assign article_prefix = '/en' %}{% endif %}
+{% assign reading = false %}
+{% if page.collection == 'literature' or page.collection == 'knowledge_notes' or page.collection == 'group_updates' %}
+  {% unless page.sample %}{% assign reading = true %}{% endunless %}
+{% endif %}
+{% assign article_date = page.updated | default: page.date %}
 <article class="article-page"{% if page.paper.doi and page.paper.url %} data-entity-paper="{{ page.paper.doi | escape }}" data-entity-paper-url="{{ page.paper.url | escape }}"{% endif %}>
   <header class="page-header">
     {% if page.parent_url or section_link %}
@@ -15,9 +22,9 @@ layout: default
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
-    {% if page.date or page.sample or page.topics or page.paper %}
+    {% if article_date or page.sample or page.topics or page.paper %}
       <div class="article-meta">
-        {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>{% endif %}
+        {% if article_date %}<time datetime="{{ article_date | date: '%Y-%m-%d' }}">{% if page.updated %}{% if page.lang == 'en' %}Updated {% else %}更新于 {% endif %}{% endif %}{{ article_date | date: '%Y-%m-%d' }}</time>{% endif %}
         {% if page.paper.venue %}<span class="muted">{{ page.paper.venue | escape }}</span>{% endif %}
         {% if page.paper.tier %}<span class="label">{{ page.paper.tier | escape }}</span>{% endif %}
         {% if page.sample %}<span class="label">{% if page.lang == 'en' %}Sample issue{% else %}预览样例{% endif %}</span>{% endif %}
@@ -28,8 +35,10 @@ layout: default
       <p><cite>{% if page.paper.url %}<a href="{{ page.paper.url | escape }}">{{ page.paper.title | escape }}</a>{% else %}{{ page.paper.title | escape }}{% endif %}</cite></p>
     {% endif %}
     {% if page.coverage %}<p class="muted">{{ page.coverage | escape }}</p>{% endif %}
+    {% if reading %}{% include reading-actions.html %}{% endif %}
   </header>
   <div class="article-body prose">
     {{ content }}
   </div>
+  {% if reading %}{% include reading-next.html %}{% endif %}
 </article>

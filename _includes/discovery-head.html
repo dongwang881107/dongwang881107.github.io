@@ -1,0 +1,32 @@
+{% assign public_title = page.title | default: site.title | strip_html %}
+{% assign public_desc = page.description | default: page.summary | default: default_description | strip_html | normalize_whitespace %}
+{% assign public_image = '/assets/images/dong-wang.jpg' %}
+{% if page.section == 'knowledge' or page.group_area == 'lab' %}{% assign public_image = '/assets/images/group/eit-irregular-domain-mesh.png' %}{% endif %}
+{% assign public_url = page.url | absolute_url %}
+<link rel="alternate" type="application/rss+xml" href="{{ locale_prefix | append: '/feed.xml' | relative_url }}" title="{% if page.lang == 'en' %}Literature and research notes{% else %}文献热点与知识库{% endif %} · RSS">
+<meta property="og:title" content="{{ public_title | escape }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:description" content="{{ public_desc | escape }}">
+<meta property="og:type" content="{% if page.layout == 'article' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ public_url | escape }}">
+<meta property="og:image" content="{{ public_image | absolute_url | escape }}">
+<meta name="twitter:card" content="summary">
+{% if page.layout == 'article' or page.section == 'home' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.section == 'home' %}ProfilePage{% else %}Article{% endif %}",
+  "name": {{ public_title | jsonify }},
+  "description": {{ public_desc | jsonify }},
+  "url": {{ public_url | jsonify }},
+  {% if page.section == 'home' %}
+  "mainEntity": {"@type":"Person","name":"Dong Wang","alternateName":"王冬","affiliation":{"@type":"CollegeOrUniversity","name":{{ site.data.cv.appointments.first.institution[page.lang] | jsonify }}}},
+  {% else %}
+  "headline": {{ public_title | jsonify }},
+  {% if page.updated %}"dateModified": {{ page.updated | date: '%Y-%m-%d' | jsonify }},{% elsif page.date %}"datePublished": {{ page.date | date_to_xmlschema | jsonify }},{% endif %}
+  {% if page.paper.url %}"citation": {"@type":"ScholarlyArticle","name":{{ page.paper.title | jsonify }},"url":{{ page.paper.url | jsonify }}{% if page.paper.doi %},"identifier":{{ page.paper.doi | jsonify }}{% endif %}},{% endif %}
+  {% endif %}
+  "inLanguage": {{ page.lang | jsonify }}
+}
+</script>
+{% endif %}

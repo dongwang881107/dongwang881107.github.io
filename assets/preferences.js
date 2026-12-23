@@ -72,3 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+document.addEventListener('keydown', event => {
+  if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== 'k') return;
+  const link = document.querySelector('.site-search-link');
+  if (!link) return;
+  event.preventDefault();
+  const field = document.getElementById('site-query');
+  if (field) field.select();
+  else location.assign(link.href);
+});

@@ -1,4 +1,4 @@
-import { renderComparison, watchComparison } from './plots.js?v=mesh-1';
+import { renderComparison, watchComparison } from './plots.js?v=algorithms-1';
 
 const initialDelay = 100;
 
@@ -51,34 +51,53 @@ function startLab(root) {
   };
 
   function syncFields() {
-    const drift = fields.experiment.value === 'drift';
-    for (const [selector, hide] of [['[data-live-models]', drift], ['[data-live-drift]', !drift]]) {
-      for (const label of form.querySelectorAll(selector)) {
+    const experiment = fields.experiment.value;
+    form.querySelector('[data-algorithm-row]').hidden = experiment !== 'algorithms';
+    for (const type of ['models', 'drift', 'algorithms']) {
+      for (const label of form.querySelectorAll('[data-live-' + type + ']')) {
+        const { iterations, lambda } = label.dataset;
+        const hide = type !== experiment ||
+          (iterations !== undefined && fields['method' + iterations].value !== 'landweber') ||
+          (lambda !== undefined && fields['method' + lambda].value === 'landweber');
         label.hidden = hide;
         label.querySelector('input, select').disabled = hide;
       }
     }
-    root.querySelector('[data-drift-study]').hidden = !drift;
-    note.textContent = copy[drift ? 'drift' : fields.mode.value];
+    root.querySelector('[data-drift-study]').hidden = experiment !== 'drift';
+    root.querySelector('[data-noise-example]').hidden = experiment !== 'algorithms';
+    note.textContent = copy[experiment === 'models' ? fields.mode.value : experiment];
     for (const axis of ['x', 'y']) {
       form.querySelector('[data-live-coordinate="' + axis + '"]').value = fields[axis].value;
     }
   }
 
   function settingsFromForm() {
-    return {
+    const shared = {
       experiment: fields.experiment.value,
-      mode: fields.mode.value,
       protocol: fields.protocol.value,
       mesh: Number(fields.mesh.value),
       currentA: Number(fields.currentMA.value) / 1000,
-      modelA: fields.modelA.value,
-      modelB: fields.modelB.value,
       baseZ: fields.baseZ.valueAsNumber,
-      driftZ: fields.driftZ.disabled ? fields.baseZ.valueAsNumber : fields.driftZ.valueAsNumber,
-      electrode: Number(fields.electrode.value),
       x: Number(fields.x.value) / 100,
       y: Number(fields.y.value) / 100,
+    };
+    if (shared.experiment === 'algorithms') {
+      const algorithm = { noisePercent: fields.noisePercent.valueAsNumber, seed: fields.seed.valueAsNumber };
+      for (const side of ['A', 'B']) {
+        const method = fields['method' + side].value;
+        const parameter = (method === 'landweber' ? 'iterations' : 'lambda') + side;
+        algorithm['method' + side] = method;
+        algorithm[parameter] = fields[parameter].valueAsNumber;
+      }
+      return { ...shared, ...algorithm };
+    }
+    return {
+      ...shared,
+      mode: fields.mode.value,
+      modelA: fields.modelA.value,
+      modelB: fields.modelB.value,
+      driftZ: fields.driftZ.disabled ? fields.baseZ.valueAsNumber : fields.driftZ.valueAsNumber,
+      electrode: Number(fields.electrode.value),
     };
   }
 
@@ -154,7 +173,8 @@ function startLab(root) {
       results.hidden = true;
       driveLabel.hidden = true;
       results.setAttribute('aria-busy', 'false');
-      setStatus('invalid', copy.invalid);
+      const algorithmError = fields.experiment.value === 'algorithms' && fields.baseZ.validity.valid;
+      setStatus('invalid', algorithmError ? copy.invalidAlgorithm : copy.invalid);
       return;
     }
     setStatus('busy', displayed ? copy.update : copy.start);
@@ -178,7 +198,7 @@ function startLab(root) {
   }
 
   try {
-    solver = new Worker(new URL('./worker.js?v=mesh-1', import.meta.url), { type: 'module' });
+    solver = new Worker(new URL('./worker.js?v=algorithms-1', import.meta.url), { type: 'module' });
   } catch {
     stop();
     return;

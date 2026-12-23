@@ -1,4 +1,4 @@
-import { createExperimentSolver, solveComparison } from './solver.js?v=mesh-1';
+import { createExperimentSolver, solveComparison } from './solver.js?v=algorithms-1';
 
 // Use the same four disk meshes as the contact drift study. Keep only the
 // active refined mesh so that its inverse cache can be released on a switch.

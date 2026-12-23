@@ -1,0 +1,78 @@
+.finder, .hub { max-width: 58rem; }
+.finder [hidden], .hub [hidden] { display: none; }
+.finder-box, .lesson {
+  background: var(--soft); border: 1px solid var(--line); border-radius: .42rem;
+  padding: clamp(.8rem, 3vw, 1.4rem);
+}
+.finder-form, .lesson-knobs {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center; gap: .7rem; margin: .85rem 0;
+}
+.finder button, .finder input[type="search"], .finder select, .lesson button {
+  font: inherit; border: 1px solid var(--line); color: var(--ink); background: var(--paper);
+  padding: .5rem .78rem; border-radius: .27rem; max-width: 100%; min-width: 0;
+}
+.finder button, .lesson button { color: var(--accent); cursor: pointer; }
+.finder button:disabled { opacity: .65; cursor: default; }
+.finder button:hover, .lesson button:hover { border-color: var(--accent); }
+.finder [data-suggestions] button, .finder [data-clear] { font-size: .88rem; padding: .22rem .7rem; }
+.finder-tabs, .finder-status, .finder [data-suggestions]:not([hidden]), .finder [data-history-options]:not([hidden]),
+.hub-links, .hub-files li, .hub-papers li {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem;
+}
+.finder-tabs a { text-decoration: none; padding-block: .18rem; color: var(--muted); }
+.finder-tabs [aria-current] { color: var(--accent); font-weight: 650; box-shadow: 0 2px var(--accent); }
+.finder [data-suggestions] { gap: .4rem; }
+.finder [data-history-options] { margin-top: .6rem; }
+.finder-status { justify-content: space-between; margin: 1.25rem 0 .6rem; }
+.finder-status, .result-meta, .finder [data-local-options], .hub figcaption, .hub small {
+  font-size: .9rem; color: var(--muted);
+}
+.finder-results, .hub-files, .hub-papers { list-style: none; margin: 0 0 .75rem; padding: 0; }
+.finder-results li, .hub-files li, .hub-papers li {
+  padding: 1rem 0; border-top: 1px solid var(--line);
+}
+.finder-results li > a { font-weight: 650; font-size: 1.08rem; text-decoration: none; }
+.finder-results li > a:hover { text-decoration: underline; }
+.finder-results p { margin-top: .25rem; }
+.hub-jumps { font-weight: 600; margin-bottom: 1.4rem; }
+.hub section { border-top: 1px solid var(--line); padding-block: 1.65rem; }
+.hub h2 { font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 1.85rem); }
+.hub h3 { font-size: 1.16rem; margin-top: 1.6rem; }
+.hub p { margin-block: .7rem; }
+.hub-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+.hub-feature img { background: white; border: 1px solid var(--line); }
+.hub figcaption { margin-top: .5rem; }
+.hub section .hub-links + * { margin-top: .75rem; }
+.hub-files { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2rem; }
+.hub-files li, .hub-papers li { justify-content: space-between; gap: .6rem 1rem; }
+.hub-files li > div:first-child { flex: 1 1 11rem; }
+.hub-files small { display: block; }
+.hub-files .hub-links { gap: .65rem; font-size: .9rem; }
+.hub-papers a:first-child { flex: 1 1 34rem; color: var(--ink); text-decoration: none; }
+.hub-papers a:first-child:hover { text-decoration: underline; }
+.hub-papers a + a { font-size: .95rem; }
+.hub #topics .hub-links { margin-bottom: 1rem; }
+.lesson-math { color: var(--accent); font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.2rem; }
+.lesson { --contrast-bar: #c06023; --contrast-bar: light-dark(#b44e10, #ffaa62); }
+.lesson-knobs { grid-template-columns: 1fr 1fr auto; column-gap: 2rem; margin-top: 0; }
+.lesson-knobs output { float: right; font-variant-numeric: tabular-nums; }
+.lesson-knobs input { display: block; margin: .5rem 0 0; width: 100%; accent-color: var(--accent); }
+.lesson-legend, .lesson-metrics { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; }
+.lesson-legend span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; background: var(--accent); margin-right: .38rem; }
+.lesson-legend span + span::before { background: var(--contrast-bar); }
+.lesson svg { display: block; color: var(--ink); fill: currentColor; max-width: 42rem; width: 100%; margin: .6rem auto; }
+.lesson-metrics { padding: .8rem 0; border-block: 1px solid var(--line); }
+.lesson-metrics strong { margin-left: .6rem; font-variant-numeric: tabular-nums; font-size: 1.12rem; }
+.lesson details { margin-top: .75rem; overflow-x: auto; }
+.lesson summary { cursor: pointer; color: var(--accent); }
+.lesson table { width: 100%; margin-top: .7rem; text-align: right; font-variant-numeric: tabular-nums; }
+.lesson td, .lesson th { padding: .23rem .3rem; white-space: nowrap; }
+@media (max-width: 48rem) {
+  .hub-feature, .hub-files, .lesson-knobs { grid-template-columns: minmax(0, 1fr); }
+  .lesson-knobs button { justify-self: start; }
+  .finder-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .finder-form input { grid-column: 1 / -1; }
+  .finder-tabs { gap: .45rem .85rem; }
+  .lesson svg { font-size: 21px; }
+}

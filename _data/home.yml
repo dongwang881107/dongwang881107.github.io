@@ -27,6 +27,7 @@ zh:
     - title: 电阻抗成像与反问题
       description: 从边界电压重建电导率，分析电极接触、边界形状和激励方式对重建的影响。
       links:
+        - { label: 算法对比, url: '/group/research/eit-lab/?experiment=algorithms#experiment-settings' }
         - { label: 接触漂移实验, url: '/group/research/eit-lab/?experiment=drift#experiment-settings' }
         - { label: 专题解析, url: /knowledge/eit/contact-impedance-drift/ }
     - title: 医学影像重建
@@ -69,6 +70,7 @@ en:
     - title: Electrical impedance tomography and inverse problems
       description: How do electrode contact, boundary geometry and drive patterns affect conductivity estimates from boundary voltages?
       links:
+        - { label: Compare solvers, url: '/group/research/eit-lab/?experiment=algorithms#experiment-settings' }
         - { label: Contact drift experiment, url: '/group/research/eit-lab/?experiment=drift#experiment-settings' }
         - { label: Research note, url: /knowledge/eit/contact-impedance-drift/ }
     - title: Medical image reconstruction

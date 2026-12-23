@@ -1,0 +1,13 @@
+{% assign reading_prefix = '' %}
+{% if page.lang == 'en' %}{% assign reading_prefix = '/en' %}{% endif %}
+<header class="page-header reading-heading">
+  <h1>{{ page.title | escape }}</h1>
+  <a class="reading-feed" href="{{ '/feed.xml' | prepend: reading_prefix | relative_url }}">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="3" cy="13" r="1" fill="currentColor"/>
+      <path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12"/>
+    </svg>
+    {% if page.lang == 'en' %}RSS feed{% else %}RSS 订阅{% endif %}
+  </a>
+  <p>{{ page.description | escape }}</p>
+</header>

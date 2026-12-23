@@ -64,7 +64,7 @@
     {% for person in group.people %}
       {% assign person_name = person.name[page.lang] %}
       {% assign person_affiliation = person.affiliation[page.lang] %}
-      <li class="group-person{% if person.lead %} group-person-lead{% endif %}">
+      <li id="member-{{ forloop.index }}" class="group-person{% if person.lead %} group-person-lead{% endif %}">
         {% if person.photo %}
           <img src="{{ person.photo.path | relative_url }}" width="{{ person.photo.width }}" height="{{ person.photo.height }}" alt="" loading="lazy" decoding="async">
         {% endif %}

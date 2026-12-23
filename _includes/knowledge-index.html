@@ -1,29 +1,63 @@
-{% include section-heading.html %}
+{% include reading-header.html %}
 {% assign copy = site.data.archive_labels[page.lang].knowledge %}
-
 {% assign notes = site.knowledge_notes | where: 'lang', page.lang | sort: 'updated' | reverse %}
+{% assign en_reading = false %}
+{% if page.lang == 'en' %}{% assign en_reading = true %}{% endif %}
+
 {% if notes.size > 0 %}
-  {% assign topics = notes | group_by: 'topic' %}
-  {% for topic in topics %}
-    {% assign days = topic.items | group_by: 'updated' %}
-    <section class="content-section">
-      <h2>{{ topic.name | default: copy.other_notes | escape }}</h2>
-      <ul class="archive-list">
+  <div class="reading-index" data-knowledge>
+    <nav class="reading-routes" aria-labelledby="knowledge-paths" hidden>
+      <h2 id="knowledge-paths">{% if en_reading %}EIT reading paths{% else %}EIT 阅读路径{% endif %}</h2>
+      <div>
+        <a data-path="" aria-current="page" href="{{ page.url | relative_url }}">
+          {% if en_reading %}Newest first{% else %}最新在前{% endif %}
+        </a>
+        {% for path in site.data.reading_paths %}
+          <a data-path="{{ path.id }}" href="{{ page.url | relative_url }}?path={{ path.id }}">{{ path.title[page.lang] | escape }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+    <section aria-labelledby="knowledge-list-title">
+      <h2 id="knowledge-list-title" tabindex="-1">{% if en_reading %}All notes{% else %}全部专题{% endif %}</h2>
+      <ol class="archive-list" data-notes>
+        {% assign days = notes | group_by: 'updated' %}
         {% for day in days %}
           {% assign day_notes = day.items | sort: 'series_order' | reverse %}
           {% for note in day_notes %}
-            <li class="archive-item">
+            <li class="archive-item" data-note="{{ note.url | replace_first: '/en/', '/' | escape }}">
+              <p class="muted">
+                {{ note.topic | default: copy.other_notes | escape }}
+                {% if note.updated %} · {{ copy.updated | escape }} <time datetime="{{ note.updated | date: '%Y-%m-%d' }}">{{ note.updated | date: '%Y-%m-%d' }}</time>{% endif %}
+              </p>
               <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
               {% if note.summary %}<p>{{ note.summary | escape }}</p>{% endif %}
-              {% if note.updated %}
-                <p class="muted">{{ copy.updated | escape }} <time datetime="{{ note.updated | date: '%Y-%m-%d' }}">{{ note.updated | date: '%Y-%m-%d' }}</time></p>
-              {% endif %}
             </li>
           {% endfor %}
         {% endfor %}
-      </ul>
+      </ol>
     </section>
-  {% endfor %}
+    {% for path in site.data.reading_paths %}
+      <aside class="reading-related" data-route="{{ path.id }}" data-order="{{ path.notes | join: ' ' | escape }}"
+          data-question="{{ path.question[page.lang] | escape }}" hidden>
+        <div>
+          <h3>{% if en_reading %}Related highlights{% else %}延伸阅读{% endif %}</h3>
+          {% if path.bridge %}<p>{{ path.bridge[page.lang] | escape }}</p>{% endif %}
+          <ul>
+            {% for date_key in path.issues %}
+              {% assign issue_url = reading_prefix | append: '/literature/' | append: date_key | append: '/' %}
+              {% assign issue = site.literature | where: 'url', issue_url | first %}
+              {% if issue %}<li><a href="{{ issue.url | relative_url }}">{{ issue.title | escape }}</a></li>{% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>{% if en_reading %}Try the EIT lab{% else %}在线实验{% endif %}</h3>
+          <a href="{{ path.experiment | prepend: reading_prefix | relative_url | escape }}">{{ path.action[page.lang] | escape }} <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    {% endfor %}
+  </div>
+  <script defer src="{{ '/assets/reading-index.js' | relative_url }}"></script>
 {% else %}
   <section class="content-section" aria-labelledby="knowledge-topics">
     <h2 id="knowledge-topics">{{ copy.planned_topics | escape }}</h2>

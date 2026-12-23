@@ -33,6 +33,8 @@ const labels = {
     voltageShift: 'Voltage change vs. A',
     differenceRms: 'Voltage difference from reference (RMS)',
     residual: 'Voltage fit residual (RMS)',
+    cleanResidual: 'Residual against clean voltages (RMS)',
+    algorithmScope: (rms, seed) => `Both methods use all channels. Noise RMS is ${rms} mV (seed ${seed}). Compare the fit to the observed voltages with the error against the true conductivity.`,
     truthError: 'Conductivity error vs. truth',
     fieldRms: 'Conductivity error (RMS)',
     apparentRms: 'Apparent conductivity change (RMS)',
@@ -72,6 +74,8 @@ const labels = {
     voltageShift: '整组电压相对 A 的变化',
     differenceRms: '相对参考帧的电压差（均方根）',
     residual: '电压拟合残差（均方根）',
+    cleanResidual: '对无噪声电压的残差（均方根）',
+    algorithmScope: (rms, seed) => `两组共用全部通道，噪声均方根为 ${rms} mV（种子 ${seed}）。请对照观测电压的拟合残差和电导率相对真值的误差。`,
     truthError: '相对真值的电导率误差',
     fieldRms: '电导率误差（均方根）',
     apparentRms: '表观电导率变化（均方根）',
@@ -461,19 +465,21 @@ function voltageKey(el, fits, text) {
 
 function updateMetrics(node, result, text, format) {
   if (!node) return;
-  const { cases: { A, B }, reconstructionKind } = result;
+  const { cases: { A, B }, reconstructionKind, measurement } = result;
   const r = reconstructionKind;
   const rows = [
-    [text.voltageShift, 'voltageChangePercent', '%'],
+    ...(!measurement ? [[text.voltageShift, 'voltageChangePercent', '%']] : []),
     [text.differenceRms, 'differenceMv', ' mV'],
     [text.residual, 'fitResidualMv', ' mV'],
+    ...(measurement ? [[text.cleanResidual, 'cleanResidualMv', ' mV']] : []),
     [text.truthError, 'relativeErrorPercent', '%'],
     [r === 'difference' ? text.apparentRms : text.fieldRms, 'artifactRmsSm', ' S/m']
   ];
   const table = document.createElement('table');
   table.className = 'eit-live-metrics-table';
   const caption = table.createCaption();
-  caption.textContent = r === 'difference' ? text.driftScope : text.fitScope;
+  caption.textContent = measurement ? text.algorithmScope(format(measurement.noiseRmsMv), measurement.seed)
+    : r === 'difference' ? text.driftScope : text.fitScope;
   const headings = table.createTHead().insertRow();
   for (const name of [text.metric, 'A', 'B']) {
     const th = document.createElement('th');
@@ -512,6 +518,12 @@ function updateMetrics(node, result, text, format) {
   node.replaceChildren(table);
 }
 
+function algorithmTitle(side, { method, iterations, lambda }) {
+  const name = { tikhonov: 'Tikhonov', noser: 'NOSER', landweber: 'Landweber' }[method];
+  const tuning = method === 'landweber' ? 'N = ' + iterations : 'λ = ' + lambda;
+  return `${side} · ${name} · ${tuning}`;
+}
+
 export function renderComparison(root, result, settings, driveIndex = 0) {
   const en = (root.ownerDocument.documentElement.lang || 'zh').toLowerCase().startsWith('en');
   const text = labels[en ? 'en' : 'zh'];
@@ -521,7 +533,8 @@ export function renderComparison(root, result, settings, driveIndex = 0) {
   const { mesh, truth, protocol, cases: { A, B }, reconstructionKind } = result;
   const i = Math.max(0, Math.min(protocol.drives.length - 1, Number(driveIndex) || 0));
   const drive = protocol.drives[i];
-  const fits = settings.experiment === 'models' && settings.mode === 'inverse';
+  const algorithms = settings.experiment === 'algorithms';
+  const fits = algorithms || (settings.experiment === 'models' && settings.mode === 'inverse');
   const isDifference = reconstructionKind === 'difference';
   const colors = themeColors(root);
   const reconRange = isDifference
@@ -537,7 +550,9 @@ export function renderComparison(root, result, settings, driveIndex = 0) {
   const stable = isDifference && settings.driftZ === settings.baseZ;
   const driftElectrode = isDifference && !stable ? Number(settings.electrode) : null;
   const driftLabel = driftElectrode ? ` ${text.driftElectrode(driftElectrode)}` : '';
-  const mapTitles = stable ? { ...text.differenceTitles, b: text.stableB }
+  const mapTitles = algorithms
+    ? { ...text.absoluteTitles, a: algorithmTitle('A', A.algorithm), b: algorithmTitle('B', B.algorithm) }
+    : stable ? { ...text.differenceTitles, b: text.stableB }
     : isDifference ? text.differenceTitles : text.absoluteTitles;
   for (const [key, label] of Object.entries(mapTitles)) {
     const title = select(root, 'map-title', key);

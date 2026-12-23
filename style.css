@@ -333,3 +333,45 @@ a:hover { color: var(--accent-hover); }
   .article-body { max-width: none; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+.site-search-link { display: grid; place-items: center; min-height: 2.75rem; min-width: 2rem; color: var(--ink); }
+.footer-discovery { display: flex; gap: 1em; font-size: .9rem; }
+@media (max-width: 71rem) and (min-width: 65.01rem) {
+  .site-nav { column-gap: .85rem; }
+  .header-inner { column-gap: .75rem; }
+}
+@media (max-width: 26rem) {
+  .site-preferences { gap: .43rem; }
+  .brand { font-size: 1.04rem; gap: .35rem; }
+  .site-search-link { min-width: 1.75rem; }
+}
+
+.reader-tools:not([hidden]), .reading-next nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+}
+.reader-tools { font-size: .9rem; margin-top: .35rem; }
+.reader-tools button, .copy-citation {
+  font: inherit; cursor: pointer; background: var(--soft); border: 1px solid transparent;
+  color: var(--accent); border-radius: .25rem; padding: .27rem .6rem;
+}
+.reader-tools button:hover, .copy-citation:hover { border-color: var(--accent); }
+.reader-tools [aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.reader-tools button:disabled { opacity: .65; cursor: default; }
+.reader-tools output, .reading-next small { color: var(--muted); }
+.reader-tools input { width: 100%; }
+.reader-tools dialog {
+  background: var(--paper); color: var(--ink); max-width: min(22rem, 90vw);
+  padding: 1.45rem; border: 1px solid var(--line); text-align: center; border-radius: .5rem;
+}
+.reader-tools dialog::backdrop { background: #0f1a29a6; }
+.reader-tools dialog img { margin: .8rem auto; }
+.reader-tools dialog p { margin-bottom: 1rem; }
+.reading-next { margin-top: 2.25rem; border-top: 1px solid var(--line); }
+.reading-next section { background: var(--soft); padding: 1.15rem; margin-top: 1.3rem; }
+.reading-next h2 { font-size: 1.12rem; margin-bottom: .5rem; }
+.reading-next .label { display: inline-block; margin: .3rem .5rem 0 0; }
+.reading-next ul { margin-block: .65rem; padding-left: 1.3rem; }
+.reading-next nav { align-items: start; margin-block: 1.25rem; }
+.reading-next nav a { flex: 1 1 17rem; }
+.reading-next small { display: block; }
+@media print { .reader-tools:not([hidden]), .reading-next, .copy-citation { display: none; } }

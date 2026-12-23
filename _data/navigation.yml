@@ -75,3 +75,10 @@
   url: /links/
   summary: 文献检索、写作和科研工具
   summary_en: Research, writing and reference tools
+- id: research-hub
+  menu: resources
+  label: 研究项目与开放资源
+  label_en: Projects & open resources
+  url: /research/
+  summary: 项目论文、开放代码、实验数据与交互教学
+  summary_en: Papers, code, experimental data and interactive lessons

@@ -1,10 +1,17 @@
-<article class="archive-item">
+{% assign original = include.issue %}
+{% assign translation = site.literature | where: 'url', original.alternate_url | first %}
+{% capture subject_text %}{{ original.title }} {{ original.paper.title }} {{ original.topics | join: ' ' }} {{ translation.title }} {{ translation.topics | join: ' ' }}{% endcapture %}
+<article class="archive-item"
+  data-topics="{{ subject_text | strip | escape }}"
+  data-tier="{{ original.paper.tier | escape }} {{ translation.paper.tier | escape }}"
+  data-paper="{{ original.paper.doi | escape }} {{ original.paper.arxiv | escape }} {{ original.paper.url | escape }} {{ translation.paper.venue | escape }} {{ translation.summary | escape }}{% if original.paper.doi %}{% for author in site.data.entity_links.paper_authors[original.paper.doi] %} {{ author.names | join: ' ' | escape }}{% endfor %}{% endif %}">
   <p class="muted">
-    <time datetime="{{ include.issue.date | date: '%Y-%m-%d' }}">{{ include.issue.date | date: '%Y-%m-%d' }}</time>
-    {% if include.issue.paper.venue %} · {{ include.issue.paper.venue | escape }}{% endif %}
-    {% if include.issue.paper.tier %}<span class="label">{{ include.issue.paper.tier | escape }}</span>{% endif %}
-    {% if include.issue.sample %}<span class="label">{{ site.data.archive_labels[page.lang].literature.sample | escape }}</span>{% endif %}
+    <time datetime="{{ original.date | date: '%Y-%m-%d' }}">{{ original.date | date: '%Y-%m-%d' }}</time>
+    {% if original.paper.venue %} · {{ original.paper.venue | escape }}{% endif %}
+    {% if original.paper.tier %}<span class="label">{{ original.paper.tier | escape }}</span>{% endif %}
+    {% if original.sample %}<span class="label">{{ site.data.archive_labels[page.lang].literature.sample | escape }}</span>{% endif %}
   </p>
-  <h3><a href="{{ include.issue.url | relative_url }}">{{ include.issue.title | escape }}</a></h3>
-  {% if include.issue.summary %}<p>{{ include.issue.summary | escape }}</p>{% endif %}
+  <h3><a href="{{ original.url | relative_url }}">{{ original.title | escape }}</a></h3>
+  {% if original.summary %}<p>{{ original.summary | escape }}</p>{% endif %}
+  {% if original.topics.size > 0 %}<p class="reading-tags">{{ original.topics | join: ' · ' | escape }}</p>{% endif %}
 </article>

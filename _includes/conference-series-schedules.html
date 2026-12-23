@@ -1,12 +1,12 @@
-<section class="conference-series-directory" aria-labelledby="conference-series-heading">
+<section class="conference-series-directory" aria-labelledby="conference-series-heading" data-phases="{{ wb.phases | jsonify | escape }}">
   <h3 id="conference-series-heading">{{ wb.directory }}</h3>
   <p class="conference-date-note">{{ wb.directory_note }}</p>
   {% for item in include.series %}
-    <details class="conference-archive-year" id="future-{{ item.id | escape }}">
+    <details class="conference-archive-year" id="future-{{ item.id | escape }}" data-cfp="{{ item.cfp | escape }}">
       <summary>
         <strong>{{ item.name | escape }} {% if item.year %}{{ item.year }}{% else %}· {{ wb.next }}{% endif %}</strong>
         <span class="conference-series-phase">{{ wb.phases[item.phase] | escape }}</span>
-        {% if item.next %}<span class="conference-series-next">{{ item.next.start }}{% if item.next.end and item.next.end != item.next.start %} – {{ item.next.end }}{% endif %} · {% if page.lang == 'en' %}{{ item.next.en | escape }}{% else %}{{ item.next.zh | escape }}{% endif %}</span>{% endif %}
+        <span class="conference-series-next">{% if item.next %}{{ item.next.start }}{% if item.next.end and item.next.end != item.next.start %} – {{ item.next.end }}{% endif %} · {% if page.lang == 'en' %}{{ item.next.en | escape }}{% else %}{{ item.next.zh | escape }}{% endif %}{% endif %}</span>
       </summary>
       <div class="conference-series-body">
         <p>{% if item.cfp == 'published' %}{{ wb.announcement }}{% else %}{{ wb.no_cfp }}{% endif %} · {{ wb.reviews[item.reviews] }}</p>
@@ -19,7 +19,7 @@
         {% if item.milestones.size > 0 %}
           <ul class="conference-milestones">
             {% for event in item.milestones %}
-              <li><span><time datetime="{{ event.start }}">{{ event.start }}</time>{% if event.end and event.end != event.start %} – <time datetime="{{ event.end }}">{{ event.end }}</time>{% endif %}{% if event.clock %} {{ event.clock }} · {{ copy.beijing }}{% elsif event.timezone %} · {{ event.timezone | escape }}{% endif %}</span>
+              <li{% if event.confidence == 'verified' %} data-milestone="{{ event.type | escape }}" data-first="{{ event.first }}" data-expires="{{ event.expires }}"{% endif %}><span><time datetime="{{ event.start }}">{{ event.start }}</time>{% if event.end and event.end != event.start %} – <time datetime="{{ event.end }}">{{ event.end }}</time>{% endif %}{% if event.clock %} {{ event.clock }} · {{ copy.beijing }}{% elsif event.timezone %} · {{ event.timezone | escape }}{% endif %}</span>
                 <a href="{{ event.url | escape }}">{% if page.lang == 'en' %}{{ event.en | escape }}{% else %}{{ event.zh | escape }}{% endif %}</a>{% if event.confidence != 'verified' %}<small>{{ wb.tentative }}</small>{% endif %}</li>
             {% endfor %}
           </ul>

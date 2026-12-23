@@ -13,6 +13,27 @@ bundle exec jekyll serve
 
 打开终端所示的本地地址。只生成静态文件时，运行 `bundle exec jekyll build`，输出到 `_site/`。
 
+## 构建后检查
+
+在仓库根目录使用 Node.js 22 或更高版本和 Python 3.10 或更高版本运行以下命令。
+
+```sh
+bundle exec jekyll build
+python3 tools/check_site.py _site
+node --test tools/test_eit_solver.mjs tools/test_conference_calendar.cjs
+```
+
+检查脚本离线核对站内路径、锚点、资源、双语互链、结构化数据、两种语言的 RSS 及站点地图。网站如构建到其他目录，把 `_site` 换为该目录。上线后仍需单独核对 GitHub Pages 的构建状态、主域名和 www 的 HTTPS 跳转，以及本次改动的实际页面。
+
+## 搜索、阅读和开放资源
+
+- `/search/` 随站点构建生成，快捷键为 ⌘/Ctrl + K。它读取栏目、文章题名和摘要、专题关键词、作者、论文与代码链接、团队、项目、专利、实验、会议日程和可用工具。会议论文仍由 `/conferences/#view-papers` 按需加载，可带着关键词跳转。示例链接为 `/search/?q=KIT4`、`/search/?q=ICCV&category=calendar`。
+- 文章收藏和阅读记录以去掉语言前缀的路径为键，保存在当前浏览器。记录默认关闭，在 `/search/?view=history` 可开启、暂停或清空，最多保留 50 篇。文章链接和本地生成的二维码使用正式域名。二维码库及其许可证位于 `assets/vendor/`。
+- `/feed.xml` 和 `/en/feed.xml` 分别展示最多 50 篇正式文献热点与知识库专题。更新日期以知识库的 `updated` 或文献的 `date` 为准。样例不进入订阅或站点地图。
+- `_data/reading_paths.yml` 按学习顺序列出 EIT 专题的路径末段、延伸阅读的日期和实验参数链接。添加专题时可选配阅读路径，默认列表按更新时间倒序。同日更新按 `series_order` 降序。文献筛选词与个别日期的归类修正放在 `_data/reading_topics.yml`。来源分区只沿用原条目的 `paper.tier`。
+- `/research/` 汇集 EIT 复算、项目与代码、交互课堂和会议专题。复算文件配置在 `_data/research_resources.yml`，来自已公开的专题。运行前查阅各专题所列的数据来源、依赖和求解器版本。关联论文与代码沿用 `_data/cv.yml` 的 `paper` 和 `code`。交互课堂用固定扰动的八维对角算例演示正则化，EIT 实验使用独立的二维有限元模型。
+- 对比算法从 `/group/research/eit-lab/?experiment=algorithms#experiment-settings` 进入。两组共享一份含噪模拟观测，各自选择 Tikhonov、NOSER 或 Landweber。复现时保留实验链接里的网格、激励、噪声幅度、种子以及算法参数，另可导出本次计算的 JSON。
+
 ## 更新内容
 
 | 栏目 | 从哪里更新 | 详情地址 |
@@ -91,7 +112,9 @@ EIT 在线实验室在浏览器的计算线程内重新求解。实验界面和�
 python3 tools/export_conference_schedule.py "/path/to/meeting-tracker/配置/watchlist.json"
 ```
 
-生成的 `_data/conference_schedule.json` 由中英文会议页共用。默认从源快照的核对日期起显示未来 180 天，也可用 `--as-of YYYY-MM-DD` 和 `--days N` 指定窗口。精确时刻换算为北京时间并保留原时区。官网只给日期时，页面保留原日期。暂定和尚待公布的会议单独列出。各会议详情保留来源快照中的完整日程、投稿系统与有分歧的官方日期。当届阶段和下一项节点使用所选展示起始日推算；改变窗口不改变来源核验日期。
+生成的 `_data/conference_schedule.json` 由中英文会议页和搜索页共用。网站在 `tools/conference_schedule_checks.json` 单独记录从官网核对的变动。仅当来源快照日期与 `snapshot` 一致，且展示起始日不早于核对日时，导出器才在内存中应用这些更新。新快照应重新核对差异，保留原始来源。
+
+默认从适用的最近核对日开始展示未来 180 天。可用 `--as-of YYYY-MM-DD` 和 `--days N` 指定窗口。精确时刻换算为北京时间并保留原始时区，只有日期的节点按全天事项导出。浏览器自动隐藏过期节点。日历可导出单项或全部有效节点，暂定事项单列。下载的 ICS 是当次快照，官网改期后需重新核对。定期复核主办方公告，更新数据后重建站点，避免展示窗口到期。
 
 ## 刷新 CCF 往期回顾
 

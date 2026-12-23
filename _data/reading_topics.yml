@@ -1,0 +1,102 @@
+# Match both editions' topic tags, headings and the original paper title.
+# "include" and "exclude" address ambiguous cases using quoted dates.
+# Source categories match only the existing paper.tier, never the venue name.
+- id: modality
+  title: { zh-CN: 成像模态, en: Modality }
+  options:
+    - id: eit
+      title: { zh-CN: 电阻抗成像, en: EIT }
+      terms: [EIT, 电阻抗成像, electrical impedance tomography]
+      exclude: ['2026-12-19']
+    - id: mri
+      title: { zh-CN: 磁共振, en: MRI }
+      terms: [MRI, 磁共振, magnetic resonance]
+      include: ['2026-12-10', '2026-12-11']
+    - id: ct
+      title: { zh-CN: CT, en: CT }
+      terms: [CT, X-ray computed tomography, 计算机断层扫描]
+      include: ['2026-12-10']
+    - id: pet
+      title: { zh-CN: PET, en: PET }
+      terms: [PET, 正电子发射, positron emission]
+    - id: ultrasound
+      title: { zh-CN: 超声, en: Ultrasound }
+      terms: [超声, ultrasound, echocardiography]
+    - id: electron
+      title: { zh-CN: 电子断层成像, en: Electron tomography }
+      terms: [电子断层, electron tomography, 冷冻电镜, cryo-ET]
+    - id: optical
+      title: { zh-CN: 光学与眼底成像, en: Optical and retinal }
+      terms: [光学, 眼底, 散斑, 扫描衍射, ptychography, retinal, coherent imaging]
+- id: method
+  title: { zh-CN: 研究方法, en: Method }
+  options:
+    - id: inverse
+      title: { zh-CN: 反问题, en: Inverse problems }
+      terms: [逆问题, 反问题, inverse problems, 参数辨识]
+    - id: regularization
+      title: { zh-CN: 正则化, en: Regularization }
+      terms: [正则化, regularization, regularized, Tikhonov]
+    - id: numerical
+      title: { zh-CN: 数值计算, en: Numerical methods }
+      terms: [科学计算, 有限元, 多重网格, 伴随方法, 偏微分方程, numerical PDEs, FEM]
+    - id: neural
+      title: { zh-CN: 神经网络, en: Neural networks }
+      terms: [神经网络, 神经表示, 深度学习, 神经算子, 深度展开, neural network, neural networks, deep learning, transformer, convolution network, PINN, Mamba, Deep Calderón, TomoSegNet]
+      include: ['2026-11-21', '2026-11-27', '2026-11-29', '2026-11-30', '2026-12-08', '2026-12-10', '2026-12-16', '2026-12-18']
+    - id: unrolling
+      title: { zh-CN: 深度展开, en: Deep unrolling }
+      terms: [深度展开, deep unfolding, deep unrolling]
+    - id: calibration
+      title: { zh-CN: 校准与不确定性, en: "Calibration, uncertainty" }
+      terms: [不确定性, 校准, uncertainty, calibration]
+    - id: acquisition
+      title: { zh-CN: 采集与实验设计, en: Acquisition and design }
+      terms: [采样, 投影, 倾角, 有限角度, 缺楔, 实验设计, measurement design, sampling]
+      include: ['2026-11-24', '2026-11-26', '2026-11-28', '2026-12-19']
+- id: task
+  title: { zh-CN: 研究任务, en: Task }
+  options:
+    - id: reconstruction
+      title: { zh-CN: 图像重建, en: Reconstruction }
+      terms: [重建, reconstruction, 相位恢复]
+      include: ['2026-11-28', '2026-12-05']
+      exclude: ['2026-12-11']
+    - id: restoration
+      title: { zh-CN: 图像复原, en: Restoration }
+      terms: [去模糊, 去噪, 超分辨率, 图像复原, image restoration, super-resolution]
+    - id: segmentation
+      title: { zh-CN: 分割与检测, en: "Segmentation, detection" }
+      terms: [分割, 异常检测, segmentation, anomaly detection]
+    - id: registration
+      title: { zh-CN: 图像配准, en: Registration }
+      terms: [配准, registration]
+    - id: synthesis
+      title: { zh-CN: 合成与融合, en: Synthesis and fusion }
+      terms: [合成, 融合, synthesis, fusion, synthetic CT]
+      exclude: ['2026-12-23']
+    - id: measurement
+      title: { zh-CN: 定量评估, en: Quantitative analysis }
+      terms: [定量, 参数辨识, 潮气量, 血流, 微循环, 射血分数, 体积, 纤维化分期]
+      include: ['2026-11-23', '2026-11-26', '2026-12-11']
+    - id: simulation
+      title: { zh-CN: 正演与模拟, en: Forward modeling }
+      terms: [正演, 科学计算, 合成数据, numerical PDEs, forward modelling]
+- id: source
+  title: { zh-CN: 来源标注, en: Source label }
+  options:
+    - id: ccf-a
+      title: { zh-CN: CCF A 类会议, en: CCF A conference }
+      terms: [CCF A 类会议, CCF A conference, CCF-A conference]
+    - id: cas-1
+      title: { zh-CN: 中科院一区, en: CAS Zone 1 }
+      terms: [中科院一区, CAS Zone 1, CAS Tier 1]
+    - id: cas-2
+      title: { zh-CN: 中科院二区, en: CAS Zone 2 }
+      terms: [中科院二区, CAS Zone 2, CAS Tier 2]
+    - id: cas-3
+      title: { zh-CN: 中科院三区, en: CAS Zone 3 }
+      terms: [中科院三区, CAS Zone 3, CAS Tier 3]
+    - id: unmarked
+      title: { zh-CN: 未标注, en: No label }
+      terms: []
