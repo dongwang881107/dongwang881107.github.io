@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% assign lang = page.lang %}
+{% assign hub = site.data.navigation | where: 'id', 'research-hub' | first %}
+{% assign hub_label = hub.label %}
+{% assign hub_url = hub.url %}
+{% if lang == 'en' %}
+  {% assign hub_label = hub.label_en %}
+  {% assign hub_url = hub.url | prepend: '/en' %}
+{% endif %}
+<article class="project-detail">
+  <header class="project-head">
+    <a class="breadcrumbs" href="{{ hub_url | relative_url }}#project-{{ page.project_key }}">← {{ hub_label }}</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p>{{ page.description | escape }}</p>
+    {% include project-art.html id=page.project_key %}
+  </header>
+  {{ content }}
+  <footer class="project-footer">
+    <a href="{{ hub_url | relative_url }}#project-{{ page.project_key }}">← {% if lang == 'en' %}All research projects{% else %}返回科研项目{% endif %}</a>
+    <a href="#main-content">{% if lang == 'en' %}Back to top{% else %}返回顶部{% endif %} ↑</a>
+  </footer>
+</article>

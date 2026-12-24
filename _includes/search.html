@@ -71,6 +71,15 @@
         {% include search-item.html type="site" url=link title=nav.label detail=nav.summary tags=nav.label_en %}
       {% endif %}
     {% endfor %}
+    {% assign projects = site.pages | where: 'lang', lang | where_exp: 'p', 'p.project_key' | sort: 'project_order' %}
+    {% for project in projects %}
+      {% assign counterpart = site.pages | where: 'url', project.alternate_url | first %}
+      {% assign link = project.url | relative_url %}
+      {% capture terms %}{{ project.project_key }} {{ project.keywords }} {{ counterpart.project_title | default: counterpart.title }} {{ counterpart.project_intro | default: counterpart.description }} {{ counterpart.keywords }}{% endcapture %}
+      {% assign project_title = project.project_title | default: project.title %}
+      {% assign intro = project.project_intro | default: project.description %}
+      {% include search-item.html type="project" url=link title=project_title detail=intro meta=project.project_link tags=terms %}
+    {% endfor %}
     {% for event in site.data.conference_schedule.events %}
       {% assign link = root | append: '/conferences/#event-' | append: event.uid %}
       {% capture event_name %}{{ event.conference }} · {% if lang == 'en' %}{{ event.label_en }}{% else %}{{ event.label_zh }}{% endif %}{% endcapture %}

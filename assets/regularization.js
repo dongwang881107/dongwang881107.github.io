@@ -2,6 +2,9 @@
   const lesson = document.querySelector('[data-lesson]');
   if (!lesson) return;
   function keepSection() {
+    // Old links point to sections that can now be collapsed.
+    const panel = document.getElementById(location.hash.slice(1));
+    if (panel?.matches('.project-resources > details')) panel.open = true;
     const link = document.querySelector('[data-set-language]');
     if (link) link.hash = location.hash;
   }

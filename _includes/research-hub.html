@@ -6,21 +6,35 @@
 {% assign report = site.data.group_progress.research[lang] %}
 {% assign resources = site.data.research_resources %}
 {% assign lab_url = root | append: '/group/research/eit-lab/' %}
-<header class="page-header" id="resources-top">
-  <h1>{{ page.title }}</h1>
-  <p>{{ page.description }}</p>
+{% assign projects = site.pages | where: 'lang', lang | where_exp: 'p', 'p.project_key' | sort: 'project_order' %}
+<header class="projects-header" id="resources-top">
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ page.description | escape }}</p>
+  <a href="#open-resources">{% if english %}Open resources{% else %}开放资源{% endif %} <span aria-hidden="true">↓</span></a>
 </header>
-<nav class="hub-links hub-jumps" aria-label="{{ page.title }}">
-  <a href="#eit">{% if english %}EIT experiments{% else %}EIT 实验与数据{% endif %}</a>
-  <a href="#code">{% if english %}Papers and code{% else %}论文与代码{% endif %}</a>
-  <a href="#lesson">{% if english %}Interactive lesson{% else %}交互课堂{% endif %}</a>
-  <a href="#topics">{% if english %}Conference topics{% else %}会议专题检索{% endif %}</a>
-</nav>
-<div class="hub">
-  <section id="eit">
+<ul class="project-grid" role="list">
+  {% for project in projects %}
+    <li id="project-{{ project.project_key }}">
+      <a class="project-card" href="{{ project.url | relative_url }}">
+        {% include project-art.html id=project.project_key %}
+        <h2>{{ project.project_title | default: project.title | escape }}</h2>
+        <p>{{ project.project_intro | default: project.description | escape }}</p>
+        <span class="project-action">{{ project.project_link | escape }} <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<div id="open-resources" class="hub project-resources">
+  <div class="section-heading">
+    <h2>{% if english %}Open resources{% else %}开放资源{% endif %}</h2>
+    <a href="#resources-top">{% if english %}Back to projects{% else %}返回项目{% endif %} ↑</a>
+  </div>
+  <details id="eit">
+    <summary>{% if english %}EIT experiments and data{% else %}EIT 实验与数据{% endif %}</summary>
     <div class="hub-feature">
       <div>
-        <h2>{% if english %}EIT from measurements to images{% else %}电阻抗成像，从测量到重建{% endif %}</h2>
+        <h3>{% if english %}EIT from measurements to images{% else %}电阻抗成像，从测量到重建{% endif %}</h3>
         <p>{% if english %}Can a change in electrode contact look like a target? Start with a simulated tank, then check how the electrode model and reconstruction method affect the image.{% else %}电极接触的变化，为什么会被误判为槽内目标？先从盐水槽动画观察测量过程，再用同一组电压比较不同反演算法。{% endif %}</p>
         <div class="hub-links">
           <a href="{{ lab_url }}#tank-animation">{% if english %}3D tank{% else %}三维水槽{% endif %}</a>
@@ -51,9 +65,9 @@
         </li>
       {% endfor %}
     </ul>
-  </section>
-  <section id="code">
-    <h2>{% if english %}Imaging research and open code{% else %}成像研究与开放代码{% endif %}</h2>
+  </details>
+  <details id="code">
+    <summary>{% if english %}Papers and open code{% else %}论文与开放代码{% endif %}</summary>
     {% assign pet = site.data.cv.projects.first %}
     <p><a href="{{ root }}/publications/#projects">{{ pet.title[lang] | escape }}</a><br><small>{{ pet.details[lang] | escape }}</small></p>
     <p>{% if english %}The following papers cover PET/CT, dynamic MRI, fingerprinting and image restoration. Each links to its own code repository.{% else %}以下论文涵盖低剂量 PET/CT、动态 MRI、磁共振指纹成像和图像恢复，每篇均附对应的代码仓库。{% endif %}</p>
@@ -66,9 +80,9 @@
       {% endfor %}
     </ul>
     <a href="{{ root }}/publications/?code=1#papers">{% if english %}Authors, publication details and citations{% else %}查看作者、出版信息和引用{% endif %} →</a>
-  </section>
-  <section id="lesson">
-    <h2>{% if english %}Why does a better fit sometimes give a worse image?{% else %}交互课堂 · 为什么拟合更好，重建反而更差？{% endif %}</h2>
+  </details>
+  <details id="lesson">
+    <summary>{% if english %}Interactive lesson · Why can a better fit give a worse image?{% else %}交互课堂 · 为什么拟合更好，重建反而更差？{% endif %}</summary>
     <p>{% if english %}In eight singular directions, the forward model scales each true coefficient by sᵢ. The smallest singular value is 1/128 of the largest. With fixed noise, decrease λ and watch which coefficients move first.{% else %}把反问题拆成八个奇异方向。正演把每项真实系数乘以 sᵢ，最小奇异值是最大奇异值的 1/128。先固定噪声，调小 λ，观察哪些系数最先偏离真值。{% endif %}</p>
     <p class="lesson-math">yᵢ = sᵢ xᵢ + εᵢ　 ·　 x̂ᵢ = sᵢ yᵢ / (sᵢ² + λ²)</p>
     <div class="lesson" data-lesson hidden>
@@ -91,9 +105,9 @@
     <p>{% if english %}When λ is small relative to sᵢ, the noise term approaches εᵢ / sᵢ. The weakest direction amplifies it most. Both percentages use the Euclidean norm, relative to the noisy observations and the true coefficients, respectively.{% else %}当 λ 远小于 sᵢ 时，重建中的噪声项接近 εᵢ / sᵢ。奇异值越小，噪声放大得越明显。图中两个百分比分别用数据残差和重建误差的二范数除以含噪观测和真实系数的二范数。{% endif %}</p>
     <p>{% if english %}Set the noise to zero and repeat. A smaller λ now recovers the weak components more accurately. This diagonal example uses synthetic data. In the EIT experiment, compare two regularization strengths at 4% voltage noise using a different, finite-element model.{% else %}把噪声调到零再试一次。此时减小 λ 能更准确地恢复弱分量。课堂使用合成对角算例，进入 EIT 实验后，可在有限元模型中用 4% 电压噪声对比两种正则化强度。{% endif %}</p>
     <a href="{{ lab_url }}?experiment=algorithms&amp;methodA=tikhonov&amp;methodB=tikhonov&amp;lambdaA=0.003&amp;lambdaB=0.02&amp;noisePercent=4&amp;seed=42#experiment-settings">{% if english %}Try the EIT comparison{% else %}打开 EIT 对照实验{% endif %} →</a>
-  </section>
-  <section id="topics">
-    <h2>{% if english %}Explore the conference literature{% else %}从研究问题进入 CCF 论文库{% endif %}</h2>
+  </details>
+  <details id="topics">
+    <summary>{% if english %}Explore the conference literature{% else %}按研究主题检索 CCF 论文{% endif %}</summary>
     <p>{% if english %}These links start with papers that have abstracts. Narrow the results by year or conference and check the original papers.{% else %}以下入口预先筛选有摘要的论文。进入后可按会议和年份缩小范围，再回到论文原文核对。{% endif %}</p>
     <div class="hub-links">
       {% for topic in resources.topics %}
@@ -101,7 +115,6 @@
       {% endfor %}
     </div>
     <a href="{{ root }}/conferences/#view-research">{% if english %}See topic trends and methods{% else %}查看研究趋势和统计方法{% endif %} →</a>
-  </section>
-  <a href="#resources-top">{% if english %}Back to top{% else %}返回顶部{% endif %} ↑</a>
+  </details>
 </div>
-<script defer src="{{ '/assets/regularization.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/regularization.js' | relative_url }}?v=projects"></script>

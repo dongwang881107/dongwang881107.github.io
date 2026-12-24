@@ -1,6 +1,11 @@
 ---
 layout: article
 section: group
+project_key: eit
+project_order: 1
+project_title: 电阻抗成像（EIT）
+project_intro: 从 KIT4 水槽的电极电压重建电导率，分析不规则边界对正演精度的影响。
+project_link: 查看课题组科研进展
 parent_url: /group/research/#research
 parent_label: 科研进展
 lang: zh-CN

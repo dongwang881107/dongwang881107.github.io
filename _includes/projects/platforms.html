@@ -1,0 +1,62 @@
+{% assign lang = page.lang %}
+{% assign en = false %}
+{% assign prefix = '' %}
+{% if lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+{% assign industry = site.data.group_progress.industry %}
+{% assign mipp = industry.prototype_software %}
+{% assign launch = industry.events | where: 'source', '#mipp-eit' | first %}
+{% assign lab = site.data.group_progress.lab %}
+{% assign lab_url = lab.path | prepend: prefix | relative_url %}
+<nav class="platform-index" aria-label="{% if en %}Software{% else %}软件平台{% endif %}">
+  <a href="#mipp">MIPP EIT</a>
+  <a href="#lab">{{ lab.title[lang] }}</a>
+  <a href="#dicom">DICOM</a>
+</nav>
+<section class="software" id="mipp">
+  <div>
+    <h2>{{ mipp.title[lang] | escape }}</h2>
+    <p>{{ mipp.summary[lang] | escape }}</p>
+    <p>{% if en %}With the Sciospec demo, compare the reference and measurement waveforms, then inspect how the reconstructed target aligns with the tank photograph.{% else %}以 Sciospec 演示为例，可以先对照参考帧与测量帧的波形，再结合有限元网格和水槽照片查看目标的重建位置。{% endif %}</p>
+    <div class="project-links">
+      <a href="{{ mipp.url | escape }}" target="_blank" rel="noopener noreferrer">{{ mipp.open[lang] | escape }} ↗</a>
+      <a href="{{ '/group/industry/' | prepend: prefix | relative_url }}#mipp-eit">{% if en %}Group release{% else %}课题组发布记录{% endif %} · {{ launch.date | date: '%Y-%m-%d' }}</a>
+    </div>
+  </div>
+  {% assign screen = launch.image %}
+  <figure>
+    <a href="{{ screen.path | relative_url }}"><img src="{{ screen.path | relative_url }}" width="{{ screen.width }}" height="{{ screen.height }}" alt="{{ screen.alt[lang] | escape }}"></a>
+    <figcaption>{{ screen.caption[lang] | escape }}</figcaption>
+  </figure>
+</section>
+<section id="lab">
+  <h2><a href="{{ lab_url }}">{{ lab.title[lang] }} →</a></h2>
+  <p>{{ lab.summary[lang] | escape }}</p>
+  <p>{% if en %}Run a simulation without a physical instrument. Hold the tank contents fixed and change one electrode's contact impedance, or compare two algorithms on the same voltage data.{% else %}无需连接原型机即可运行仿真。保持槽内目标不变，只改变一个电极的接触阻抗，观察图中是否出现假目标。也可以固定电压数据，比较不同算法的重建结果。{% endif %}</p>
+  <div class="project-links">
+    <a href="{{ lab_url }}#tank-animation">{% if en %}3D tank{% else %}三维水槽动画{% endif %}</a>
+    <a href="{{ lab_url }}?experiment=drift#experiment-settings">{% if en %}Contact drift{% else %}接触漂移实验{% endif %}</a>
+    <a href="{{ lab_url }}?experiment=algorithms#experiment-settings">{% if en %}Compare algorithms{% else %}算法对比实验{% endif %}</a>
+  </div>
+</section>
+<section id="dicom">
+  <h2>{% if en %}DICOM research platform{% else %}DICOM 医学影像平台{% endif %} <span class="label">{% if en %}In development{% else %}开发中{% endif %}</span></h2>
+  {% if en %}
+    <p>I am developing a platform to trace each analysis back to the scan and processing steps that produced it. The design follows a study from upload to analysis.</p>
+    <ol class="dicom-steps">
+      <li><h3>Upload</h3>Receive batches of DICOM files and check the transfer against the file list.</li>
+      <li><h3>Ingest</h3>De-identify and review images. Flag missing slices, duplicates and irregular slice spacing.</li>
+      <li><h3>Manage</h3>Organise images by study and series. Track the version and source of each dataset.</li>
+      <li><h3>Analyse</h3>Link segmentations and registration results to the source series and processing parameters.</li>
+    </ol>
+    <p>The planned first pilot is pancreatic CT segmentation. The aim is to trace a mask to the exact CT series and reproduce its preprocessing. The platform is not open for uploads.</p>
+  {% else %}
+    <p>我正在开发一套面向科研的影像平台，希望从一次分析的结果追溯到原始检查、影像序列和处理过程。平台按以下四个环节设计。</p>
+    <ol class="dicom-steps">
+      <li><h3>数据上传</h3>批量接收 DICOM 文件，按清单核对文件数量和完整性。</li>
+      <li><h3>审核入库</h3>进行脱敏与抽检，标记缺片、重复和层间距异常。</li>
+      <li><h3>影像管理</h3>按检查和序列组织影像，记录数据来源及版本。</li>
+      <li><h3>图像分析</h3>将分割标注、配准结果和处理参数关联到原始序列。</li>
+    </ol>
+    <p>首个试点计划从胰腺 CT 分割开始，验证能否从一份分割标注找回对应的 CT 序列并复现预处理过程。平台目前尚未开放数据上传。</p>
+  {% endif %}
+</section>

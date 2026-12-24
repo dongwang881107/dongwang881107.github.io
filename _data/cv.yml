@@ -208,7 +208,7 @@ publications:
         - { name: "David S. Smith" }
         - { name: "Xiaoping Yang", corresponding: true }
       citation: >-
-        Dynamic MR Image Reconstruction using TGV and Low-Rank Decomposition. <cite>Magnetic Resonance in Medicine</cite>, 2020, 83(6), 2064–2076.
+        Dynamic MR image reconstruction based on total generalized variation and low-rank decomposition. <cite>Magnetic Resonance in Medicine</cite>, 2020, 83(6), 2064–2076.
       paper: https://doi.org/10.1002/mrm.28064
       code: https://github.com/dongwang881107/tgvnn
       supplement: https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1002%2Fmrm.28064&file=mrm28064-sup-0001-FigS1-S2.pdf

@@ -31,7 +31,7 @@ node --test tools/test_eit_solver.mjs tools/test_conference_calendar.cjs
 - 文章收藏和阅读记录以去掉语言前缀的路径为键，保存在当前浏览器。记录默认关闭，在 `/search/?view=history` 可开启、暂停或清空，最多保留 50 篇。文章链接和本地生成的二维码使用正式域名。二维码库及其许可证位于 `assets/vendor/`。
 - `/feed.xml` 和 `/en/feed.xml` 分别展示最多 50 篇正式文献热点与知识库专题。更新日期以知识库的 `updated` 或文献的 `date` 为准。样例不进入订阅或站点地图。
 - `_data/reading_paths.yml` 按学习顺序列出 EIT 专题的路径末段、延伸阅读的日期和实验参数链接。添加专题时可选配阅读路径，默认列表按更新时间倒序。同日更新按 `series_order` 降序。文献筛选词与个别日期的归类修正放在 `_data/reading_topics.yml`。来源分区只沿用原条目的 `paper.tier`。
-- `/research/` 汇集 EIT 复算、项目与代码、交互课堂和会议专题。复算文件配置在 `_data/research_resources.yml`，来自已公开的专题。运行前查阅各专题所列的数据来源、依赖和求解器版本。关联论文与代码沿用 `_data/cv.yml` 的 `paper` 和 `code`。交互课堂用固定扰动的八维对角算例演示正则化，EIT 实验使用独立的二维有限元模型。
+- `/research/` 按 `project_order` 展示个人研究课题。下方的“开放资源”保留了 `#eit`、`#code`、`#lesson` 和 `#topics` 四个入口。复算文件配置在 `_data/research_resources.yml`，来自已公开的专题。运行前查阅各专题所列的数据来源、依赖和求解器版本。关联论文与代码沿用 `_data/cv.yml` 的 `paper` 和 `code`。交互课堂用固定扰动的八维对角算例演示正则化，EIT 实验使用独立的二维有限元模型。
 - 对比算法从 `/group/research/eit-lab/?experiment=algorithms#experiment-settings` 进入。两组共享一份含噪模拟观测，各自选择 Tikhonov、NOSER 或 Landweber。复现时保留实验链接里的网格、激励、噪声幅度、种子以及算法参数，另可导出本次计算的 JSON。
 
 ## 更新内容
@@ -41,6 +41,7 @@ node --test tools/test_eit_solver.mjs tools/test_conference_calendar.cjs
 | 科研首页 | `_data/home.yml`、`_data/profile.yml` | `/`、`/en/` |
 | 个人简历 | `_data/cv.yml` | `/cv/`、`/en/cv/` |
 | 科研成果 | `_data/cv.yml`、`_data/profile.yml` | `/publications/`、`/en/publications/` |
+| 科研项目 | `research/<slug>/index.html`、`en/research/<slug>/index.html`、`_includes/projects/` | `/research/`、`/en/research/` |
 | 课题组概览和团队 | `_data/group.yml` | `/group/`、`/en/group/` |
 | 课题组科研进展 | `_data/group.yml`、`_data/group_publications.json` | `/group/research/`、`/en/group/research/` |
 | EIT 在线实验室 | `assets/eit-lab/`、`_includes/eit-live-lab.html` | `/group/research/eit-lab/`、`/en/group/research/eit-lab/` |
@@ -61,6 +62,12 @@ node --test tools/test_eit_solver.mjs tools/test_conference_calendar.cjs
 中文版沿用现有路径，英文版位于 `/en/` 下。写英文条目时设置 `lang: en` 和以 `/en/` 开头的 `permalink`。有对应译文时，两条记录的 `alternate_url` 互指。语言设置与日间／夜间模式保存在访问者的浏览器中。
 
 旧首页的八个履历锚点由 `_data/legacy_sections.yml` 映射到中文版简历。保留两个简历页面中的对应 ID 和历史报告路径。
+
+## 更新科研项目
+
+新增课题可参照 `research/mri/index.html` 和对应英文页。两页的 `project_key` 和 `project_order` 保持一致，`alternate_url` 互指。卡片自动读取标题、简介和 `project_link`（操作文字），插图由 `_includes/project-art.html` 按 `project_key` 选择。直接链接现有专题时，参照 `group/research/eit-technical-progress.md` 在原页添加项目字段，可用 `project_title` 和 `project_intro` 单独指定卡片标题和简介。
+
+中医药色卡实验使用 `_data/tcm_calibration.csv` 中的 18 行合成实验汇总值。线性和非线性响应各配 6、8、12 个色块，比较随机、D 和 I 三种选块方式。各组统计 100 轮结果。更新时同步核对 `_includes/projects/tcm.html` 的数值解读，实测结果与合成结果分开记录。
 
 ## 更新课题组页面
 

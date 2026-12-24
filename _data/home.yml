@@ -22,6 +22,7 @@ zh:
   background_heading: 学术经历
   background: 获南京理工大学控制科学与工程博士学位，曾在东南大学数学学院与丘成桐中心担任至善博士后，并在南京应用数学中心从事科研。主持的国家自然科学基金青年科学基金项目聚焦低剂量 PET 重建与病灶识别，已于 2025 年 12 月结题。
   projects: 科研项目
+  grants: 项目经历
   patents: 发明专利
   research:
     - title: 电阻抗成像与反问题
@@ -34,10 +35,11 @@ zh:
       description: 研究怎样在减少 PET/CT 辐射剂量和缩短 MRI 采集时间时保留图像细节。
       links:
         - { label: PET/CT 论文, url: '/publications/?q=PET#papers' }
-        - { label: MRI 论文, url: '/publications/?q=MR#papers' }
+        - { label: MRI 研究, url: /research/mri/ }
     - title: 医学影像分析
       description: 研究图像分割、配准、融合与生成，关注肿瘤边界与视网膜血管等细节。
       links:
+        - { label: 舌象颜色校准, url: /research/tcm/ }
         - { label: 图像分割论文, url: '/publications/?q=segmentation#papers' }
         - { label: MICCAI 分割研究, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }
 
@@ -65,6 +67,7 @@ en:
   background_heading: Academic background
   background: I received my Ph.D. in Control Science and Engineering from Nanjing University of Science and Technology. I was a Zhishan Postdoctoral Fellow at Southeast University’s School of Mathematics and S. T. Yau Center and conducted research at the Nanjing Center for Applied Mathematics. My NSFC Young Scientists Fund project on low-dose PET reconstruction and lesion recognition was completed in December 2025.
   projects: Projects
+  grants: Project history
   patents: Patents
   research:
     - title: Electrical impedance tomography and inverse problems
@@ -77,9 +80,10 @@ en:
       description: I develop methods to preserve image detail at lower radiation doses in PET/CT and with shorter MRI scans.
       links:
         - { label: PET/CT papers, url: '/publications/?q=PET#papers' }
-        - { label: MRI papers, url: '/publications/?q=MR#papers' }
+        - { label: MRI research, url: /research/mri/ }
     - title: Medical image analysis
       description: I combine mathematical models and deep learning for segmentation, registration, fusion and synthesis, with particular interest in tumor boundaries and retinal vessels.
       links:
+        - { label: Tongue image calibration, url: /research/tcm/ }
         - { label: Segmentation papers, url: '/publications/?q=segmentation#papers' }
         - { label: Segmentation at MICCAI, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }

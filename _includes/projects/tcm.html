@@ -1,0 +1,100 @@
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<section>
+  {% if en %}
+  <h2>When should a tongue image be retaken?</h2>
+  <p>A change in camera or white balance can make a second photograph of the same reference colour look redder. Before comparing tongue images across visits, I want to know how much of that difference the camera could have introduced. A small colour chart in the frame offers a way to check.</p>
+  <p>My first study asks which patches to keep when space is limited. I have compared three selection methods on synthetic RGB data and designed a bench study. The results below use simulated device responses. No patient images or physical camera measurements enter this comparison.</p>
+  {% else %}
+  <h2>同样的舌色，换一台设备后还能比较吗？</h2>
+  <p>拍摄同一块参考色，换一部手机或改变白平衡，照片就可能偏红。比较两次采集的舌象前，我想先弄清楚，这种差异有多少来自设备和光照，又在什么情况下需要重拍。</p>
+  <p>我从随图拍摄的小型色卡入手。画面能容纳的色块有限，应该保留哪些颜色？目前已用合成 RGB 数据对比三种选块方法，并设计了台架验证方案。下方结果来自模拟设备响应，尚未使用真实相机采集数据或患者舌像。</p>
+  {% endif %}
+</section>
+<section id="calibration">
+  <h2>{% if en %}Choosing reference patches for calibration{% else %}色卡实验 · 从 24 个候选色块中选哪几个？{% endif %}</h2>
+  {% if en %}
+  <p>Each of 100 trials starts with 24 candidate patches. A random subset provides a baseline. The D design favours broad coverage of the available colour space. The I design aims to reduce prediction variance in a target colour range specified by 256 separate samples. All three methods fit the same linear ridge regression and are tested on the same 48 held-out colours per trial.</p>
+  {% else %}
+  <p>每轮从 24 个色块里选一组作参考。随机选块作为基线，D 设计尽量让入选色块覆盖不同的颜色方向，I 设计则利用另外 256 个先验色样，降低目标色域内的平均预测方差。三种方法都用同一个线性岭回归模型校正，在同一批 48 个留出颜色上测试，共做 100 轮。</p>
+  {% endif %}
+  <div class="patch-study" data-patch-study>
+    <div hidden data-controls>
+      <label>{% if en %}Simulated response{% else %}模拟设备响应{% endif %}
+        <select name="response">
+          <option value="nonlinear">{% if en %}Nonlinear{% else %}非线性{% endif %}</option>
+          <option value="linear">{% if en %}Linear{% else %}线性{% endif %}</option>
+        </select>
+      </label>
+      <label>{% if en %}Reference patches{% else %}参考色块数{% endif %}
+        <select name="count"><option>6</option><option>8</option><option>12</option></select>
+      </label>
+    </div>
+    <div aria-live="polite">
+      {% assign sets = site.data.tcm_calibration | group_by: 'response' %}
+      {% for set in sets %}
+        {% assign sizes = set.items | group_by: 'm' %}
+        {% for size in sizes %}
+          <table data-response="{{ set.name }}" data-count="{{ size.name }}">
+            <caption>
+              {% if en %}{% if set.name == 'linear' %}Linear{% else %}Nonlinear{% endif %} response · {{ size.name }} patches · 100 trials{% else %}{% if set.name == 'linear' %}线性{% else %}非线性{% endif %}响应 · {{ size.name }} 个参考色块 · 100 轮仿真{% endif %}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{% if en %}Design{% else %}选块方式{% endif %}</th>
+                <th scope="col">{% if en %}Median{% else %}中位色差{% endif %}</th>
+                <th scope="col">{% if en %}95th percentile{% else %}95 分位色差{% endif %}</th>
+                <th scope="col">{% if en %}Wins{% else %}优于随机{% endif %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in size.items %}
+                <tr>
+                  <th scope="row">{% if row.selection == 'random' %}{% if en %}Random{% else %}随机{% endif %}{% else %}{{ row.selection }}{% if en == false %} 设计{% endif %}{% endif %}</th>
+                  <td>{{ row.median_DE76 }}</td>
+                  <td>{{ row.median_p95_DE76 }}<span aria-hidden="true" style="--p95: {{ row.median_p95_DE76 | times: 25 }}%"></span></td>
+                  <td>{% if row.selection == 'random' %}—{% else %}{{ row.n_better_vs_random }}/100{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <p class="study-note">{% if en %}Smaller ΔE76 means a closer colour match. The two error columns report medians across trials. Bars show the 95th percentile on a fixed 0–4 scale. A win means a lower 95th percentile than the random subset in that same trial.{% else %}色差采用 ΔE76，越低越好。每轮先计算中位数和第 95 百分位数，再分别取 100 轮的中位数。横条按 0–4 的统一尺度显示后者。“优于随机”统计同一轮内 95 分位色差低于随机选块的次数。{% endif %}</p>
+  </div>
+  {% if en %}
+  <p><strong>Try a nonlinear response with six patches.</strong> The D design reduces the 95th percentile but raises the median error from 1.7956 to 1.9441. The I design lowers the 95th percentile from 3.8952 to 3.2954 and beats random selection in 65 of 100 trials. Switch to 12 patches and the I design's aggregate 95th percentile is slightly higher than random. Choosing more patches cannot by itself correct a mismatch between a nonlinear device and a linear model.</p>
+  {% else %}
+  <p><strong>先看非线性响应下的 6 个色块。</strong> D 设计减小了尾部误差，中位色差却从 1.7956 升到 1.9441。I 设计把 95 分位色差从 3.8952 降到 3.2954，在 100 轮里有 65 轮优于随机。换成 12 个色块，I 设计汇总后的 95 分位色差反而略高于随机。设备响应含有非线性成分时，增加色块也无法保证线性模型校得更准。</p>
+  {% endif %}
+</section>
+<section>
+  {% if en %}
+  <h2>Planned bench validation</h2>
+  <p>The protocol schedules 270 chart exposures across three devices, three light sources, two angles and three days, with five repeats per condition. I plan to hold out devices, light sources and days in separate tests. A second chart, excluded from calibration, will test the colour error. With traceable references I will use CIEDE2000. Otherwise I will report repeatability only.</p>
+  <p>At a fixed retake rate, does rejecting frames with glare, clipping or uneven light reduce the worst device's large errors? This is the criterion for deciding whether to proceed to a paired image study.</p>
+  {% else %}
+  <h2>下一步 · 跨设备台架验证</h2>
+  <p>已排好 270 次色卡拍摄的随机顺序，计划用 3 台设备、3 种光源、2 个角度，在 3 个采集日里每种组合重复 5 次。将分别留出设备、光源和采集日做测试，用不参与拟合的另一块色板检验结果。有可追溯的参考值时按 CIEDE2000 评价色差，否则只报告重测偏差。</p>
+  <p>我会固定允许重拍的比例，再看根据反光、过曝和光照不均筛掉部分照片后，表现最差的设备能否减少大误差。这个结果将用于判断是否值得进入配对舌像研究。</p>
+  {% endif %}
+</section>
+<section>
+  <h2>{% if en %}An exploratory EIT question{% else %}交叉研究设想 · 穴位附近的电阻抗测量{% endif %}</h2>
+  {% if en %}
+    <p>Could a small electrode displacement or a change in contact imitate a conductive band? I plan to start with a uniform phantom, varying one factor at a time, and then repeat the test with a known inclusion. Before interpreting a local impedance change near an acupuncture point, the experiment needs to distinguish a real target from a boundary artefact.</p>
+    <a class="project-more" href="{{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings">Simulate contact drift in the EIT lab →</a>
+  {% else %}
+    <p>如果电极位置略有移动，或接触阻抗发生变化，重建图里会不会凭空出现一条高导带？计划先在均匀体模中逐项改变这些条件，再放入已知目标重复测量。只有先分清真实目标和边界伪影，才有依据讨论穴位附近的局部阻抗变化。</p>
+    <a class="project-more" href="{{ '/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings">在 EIT 在线实验室模拟接触漂移 →</a>
+  {% endif %}
+</section>
+<section>
+  <h2>{% if en %}Selected background reading{% else %}相关文献选读{% endif %}</h2>
+  <ul class="project-reading">
+    <li><a href="https://doi.org/10.1109/TITB.2010.2076378">{% if en %}Optimising colour correction for tongue images{% else %}舌象颜色校正方案的优化{% endif %}</a> · IEEE TITB, 2010</li>
+    <li><a href="https://doi.org/10.1016/j.neucom.2015.10.008">{% if en %}Kernel partial least squares under different lighting conditions{% else %}不同光照下的核偏最小二乘校正{% endif %}</a> · Neurocomputing, 2016</li>
+    <li><a href="https://doi.org/10.3390/jimaging11110381">{% if en %}Deep regression for tongue image colour correction{% else %}基于卷积神经网络的舌象颜色回归{% endif %}</a> · Journal of Imaging, 2025</li>
+  </ul>
+</section>
+<script src="{{ '/assets/tcm-calibration.js' | relative_url }}" defer></script>

@@ -1,0 +1,53 @@
+{% assign prefix = '' %}{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+<section>
+  {% if en %}
+    <h2>What should a fast scan preserve?</h2>
+    <p>My doctoral research on fast quantitative MRI began with a trade-off. When fewer measurements are acquired per frame, neighbouring frames can help fill in the missing information. But too much temporal smoothing can flatten the rise of the contrast agent signal. I compare both the reconstructed images and the parameters derived from them.</p>
+  {% else %}
+    <h2>加快采集后，图像里哪些信息必须保留？</h2>
+    <p>我的博士研究从快速定量 MRI 入手。每一帧少采一些数据，可以借助相邻帧补回信息。但如果把时间曲线平滑得过头，造影剂到达组织时的快速变化也会被抹掉。因此我把图像质量和由图像估计的生理参数放在一起评估。</p>
+  {% endif %}
+</section>
+<section>
+  <h2>{% if en %}Temporal regularization in breast DCE-MRI{% else %}乳腺动态增强 MRI 的时间正则化{% endif %}</h2>
+  {% if en %}
+  <p>We compared five temporal regularizers after retrospectively undersampling breast scans by a factor of 4.5. The nuclear norm gave the highest image signal-to-error ratio. Total variation and second-order total generalized variation gave closer agreement with the reference pharmacokinetic parameters. The choice depends on whether the goal is a faithful image or a quantitative time course.</p>
+  {% else %}
+  <p>我们对乳腺动态增强数据做约 4.5 倍回顾性欠采样，比较五种时间正则项。核范数得到的图像信误比最高，而全变分和二阶广义全变分估计的药代动力学参数与参考结果更一致。这意味着，选择正则项时需要先确定评价目标是图像保真度，还是时间曲线对应的定量参数。</p>
+  {% endif %}
+  {% include projects/paper.html doi='10.1155/2017/7835749' %}
+</section>
+<section>
+  <h2>{% if en %}Separating background and motion in dynamic MRI{% else %}动态 MRI 中的背景与局部变化{% endif %}</h2>
+  {% if en %}
+  <p>In our reconstruction model the nuclear norm captures structures shared across frames. Spatiotemporal total generalized variation (TGV) represents local changes. On the cardiac perfusion and breast DCE-MRI datasets in the study, the model improved signal-to-error ratio and structural similarity over four comparison methods under both Cartesian and pseudoradial sampling.</p>
+  {% else %}
+  <p>我们把动态图像分成两个部分。用核范数提取多帧共享的低秩背景，再用时空广义全变分（TGV）刻画局部的动态变化。在论文所用的心肌灌注和乳腺动态增强数据上，无论采用笛卡尔还是伪径向采样，这个模型的信误比与结构相似度都高于文中对比的四种方法。</p>
+  {% endif %}
+  {% include projects/paper.html doi='10.1002/mrm.28064' %}
+  {% assign talk = site.data.cv.talks | where_exp: 'item', "item.title.en contains 'Dynamic MR'" | first %}
+  <a class="project-more" href="{{ talk.slides | relative_url }}">{% if en %}Talk slides in Chinese{% else %}查看动态 MR 重建报告{% endif %} · PDF ↓</a>
+</section>
+<section>
+  <h2>{% if en %}GPU acceleration for magnetic resonance fingerprinting{% else %}磁共振指纹成像与 GPU 加速{% endif %}</h2>
+  {% if en %}
+  <p>In snapMRF, we simulate how different combinations of tissue parameters affect the measured signal over time. These signal histories form a dictionary. The GPU generates entries in parallel and matches each voxel to a dictionary entry to estimate T1 and T2.</p>
+  <p>In the reported comparisons with other open-source packages, dictionary generation was 10–1,000 times faster and matching was 10–100 times faster. With the same sequence and dictionary settings, relative errors on a calibration phantom were similar. The timings depend on the hardware and problem size.</p>
+  {% else %}
+  <p>在 snapMRF 中，我们模拟不同组织参数对应的信号随时间变化的轨迹，形成指纹字典，再把每个体素的实测信号与字典匹配，估计 T1 和 T2。生成字典和信号匹配都可以在 GPU 上并行完成。</p>
+  <p>在论文报告的开源软件对比中，生成字典的速度提高约 10–1,000 倍，匹配速度提高约 10–100 倍。使用相同的序列和字典配置时，校准体模上的 T1、T2 相对误差接近。具体加速幅度取决于硬件和任务规模。</p>
+  {% endif %}
+  {% include projects/paper.html doi='10.1016/j.mri.2019.11.015' %}
+</section>
+<section>
+  <h2>{% if en %}From dynamic textures to joint coil estimation{% else %}从动态纹理到多线圈联合重建{% endif %}</h2>
+  <p>{% if en %}Two patents I co-invented address distinct aspects of the reconstruction. One models texture at multiple orientations against a low-rank background. The other estimates coil sensitivity maps together with the MR image from compressed measurements.{% else %}我参与的两项授权专利分别处理图像结构和采集模型。前者在低秩背景上刻画不同方向的纹理，后者把线圈敏感度也作为未知量，与磁共振图像一起从欠采样数据中估计。{% endif %}</p>
+  <ul class="project-reading">
+    {% assign patent_ids = 'ZL202210065873.5,ZL202311547299.8' | split: ',' %}
+    {% for number in patent_ids %}
+      {% assign patent = site.data.cv.patents | where_exp: 'item', "item.status.en contains number" | first %}
+      <li>{{ patent.title[page.lang] | escape }}<br><small>{{ patent.status[page.lang] | escape }}</small></li>
+    {% endfor %}
+  </ul>
+  <a class="project-more" href="{{ '/publications/' | prepend: prefix | relative_url }}#patents">{% if en %}Patent records and co-inventors{% else %}查看专利与共同发明人{% endif %} →</a>
+</section>

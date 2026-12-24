@@ -1,6 +1,11 @@
 ---
 layout: article
 section: group
+project_key: eit
+project_order: 1
+project_title: Electrical impedance tomography
+project_intro: We reconstruct conductivity from KIT4 tank voltages and study how irregular boundaries affect the accuracy of forward simulations.
+project_link: View group research
 parent_url: /en/group/research/#research
 parent_label: Research progress
 lang: en

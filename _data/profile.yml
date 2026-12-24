@@ -14,7 +14,7 @@ publications:
     journal: Neurocomputing
     year: 2022
     doi: https://doi.org/10.1016/j.neucom.2022.02.059
-  - title: Dynamic MR Image Reconstruction Using TGV and Low-Rank Decomposition
+  - title: Dynamic MR image reconstruction based on total generalized variation and low-rank decomposition
     journal: Magnetic Resonance in Medicine
     year: 2020
     doi: https://doi.org/10.1002/mrm.28064

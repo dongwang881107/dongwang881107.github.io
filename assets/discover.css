@@ -35,15 +35,13 @@
 .finder-results li > a { font-weight: 650; font-size: 1.08rem; text-decoration: none; }
 .finder-results li > a:hover { text-decoration: underline; }
 .finder-results p { margin-top: .25rem; }
-.hub-jumps { font-weight: 600; margin-bottom: 1.4rem; }
-.hub section { border-top: 1px solid var(--line); padding-block: 1.65rem; }
 .hub h2 { font-family: var(--display); font-size: clamp(1.4rem, 3.5vw, 1.85rem); }
 .hub h3 { font-size: 1.16rem; margin-top: 1.6rem; }
 .hub p { margin-block: .7rem; }
 .hub-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
 .hub-feature img { background: white; border: 1px solid var(--line); }
 .hub figcaption { margin-top: .5rem; }
-.hub section .hub-links + * { margin-top: .75rem; }
+.hub .hub-links + * { margin-top: .75rem; }
 .hub-files { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2rem; }
 .hub-files li, .hub-papers li { justify-content: space-between; gap: .6rem 1rem; }
 .hub-files li > div:first-child { flex: 1 1 11rem; }

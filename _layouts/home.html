@@ -54,7 +54,7 @@ layout: default
     <section aria-labelledby="research-heading">
       <div class="section-heading">
         <h2 id="research-heading">{{ copy.research_heading | escape }}</h2>
-        <a href="{{ locale_prefix | append: '/research/' | relative_url }}">{% if page.lang == 'en' %}Open resources{% else %}开放资源{% endif %} →</a>
+        <a href="{{ locale_prefix | append: '/research/' | relative_url }}">{{ copy.projects }} →</a>
       </div>
       <ul class="research-list">
         {% for direction in copy.research %}
@@ -163,7 +163,7 @@ layout: default
     <h2 id="background-heading">{{ copy.background_heading | escape }}</h2>
     <p>{{ copy.background | escape }}</p>
     <div class="topic-links">
-      <a href="{{ outputs_url }}#projects">{{ copy.projects }}</a>
+      <a href="{{ outputs_url }}#projects">{{ copy.grants }}</a>
       <a href="{{ outputs_url }}#patents">{{ copy.patents }}</a>
     </div>
   </section>

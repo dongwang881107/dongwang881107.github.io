@@ -1,0 +1,6 @@
+{% assign source = 'https://doi.org/' | append: include.doi %}
+{% assign work = site.data.cv.publications.journals | where: 'paper', source | first %}
+<div class="project-paper">
+  <a href="{{ work.paper }}" lang="en">{{ work.citation }}</a>
+  {% if work.code %}<a href="{{ work.code | escape }}">{% if page.lang == 'en' %}Code{% else %}代码{% endif %} · {{ work.code | split: '/' | last }} ↗</a>{% endif %}
+</div>

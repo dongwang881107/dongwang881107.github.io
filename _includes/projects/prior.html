@@ -1,0 +1,19 @@
+{% assign prefix = '' %}{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+<section>
+  <h2>{% if en %}Prior work{% else %}前期研究{% endif %}</h2>
+  {% if page.project_key == 'fluorescence' %}
+    <p>{% if en %}In a 2024 paper in <cite>Surgical Innovation</cite>, we explored how to adapt a convolutional network to intraoperative fluorescence images through transfer learning. The task is to outline the tumour region in the image. I was the corresponding author.{% else %}在 2024 年发表于 <cite>Surgical Innovation</cite> 的工作中，我们研究了如何通过迁移学习让卷积神经网络适应术中荧光图像，逐像素标出肿瘤区域。我担任该论文的通讯作者。{% endif %}</p>
+    {% include projects/paper.html doi='10.1177/15533506241246576' %}
+  {% else %}
+    {% assign grant = site.data.cv.projects | where_exp: 'item', "item.details.en contains '12201109'" | first %}
+    <p>{% if en %}Our M³S-Net study combined PET and CT features in separate network branches. A structure-promoting loss guided reconstruction of low-dose PET data. The associated code is available in DeepPETCT.{% else %}在 M³S-Net 研究中，我们用不同的网络分支提取 PET 与 CT 的信息，并在训练时引入结构约束，研究如何重建低剂量 PET 图像。相关代码已在 DeepPETCT 公开。{% endif %}</p>
+    {% include projects/paper.html doi='10.1088/1361-6560/ad14c5' %}
+    <h3>{% if en %}Completed research grant{% else %}已结题项目{% endif %}</h3>
+    <p><a href="{{ '/publications/' | prepend: prefix | relative_url }}#projects">{{ grant.title[page.lang] | escape }}</a></p>
+    <p class="muted">{{ grant.details[page.lang] | escape }}</p>
+  {% endif %}
+</section>
+<section>
+  <h2>{% if en %}Project updates{% else %}近期进展{% endif %}</h2>
+  <p class="muted">{% if en %}New experiments and results will be added here.{% else %}最新的实验方案与研究进展待补充。{% endif %}</p>
+</section>
