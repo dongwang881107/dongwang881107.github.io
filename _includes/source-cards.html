@@ -1,0 +1,17 @@
+{% include collect-cards.html %}
+{% assign source_path = page.url | replace_first: '/en/', '/' %}
+{% capture related_cards %}
+  {% for entry in permanent_cards %}
+    {% assign linked_page = entry.source | split: '#' | first %}
+    {% if linked_page == source_path %}
+      <li><a href="{{ '/knowledge/' | prepend: include.prefix | relative_url }}#note-{{ entry.id }}">{{ entry.title[page.lang] | escape }}</a></li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign related_cards = related_cards | strip %}
+{% if related_cards != '' %}
+  <section class="reading-next">
+    <h2>{% if page.lang == 'en' %}Notes drawn from this page{% else %}由本文提炼的知识卡片{% endif %}</h2>
+    <ul>{{ related_cards }}</ul>
+  </section>
+{% endif %}

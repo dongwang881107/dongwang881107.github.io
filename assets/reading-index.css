@@ -61,30 +61,6 @@
 .reading-status small { font-size: .86rem; }
 .reading-pager { justify-content: center; gap: 1rem; align-items: center; }
 .reading-pager button { padding-inline: .9rem; }
-.knowledge-topics {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .65rem;
-  margin-bottom: 1.5rem;
-}
-.knowledge-topics a {
-  display: grid;
-  gap: .16rem;
-  padding: .65rem 1rem;
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: .35rem;
-}
-.knowledge-topics a:hover { border-color: var(--accent); background: var(--soft); }
-.knowledge-topics small { color: var(--muted); font-size: .86rem; }
-.knowledge-topics a[aria-current] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
-.knowledge-topics a[aria-current] small { color: inherit; }
-@media (max-width: 43rem) {
-  .knowledge-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
-  .knowledge-topics a { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; padding: .55rem .65rem; }
-  .knowledge-topics a:first-child { grid-column: 1 / -1; }
-  .knowledge-topics small { font-size: .8rem; }
-}
 .reading-routes { margin-block: 0 1.45rem; }
 .reading-routes > div { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .6rem; }
 .reading-routes a {

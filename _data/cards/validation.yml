@@ -1,0 +1,235 @@
+- id: weak-target
+  topic: eit
+  source: /knowledge/eit/weak-target-and-global-scores/
+  date: '2026-12-06'
+  use: intro
+  title:
+    zh-CN: 整图相似度很高，中央目标仍可能漏检
+    en: A high image score can hide a missed central target
+  claim:
+    zh-CN: 整图评分会平均掉局部缺失。判断 EIT 能否找全目标，需要把每个重建区域与实物逐一配对。
+    en: A whole-image score averages over local omissions. Testing whether EIT finds every object requires matching reconstructed regions to individual physical targets.
+  evidence:
+    zh-CN: Tian 等的 P5 水槽里有两根半径均为 1 cm 的琼脂柱。U-Net 图中只看得见外围一根，整图 SSIM 为 0.89。增强编码器–解码器的图中两根都可见，SSIM 为 0.91。
+    en: In tank P5, Tian et al. placed two agar cylinders of radius 1 cm. Only the outer cylinder was visible with U-Net at an SSIM of 0.89. Both were visible with the enhanced encoder–decoder at 0.91.
+  limit:
+    zh-CN: 这里根据已发表的图像判断可见性。单次摆位缺少预先设定的检出阈值，无法由此估算中央目标的检出率。
+    en: Visibility was judged from published images. A single layout without a prespecified decision threshold cannot establish the central detection rate.
+  implication:
+    zh-CN: 先用独立摆位确定阈值和配对距离，再随机改变中心靶的有无。在相同误报率下比较中央检出率，并将它与整图 SSIM 并列报告。
+    en: Set the threshold and matching distance on separate layouts. Randomize central target presence and compare detection rates at a common false-positive rate alongside whole-image SSIM.
+  refs:
+    - {label: 'Tian et al. (2023) · Figs. 12, 14', url: 'https://doi.org/10.1109/JBHI.2023.3265385'}
+  links:
+    - to: ring
+      zh-CN: 即使目标数量和位置都对，内孔是否保留仍需要单独验证。
+      en: A correct object count and location still leave the inner boundary of a ring untested.
+    - to: ventilation
+      zh-CN: 四腔体模的阀门提供已知的通气标签，可以用来检查微弱信号是否来自关闭的区域。
+      en: The four-chamber phantom provides valve labels for checking whether weak signals occur in closed regions.
+
+- id: ring
+  topic: eit
+  source: /knowledge/eit/kit4-ring-phantom/#model
+  date: '2026-12-04'
+  use: methods
+  title:
+    zh-CN: 单一空间激励下，空心环与实心圆可以等效
+    en: One boundary mode can make a ring and a solid disk indistinguishable
+  claim:
+    zh-CN: 在同心圆模型中，均匀实心圆能复现分层圆域对某一阶边界电势的电流响应。换一个空间阶数可以检验这个等效解释。
+    en: A uniform disk can reproduce the current response of a layered disk to one angular mode of boundary voltage. A second mode can test that equivalence.
+  evidence:
+    zh-CN: 本站解析算例中，环壁和内核的电导率分别为 4 和 1 S/m，内外半径比为 1/2。要匹配一阶响应，等大实心圆需取 2.96 S/m，匹配二阶则需取 3.71 S/m。
+    en: In our analytical example, shell and core conductivities are 4 and 1 S/m, with a radius ratio of 1/2. A solid disk of the same size needs 2.96 S/m to match mode one and 3.71 S/m to match mode two.
+  limit:
+    zh-CN: 计算假设圆形连续边界与理想界面。KIT4 的 3.4 号水槽里有三个独立金属环，有限电极和采集噪声会限制可辨的空间细节。
+    en: The calculation assumes a continuous circular boundary and ideal interfaces. KIT4 case 3.4 has three separate metal rings, finite electrodes and measurement noise that can limit spatial detail.
+  implication:
+    zh-CN: 先拟合能解释现有读数的实心圆，再挑选对内孔最敏感的独立激励。用留出电压比较两种形状，并用实物照片核对内孔面积。
+    en: Fit a solid disk to the available readings, then choose an independent drive sensitive to the hole. Compare shapes using held-out voltages and check hole area against a photograph.
+  refs:
+    - {label: 'Kong et al. (2024)', url: 'https://doi.org/10.1088/1361-6420/ad5b82'}
+    - {label: 'KIT4 · Phantom 3.4', url: 'https://doi.org/10.5281/zenodo.1203914'}
+  links:
+    - to: wrong-prior
+      zh-CN: 第二种激励下两种形状的预测差异还要与实际测量误差比较。
+      en: Compare the predictions for both shapes under the second drive with the measurement error bound.
+
+- id: wrong-prior
+  topic: eit
+  source: /knowledge/eit/held-out-voltage-and-wrong-priors/#theory
+  date: '2026-11-21'
+  use: methods
+  title:
+    zh-CN: 留出电压能否排除错误先验，取决于候选的预测差距
+    en: The gap between predictions determines what a voltage holdout can exclude
+  claim:
+    zh-CN: 在相同的加权范数下，若一个候选的电压残差不超过误差上界 T，且两个候选的预测相距超过 2T，另一个候选必定超出容差。
+    en: If one residual is within an error bound T and the two voltage predictions differ by more than 2T in the same weighted norm, the other candidate must exceed tolerance.
+  evidence:
+    zh-CN: 由三角不等式，第二个残差至少为预测间距减去 T。本站复算 KIT4 的 38 组实测数据，用相邻注流预测跳二注流时，逐例相对误差中位数为 1.30%。
+    en: The triangle inequality bounds the second residual below by the prediction gap minus T. In our reanalysis of 38 KIT4 cases, predicting skip-two readings from adjacent drives gave a median relative error of 1.30%.
+  limit:
+    zh-CN: 2T 是充分条件。1.30% 衡量原始记录与线性重组的偏差，未比较不同先验，不能用作误差上界 T。
+    en: The 2T condition is sufficient. The 1.30% measures departures from linear recombination across recordings. It cannot set T or rank priors.
+  implication:
+    zh-CN: 用重复采集和受控接触扰动估计容差，锁定候选后再打开终验电压。另用同频材料测量核实电导率误差是否下降。
+    en: Estimate tolerance from repeats and controlled contact changes. Freeze both candidates before opening the final holdout and check conductivity against an independent material measurement at the same frequency.
+  refs:
+    - {label: 'KIT4 v1 · Hauptmann et al.', url: 'https://doi.org/10.5281/zenodo.1203914'}
+    - {label: 'Kolehmainen et al. (2019) · Table 2', url: 'https://doi.org/10.3934/ipi.2019015'}
+  links:
+    - to: independent-holdout
+      zh-CN: 设计终验注流时，先检查留出读数能否由训练读数线性重组。
+      en: Before selecting test drives, check whether the training measurements already span the held-out readings.
+    - to: contact
+      zh-CN: 电极接触变化能改变预测残差，估计误差上界时需要纳入这项扰动。
+      en: Contact changes can alter residuals, so include them when estimating the error bound.
+
+- id: calibration
+  topic: eit
+  source: /knowledge/eit/conductivity-interval-calibration/#results
+  date: '2026-11-29'
+  use: results
+  title:
+    zh-CN: 区间宽度不变，电导率覆盖率仍会下降
+    en: Conductivity coverage can fall at constant interval width
+  claim:
+    zh-CN: 线性高斯模型中，未建模的固定电压偏移会移动后验均值。若模型仍使用原来的噪声方差，区间宽度可能完全不变。
+    en: An unmodelled voltage offset can shift a linear Gaussian posterior mean while the assumed noise variance and reported interval width stay fixed.
+  evidence:
+    zh-CN: 本站双模态解析算例中，强模态的先验标准差为 0.20，噪声标准差为 0.10。加入 0.10 的固定偏移后，覆盖率从 95.0% 降至 85.5%，区间宽度始终为 0.351。
+    en: In the strong mode of our two-mode calculation, the prior and noise standard deviations were 0.20 and 0.10. An offset of 0.10 reduced coverage from 95.0% to 85.5% while width stayed at 0.351.
+  limit:
+    zh-CN: 这些数值来自无量纲模型的解析积分。实际设备上的覆盖率取决于误差分布及待测材料，需另行测量。
+    en: These are analytical probabilities in a dimensionless model. Coverage on a device depends on its error distribution and the materials tested.
+  implication:
+    zh-CN: 对独立模体改变电压偏移量，按区域灵敏度分组，同时报告参考电导率落入区间的比例和区间宽度。
+    en: Vary the voltage offset on independent phantoms. Stratify by regional sensitivity and report both the fraction of intervals containing the reference conductivity and their widths.
+  refs:
+    - {label: 'Dunlop & Stuart (2016)', url: 'https://doi.org/10.3934/ipi.2016030'}
+  links:
+    - to: motion
+      zh-CN: 电极坐标错位提供了一个可控的系统偏差来源，可用来检验覆盖率变化。
+      en: Electrode displacement provides a controlled source of systematic error for a coverage test.
+    - to: tcm-patches
+      zh-CN: 更换采集设备也可能引入系统偏差。色卡实验可以独立检验校正后还剩多少误差。
+      en: A device change can also introduce systematic bias. A separate colour chart can test how much error remains after correction.
+
+- id: transfer
+  topic: eit
+  source: /knowledge/eit/learning-across-geometries-and-devices/#evidence
+  date: '2026-11-29'
+  use: discussion
+  title:
+    zh-CN: 复用网络权重仍需验证跨设备电导率标定
+    en: Reused network weights still need a conductivity check on the new device
+  claim:
+    zh-CN: 图网络可以接收另一种网格，但初始重建和输入尺度都会影响最终的区域电导率。跨设备评价应覆盖整个重建过程。
+    en: A graph network can accept another mesh while the initial reconstruction and input scale affect regional conductivity. Device transfer needs testing across the entire reconstruction process.
+  evidence:
+    zh-CN: Herzberg 等将 16 电极仿真训练的模型用于 32 电极 ACT3 水槽。表 I 中同一心脏区域的参考值为 0.750 S/m，GNN-TV1 和 GNN-TV2 分别估计为 0.434 和 0.780 S/m。
+    en: Herzberg et al. transferred models trained on 16-electrode simulations to a 32-electrode ACT3 tank. In Table I, GNN-TV1 and GNN-TV2 estimated 0.434 and 0.780 S/m for the same heart region with a reference of 0.750 S/m.
+  limit:
+    zh-CN: 两套方法分别使用不同的初图和各自训练的网络。单凭这一例，无法把差异全部归给初图或网络权重。
+    en: Each method used a different initial image and a separately trained network. This case cannot isolate the contribution of either change.
+  implication:
+    zh-CN: 列明换设备时沿用的权重、重算的初图及缩放参数。在同一组实测电压上分别改变这些步骤，逐区比较材料电导率误差。
+    en: Document reused weights, recomputed initial images and scaling factors. Vary each step on the same voltage recordings and compare regional errors against material references.
+  refs:
+    - {label: 'Herzberg et al. (2023) · Table I', url: 'https://doi.org/10.1088/1361-6579/ad0b3d'}
+  links:
+    - to: calibration
+      zh-CN: 设备更换后，电导率估计的区间也需要用已知材料重新检验覆盖率。
+      en: After a device change, check interval coverage again using materials with known conductivities.
+    - to: mri-metrics
+      zh-CN: 动态 MRI 也可以将图像改善与下游物理参数的估计误差分开评价。
+      en: Dynamic MRI also allows separate tests of image improvement and downstream parameter errors.
+
+- id: event
+  topic: eit
+  source: /knowledge/eit/event-triggered-localization/#results
+  date: '2026-11-29'
+  use: discussion
+  title:
+    zh-CN: 事件对齐后的热点描述同类事件的平均位置
+    en: A trigger-aligned hotspot localizes an average event
+  claim:
+    zh-CN: 用外部信号选择并对齐事件，再合并多次注流，得到的是该类事件的平均响应。单次事件能否检出仍需独立测试。
+    en: Selecting and aligning events with an external signal before combining drive patterns estimates a class-average response. Detecting individual events requires a separate test.
+  evidence:
+    zh-CN: Hannan 等用深部局部场电位对齐海马棘波，合并不同发作中的注流记录。五只大鼠在峰时的热点质心深度为 2.6–3.8 mm，均值约 3.2 mm，探头设计深度为 2.8 mm。
+    en: Hannan et al. aligned hippocampal spikes to deep local field potentials and combined drives across seizures. In five rats, peak centroid depths ranged from 2.6 to 3.8 mm and averaged about 3.2 mm. The nominal probe depth was 2.8 mm.
+  limit:
+    zh-CN: 约 0.4 mm 是组均值与设计深度之差。它只涉及深度一个方向，无法给出每只动物的三维定位误差。
+    en: The roughly 0.4 mm difference compares a group mean to a nominal depth. A single depth coordinate cannot establish each animal’s three-dimensional localization error.
+  implication:
+    zh-CN: 报告触发信号在事件筛选中的作用。若要评价自主检出，保留未按触发时刻裁剪的连续记录，按动物留出数据并统计漏检和误报。
+    en: Describe how the trigger selects events. To test autonomous detection, retain continuous recordings without trigger-based cropping, hold out entire animals and count misses and false alarms.
+  refs:
+    - {label: 'Hannan et al. (2020) · Table 1', url: 'https://discovery.ucl.ac.uk/id/eprint/10089720/'}
+  links:
+    - to: tracking
+      zh-CN: 单次事件的定位还受采样间隔影响，漏帧会改变轨迹回溯采用的运动约束。
+      en: Timing also affects individual estimates. A dropped frame changes the motion constraints needed when tracing a trajectory.
+    - to: weak-target
+      zh-CN: 评价深部事件和中央弱目标时，都需要独立标记哪些目标确实存在，才能统计漏检。
+      en: Counting missed deep events or central targets requires an independent record of which targets were present.
+
+- id: force
+  topic: eit
+  source: /knowledge/eit/touch-location-and-force/#results
+  date: '2026-12-19'
+  use: results
+  title:
+    zh-CN: 触点定位误差无法给出测力误差的上界
+    en: Touch location error cannot bound force error
+  claim:
+    zh-CN: 将一幅触觉 EIT 图的强度整体放大，峰值坐标可以保持原位，按强度换算的接触力却会变化。
+    en: Multiplying the intensities in a tactile EIT image by a positive gain can leave the peak in place while changing the force inferred from that peak.
+  evidence:
+    zh-CN: 在 Arezoomand 等的水凝胶皮肤实验中，网络相对机械臂坐标的平均定位误差为 0.57 mm。与测力计对照时，作者报告的最大测力误差约为 −1.17 N，方向为低估。
+    en: On a hydrogel skin, Arezoomand et al. reported a mean location error of 0.57 mm against robotic arm coordinates. Their largest reported force error against the load cell was about −1.17 N, an underestimate.
+  limit:
+    zh-CN: 位置给出的是平均误差，力给出的是带方向的极值。两项汇总数据无法还原同一次按压的误差组合。
+    en: The location statistic is a mean and the force statistic is a signed extreme. They do not reveal the pair of errors for any single press.
+  implication:
+    zh-CN: 对每次独立按压同步记录坐标和测力计读数。按中心与边缘、加载与卸载分组，分别报告位置和力的误差分布。
+    en: Record coordinates and load cell readings together for each independent press. Report both error distributions by centre versus edge and loading versus unloading.
+  refs:
+    - {label: 'Arezoomand et al. (2024) · Figs. 9–10', url: 'https://doi.org/10.1109/Humanoids58906.2024.10769959'}
+  links:
+    - to: transfer
+      zh-CN: 换一张传感皮肤也可能改变强度标定，可以沿用跨设备测试中逐项控制缩放参数的做法。
+      en: A new sensor sheet may change intensity calibration. Device-transfer tests suggest varying scaling factors separately.
+    - to: event
+      zh-CN: 若以多次按压的平均热点代表触点位置，先检查平均掩盖了多少次间偏差。海马棘波的定位也面临这个问题。
+      en: When averaging across presses to locate a touch, check how much variability the mean hides. The same issue arises when localizing hippocampal spikes.
+
+- id: tracking
+  topic: eit
+  source: /knowledge/eit/touch-tracking-and-skipped-frames/#results
+  date: '2026-12-19'
+  use: methods
+  title:
+    zh-CN: 漏帧会让轨迹回溯改写此前的正确位置
+    en: Dropped frames can change earlier positions during backtracking
+  claim:
+    zh-CN: 若跟踪器只允许每步移动一格，将跨越两个采样周期的位移当作一步处理，可能直接排除真实轨迹，即使每帧峰值都正确。
+    en: A tracker limited to one cell per step can rule out the true path if it treats two elapsed periods as one, even when every observed peak is correct.
+  evidence:
+    zh-CN: 本站四格算例从 AABCD 删除第 3 帧，保留位置为 AACD。穷举 256 条路径后，固定一步转移选出 ABCD，将第 2 帧提前移到了 B。仅在缺口处改用两步转移矩阵 P²，最优路径恢复为 AACD。
+    en: In our four-cell example, dropping frame 3 from AABCD leaves AACD. Among 256 paths, a one-step model chose ABCD, moving frame 2 to B. Applying the two-step transition P² only across the gap restored AACD.
+  limit:
+    zh-CN: P² 假定两步遵循相同的运动规律，且丢帧不提供位置线索。恢复保留帧的位置，仍可能无法确定中间走过哪条路径。
+    en: P² assumes the same dynamics at both steps and no positional information in the loss itself. Several paths can still connect the recovered endpoints.
+  implication:
+    zh-CN: 保留原始时间戳，在同一条轨迹上按计划删帧，分别报告缺口前后的误差。将单周期快速移动和抬手重触另列为两项实验。
+    en: Keep original timestamps, drop frames systematically on the same trajectory and report errors before and after the gap. Test rapid movement within a single period and renewed contact after lift-off separately.
+  refs:
+    - {label: 'Huuhtanen et al. · EUSIPCO 2020', url: 'https://doi.org/10.23919/Eusipco47968.2020.9287805'}
+  links:
+    - to: force
+      zh-CN: 用独立测力计标记抬手与重触的时刻，可以区分接触中断和连续滑动中的采样缺口。
+      en: A separate load cell can distinguish lift-off and renewed contact from a sampling gap during a continuous slide.

@@ -1,0 +1,59 @@
+- id: ventilation
+  topic: eit
+  source: /knowledge/eit/four-chamber-ventilation/#shares
+  date: '2026-12-24'
+  use: intro
+  title:
+    zh-CN: 区域阻抗占比不能直接换算成通气量
+    en: A regional impedance share cannot establish air volume
+  claim:
+    zh-CN: 阀门状态能验证哪条支路连通。要校准每个气囊的进气量，还需独立测量该支路的流量。
+    en: A valve tells us which branch is connected. Calibrating the volume entering each balloon requires a separate flow measurement for that branch.
+  evidence:
+    zh-CN: Borgmann 等的表 1 中，只开左腹侧阀门时，关闭的左背侧区域仍占全图潮气阻抗变化的 13 ± 2%。对 13 组汇总均值复算，开阀区域的最小占比为 21%，关阀区域的最大占比为 13%。
+    en: In Table 1 of Borgmann et al., the closed dorsal left quadrant accounted for 13 ± 2% of tidal impedance change when only the ventral left valve was open. Across 13 configurations, the lowest open mean was 21% and the highest closed mean was 13%.
+  limit:
+    zh-CN: 这两个极值来自同一体模的分组均值，无法据此制定单次呼吸的判断阈值。气囊跨过分区线也会改变相邻区域的图像读数。
+    en: The extremes are grouped means from one phantom. They cannot set a threshold for individual breaths. Balloon expansion across a quadrant boundary can change a neighbouring reading.
+  implication:
+    zh-CN: 在引言中区分“识别通气位置”和“估计局部气量”两个任务。为后者增加分支流量积分作为参照，并报告每条支路的体积误差。
+    en: Distinguish ventilation localization from regional volume estimation in the introduction. For the latter, integrate branch flows and report a volume error per branch.
+  refs:
+    - {label: 'Borgmann et al. (2026) · Table 1', url: 'https://doi.org/10.1088/1361-6579/ae700f'}
+  links:
+    - to: mixing
+      zh-CN: 如果用单腔标定来估计多腔通气，先检验同一组权重能否解释不同象限。
+      en: Before using single-balloon calibration, test whether one set of weights can explain all quadrants.
+    - to: force
+      zh-CN: 触觉 EIT 也要把定位与定量拆开验证，力传感器提供了独立参照。
+      en: Tactile EIT also separates localization from quantification. A load cell provides an independent reference.
+
+- id: mixing
+  topic: eit
+  source: /knowledge/eit/four-chamber-ventilation/#model
+  date: '2026-12-24'
+  use: methods
+  title:
+    zh-CN: 用两个象限的可行区间检验固定增益假设
+    en: Two feasible intervals can rule out fixed gains
+  claim:
+    zh-CN: 若每个气囊的响应形状和相对增益都固定，四阀全开的图像在各象限必须共用同一个左右混合权重。
+    en: Fixed response shapes and relative gains require the same weight in every quadrant when mixing the right and left pairs to predict the all-open image.
+  evidence:
+    zh-CN: 本站用原文表 1 的三行均值复算。计入合成值和目标值合计 ±1 个百分点的取整误差后，右背侧要求右侧权重为 41.46%–46.34%，左背侧要求 47.73%–52.27%。两段没有交集。
+    en: Our reanalysis of three rows of Table 1 allows a total rounding error of one percentage point. The dorsal right quadrant requires a right-side weight of 41.46–46.34%, while the dorsal left requires 47.73–52.27%. The intervals do not overlap.
+  limit:
+    zh-CN: 这个检验只约束取整后的汇总均值。分次归一化和装配变化都可能影响结果，取整误差也不能代替实验标准差。
+    en: The test concerns rounded aggregate means. Normalization by breath and reassembly may affect the result. A rounding bound does not account for experimental variation.
+  implication:
+    zh-CN: 预先固定训练组估计的权重，将对角开阀和重新装配留作盲测，检查预测误差会不会随开阀组合系统性变化。
+    en: Freeze weights fitted on the training set. Reserve diagonal valve pairs and a fresh assembly to test for systematic prediction errors by configuration.
+  refs:
+    - {label: 'Borgmann et al. (2026) · Table 1', url: 'https://doi.org/10.1088/1361-6579/ae700f'}
+  links:
+    - to: independent-holdout
+      zh-CN: 检验新工况前，需确认留出的观测确实提供了训练数据以外的信息。
+      en: A held-out measurement can test a new condition only if it adds information beyond the training data.
+    - to: transfer
+      zh-CN: 留出整次重新装配可以检验模型对装置变化的敏感性。
+      en: Holding out a complete reassembly probes sensitivity to a change in the apparatus.

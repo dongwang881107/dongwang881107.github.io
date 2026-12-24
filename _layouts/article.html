@@ -47,5 +47,6 @@ layout: default
   <div class="article-body prose">
     {{ content }}
   </div>
+  {% if page.collection == 'knowledge_notes' %}{% include source-cards.html prefix=article_prefix %}{% endif %}
   {% if reading %}{% include reading-next.html %}{% endif %}
 </article>

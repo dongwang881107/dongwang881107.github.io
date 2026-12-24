@@ -17,6 +17,9 @@ layout: default
     {% include project-art.html id=page.project_key %}
   </header>
   {{ content }}
+  {% assign project_prefix = '' %}
+  {% if lang == 'en' %}{% assign project_prefix = '/en' %}{% endif %}
+  {% include source-cards.html prefix=project_prefix %}
   <footer class="project-footer">
     <a href="{{ hub_url | relative_url }}#project-{{ page.project_key }}">← {% if lang == 'en' %}All research projects{% else %}返回科研项目{% endif %}</a>
     <a href="#main-content">{% if lang == 'en' %}Back to top{% else %}返回顶部{% endif %} ↑</a>

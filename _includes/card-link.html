@@ -1,0 +1,8 @@
+{% assign neighbour_topic = site.data.knowledge_topics | where: 'id', neighbour.topic | first %}
+<li>
+  <a href="#note-{{ neighbour.id }}" data-link="{{ neighbour.id }}">
+    <span class="kn-subject" data-field="{{ neighbour.topic }}">{{ neighbour_topic.label[page.lang] | escape }}</span>
+    <strong>{{ neighbour.title[page.lang] | escape }}</strong>
+    <span class="kn-reason">{{ relation[page.lang] | escape }}</span>
+  </a>
+</li>

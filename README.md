@@ -105,6 +105,18 @@ EIT 在线实验室在浏览器的计算线程内重新求解。实验界面和�
 
 ## 更新知识库
 
+### 永久笔记与双链
+
+`/knowledge/` 和 `/en/knowledge/` 默认展示卡片，`?view=articles` 保留专题与项目资料，`?path=validation` 等旧导读链接仍可用。
+
+- 每张卡只陈述一个可独立引用的论点。用自己的话写清证据、适用边界、写作思路。引用论文时给出表、图或章节定位，说明哪些数字来自论文，哪些是本站复算。只提出验证方案时设置 `stage: proposal`，模拟可标为 `stage: simulation`。
+- 在 `_data/cards/*.yml` 中按 `ventilation.yml` 的双语格式新增。卡片的 `id` 用小写英文和连字符，标题变更时保留 ID，使 `/knowledge/#note-ventilation` 等链接和书签继续有效。修改正文时更新带引号的 `date`。分类和建议章节分别使用 `_data/knowledge_topics.yml`、`_data/writing_sections.yml` 中的键。
+- `source` 指向站内专题或项目页，使用省略 `/en` 的路径和中英文通用锚点。将原论文放在 `refs`。在 `links` 中只填写主动引用的目标 ID 和中英文关联理由。建站时从这些记录生成反向链接，专题和项目页也会列出以它们为来源的卡片。
+- 运行 `ruby tools/check_knowledge_cards.rb` 检查字段、关联目标和孤立卡片。构建后按上文运行站点检查以验证双语链接和锚点。
+- 清单顺序和批注保存在当前站点、当前浏览器的本地存储中，切换语言共用。移出清单会保留卡片批注，清空输入框可删除该条批注。个人提纲按清单顺序导出。Obsidian 压缩包只包含当前语言的公开笔记，解压后每张卡是一个 Markdown 文件。文件名沿用稳定 ID，正文使用带标题的双链。Obsidian 自动计算反链。
+
+### 专题与项目资料
+
 在 `_data/knowledge_topics.yml` 维护研究方向、双语名称和已有项目的资料链接。按 `_knowledge_notes/<id>/<slug>.md` 和 `_knowledge_notes/en/<id>/<slug>.md` 成对发布，网址分别为 `/knowledge/<id>/<slug>/` 和 `/en/knowledge/<id>/<slug>/`。目录按网址中的方向 ID 归类，仅统计正式文章。项目资料另列，暂时没有文章的方向可先提供资料。按更新时间倒序，同日按 `series_order` 倒序。EIT 导读顺序由 `_data/reading_paths.yml` 单独维护。
 
 每篇先定位对应项目当前维护的知识库，从已有专题、来源笔记和实验证据中选一个研究问题。先读索引和相关条目，再回查支持主要结论的原始材料。将分散证据综合成能独立阅读的文章，写清各项证据的对象、条件和结论范围。文献结论、已有实验观察和待验证的研究设想分别注明。新增项目知识库沿用同一流程。

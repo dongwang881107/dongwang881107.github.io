@@ -1,0 +1,267 @@
+- id: tcm-patches
+  stage: simulation
+  topic: tcm
+  source: /research/tcm/#calibration
+  date: '2026-12-24'
+  use: results
+  title:
+    zh-CN: 舌象色卡的选块优势会随色块数改变
+    en: The benefit of selecting tongue chart colours depends on patch count
+  claim:
+    zh-CN: 模拟设备响应含有非线性时，针对目标色域选块的 I 设计在六块色卡上降低了大色差，扩到十二块后这项优势消失。
+    en: With a simulated nonlinear camera response, the I design reduced large colour errors at six patches but lost that advantage at twelve.
+  evidence:
+    zh-CN: 本站仿真每轮用同一批 48 个留出颜色测试线性岭回归。取 100 轮 ΔE76 第 95 百分位数的中位数，六块时 I 设计为 3.2954，随机为 3.8952。十二块时两者分别为 3.3948 和 3.3889。
+    en: In the project simulation, each trial tested ridge regression on the same 48 held-out colours across designs. The median of 100 trial-level 95th percentiles of ΔE76 was 3.2954 for the I design and 3.8952 for random selection at six patches. At twelve the values were 3.3948 and 3.3889.
+  limit:
+    zh-CN: 这里用合成 RGB 研究选块与线性校正模型的配合。真机的光照和舌面反光尚未进入实验。
+    en: These synthetic RGB trials test patch selection with a linear correction model. They do not capture lighting and glare in actual tongue photographs.
+  implication:
+    zh-CN: 将选块方法和色块数交叉设置，在相同测试颜色上同时报告中位色差和大色差，检查目标色域以外的颜色是否付出了代价。
+    en: Cross selection method with patch count. Report median and upper-tail errors on matched test colours and check for a cost outside the target range.
+  refs: []
+  links:
+    - to: tcm-retake
+      zh-CN: 仿真中的大色差要转化为重拍依据，需先在未见设备上检验。
+      en: A retake rule based on large simulated errors needs testing on unseen cameras.
+    - to: mri-sampling
+      zh-CN: 色块数和 MRI 采样线数都可能改变方法排序，宜按采样量分层比较。
+      en: Patch count and MRI spoke count can both change rankings, making comparisons at matched sampling levels useful.
+
+- id: tcm-retake
+  stage: proposal
+  topic: tcm
+  source: /research/tcm/#validation
+  date: '2026-12-24'
+  use: methods
+  title:
+    zh-CN: 比较舌象重拍规则时应固定重拍率
+    en: Compare tongue image quality checks at a fixed retake rate
+  claim:
+    zh-CN: 排除更多照片就可能降低剩余照片的色差。让两套规则重拍同样比例的照片，才能比较它们筛出大误差的能力。
+    en: Discarding more photographs can lower the error among those retained. Matching retake rates helps isolate how well each rule detects large errors.
+  evidence:
+    zh-CN: 台架方案计划拍摄 270 次，覆盖 3 台设备、3 种光源、2 个角度和 3 个采集日，每种组合重复 5 次。另一块未参与校正的色板用于检验保留图像。
+    en: The planned bench study includes 270 exposures across three cameras, three lights, two angles and three days, with five repeats per condition. A separate chart excluded from calibration will assess retained images.
+  limit:
+    zh-CN: 目前只有试验方案。只有具备可追溯的参考色值，才能用 CIEDE2000 评价准确度。缺少参考值时只能报告重测一致性。
+    en: This is a protocol. Evaluating accuracy with CIEDE2000 requires traceable reference colours. Without them the study can establish only repeatability.
+  implication:
+    zh-CN: 分别留出整台设备、整种光源和整个采集日，在预定重拍率下比较反光筛查与随机剔除后最差设备的第 95 百分位色差。
+    en: Hold out cameras, lights and days in separate tests. At a preset retake rate, compare the worst camera’s 95th percentile error after glare screening and random rejection.
+  refs: []
+  links:
+    - to: transfer
+      zh-CN: EIT 跨设备实验也要交代更换设备后哪些参数重新校准，哪些保持不变。
+      en: EIT transfer studies also need to document what was recalibrated and what stayed fixed on a new device.
+    - to: tcm-contact
+      zh-CN: 舌面反光和电极接触都会影响采集，分别可用色板和均匀体模隔离这些因素。
+      en: A colour chart isolates glare effects, just as a homogeneous phantom can isolate electrode contact effects.
+
+- id: tcm-contact
+  stage: proposal
+  topic: tcm
+  source: /research/tcm/#impedance
+  date: '2026-12-24'
+  use: intro
+  title:
+    zh-CN: 穴位附近的高导带需要电极扰动对照
+    en: Conductive bands near acupuncture points need an electrode control
+  claim:
+    zh-CN: 若均匀体模仅因电极接触改变就能重建出条带，相似的图像形态本身就不足以确定局部组织的电导率发生了变化。
+    en: If contact changes alone can produce a band in a homogeneous phantom, a similar shape in an image cannot by itself establish a local change in tissue conductivity.
+  evidence:
+    zh-CN: 中医药项目提出先在均匀体模上分别改变电极位置和接触阻抗，再放入已知目标重复测量。两轮对照分别检查假目标的产生和真实目标的保留。
+    en: The proposed study varies electrode position and contact impedance separately in a uniform phantom, then repeats the test with a known inclusion. The two runs test false positives and preservation of a real target.
+  limit:
+    zh-CN: 这是待检验的体模方案，尚无穴位测量结果。即使排除两类电极扰动，仍需独立证据解释人体信号。
+    en: The phantom experiment is a proposal. No acupuncture point measurements are reported. A human signal would still need independent interpretation after these controls.
+  implication:
+    zh-CN: 预先规定条带位置与对比度的测量方法。比较相同电极扰动下空体模的假阳性率和含目标体模的定位误差。
+    en: Define how to measure band position and contrast before testing. Under matched electrode perturbations, report false positives in the empty phantom and localization error with the inclusion.
+  refs: []
+  links:
+    - to: contact
+      zh-CN: 固定电极位置，只改一个接触阻抗，就可以单独检查接触漂移的影响。
+      en: Keeping electrode positions fixed and changing one contact impedance isolates contact drift.
+    - to: motion
+      zh-CN: 固定接触条件后，可再用已知角位移测量位置误差产生的假对比度。
+      en: With contact fixed, a known angular displacement can quantify false contrast from position error.
+
+- id: pet-counts
+  topic: pet-ct
+  source: /research/nuclear-imaging/#method
+  date: '2026-12-24'
+  use: methods
+  title:
+    zh-CN: 缩短 PET 计数时间与降低注射活度是两种实验
+    en: Shortening a PET scan and reducing injected activity test different changes
+  claim:
+    zh-CN: 从一次 PET 采集中截取短时间窗，可以检验低计数下的重建表现，但不能据此推算注射活度可降低的比例。
+    en: A short window within one PET acquisition tests reconstruction with fewer counts. It cannot establish a proportional reduction in injected activity.
+  evidence:
+    zh-CN: M³S-Net 研究从每床位 60 秒记录中取前 10 秒重建输入图，完整 60 秒重建参考图。两图来自同一次注射，参考图还包含输入的计数事件。
+    en: The M³S-Net study reconstructed the input from the first 10 seconds per bed position and the reference from all 60 seconds. Both came from one injection, and the reference includes the input events.
+  limit:
+    zh-CN: 这组配对便于在同一受试者上比较，但输入与参考图共享部分计数噪声。
+    en: Pairing within one subject aids comparison, but the images share some counting noise.
+  implication:
+    zh-CN: 在方法部分画出两个时间窗及重叠范围。若要讨论降低注射活度，另列真实活度变化下的验证方案。
+    en: Diagram the two windows and their overlap in the methods. A claim about reduced activity calls for a separate study varying actual injected activity.
+  refs:
+    - {label: 'Wang et al. (2024) · M³S-Net', url: 'https://doi.org/10.1088/1361-6560/ad14c5'}
+  links:
+    - to: independent-holdout
+      zh-CN: PET 可按时间窗核查共享事件，EIT 可按测量协议核查留出读数增加了多少独立约束。
+      en: PET windows reveal shared events. EIT protocols reveal how many independent constraints held-out readings add.
+    - to: mri-sampling
+      zh-CN: PET 的每床位计数时间与动态 MRI 的每帧采样线数都应随重建结果一起报告。
+      en: Report PET time per bed and dynamic MRI spokes per frame alongside reconstruction scores.
+
+- id: pet-edges
+  topic: pet-ct
+  source: /research/nuclear-imaging/#results
+  date: '2026-12-24'
+  use: results
+  title:
+    zh-CN: 加入 CT 后，两项 PET 图像指标给出相反排名
+    en: PET image metrics disagree on the benefit of CT guidance
+  claim:
+    zh-CN: M³S-Net 的消融实验中，加入 CT 提高了峰值信噪比，却略微降低了结构相似度。评价病灶保留还须检查局部摄取。
+    en: Adding CT to M³S-Net increased peak signal-to-noise ratio and slightly reduced structural similarity. Assessing lesion preservation also requires local uptake measurements.
+  evidence:
+    zh-CN: 论文表 3 的二维测试集含 5 例。加入 CT 后平均 PSNR 从 33.3044 升至 33.7884 dB，SSIM 从 0.9469 降至 0.9441。三个手工选定肿瘤区的对比噪声比以完整模型最接近参考值。
+    en: In Table 3, the five-case 2D test set showed an increase in mean PSNR from 33.3044 to 33.7884 dB and a decrease in SSIM from 0.9469 to 0.9441. For three manually selected tumour regions the full model came closest to reference contrast-to-noise ratios.
+  limit:
+    zh-CN: 两个均值的变化没有给出逐例差异。三个选定区域也无法估计小病灶的检出率。
+    en: These averages conceal case-level differences. Three selected regions cannot establish a small-lesion detection rate.
+  implication:
+    zh-CN: 并列报告全图分数与病灶摄取曲线。若研究目标是检出小病灶，应预先界定病灶集合和判读标准。
+    en: Pair global scores with uptake profiles through lesions. For a detection study, define the lesion set and reading criteria in advance.
+  refs:
+    - {label: 'Wang et al. (2024) · Table 3', url: 'https://doi.org/10.1088/1361-6560/ad14c5'}
+  links:
+    - to: weak-target
+      zh-CN: EIT 水槽里整图 SSIM 较高时仍可能漏掉中心目标，可用来解释为什么还需逐个检查病灶。
+      en: A central target can disappear from an EIT tank image despite high SSIM, illustrating the need to assess individual lesions.
+    - to: pet-shift
+      zh-CN: 要判断病灶峰值是否跟随 CT 边界，可固定 PET 后只移动 CT。
+      en: Holding PET fixed while shifting CT tests whether uptake peaks follow anatomical edges.
+
+- id: pet-shift
+  stage: proposal
+  topic: pet-ct
+  source: /research/nuclear-imaging/#questions
+  date: '2026-12-24'
+  use: discussion
+  title:
+    zh-CN: 单独移动 CT 可以检验 PET 增强对错位的敏感性
+    en: Shifting CT alone can test PET sensitivity to misregistration
+  claim:
+    zh-CN: 保持低计数 PET 不变，逐步平移 CT，观察重建摄取峰的位置是否沿同一方向移动，就能检验模型对解剖边界的依赖。
+    en: With low-count PET fixed, a series of CT translations can reveal whether reconstructed uptake peaks follow displaced anatomical edges.
+  evidence:
+    zh-CN: 已发表的 M³S-Net 用 CT 边缘方向约束 PET 增强。项目页据此提出将 CT 平移已知距离，并保留去掉 CT 后重新训练的模型作为对照。
+    en: The published M³S-Net loss uses CT edge directions to guide PET enhancement. The project proposes translating CT by known offsets and retaining the model retrained without CT as a control.
+  limit:
+    zh-CN: 平移实验尚未报告结果。即使测出对刚性平移的敏感性，也不能覆盖呼吸运动引起的局部形变。
+    en: No shift experiment has been reported here. A rigid translation test would leave local deformations from breathing untested.
+  implication:
+    zh-CN: 按平移方向和幅度绘制病灶位移及峰值偏差曲线，保留未平移的配准图像作为零点。
+    en: Plot lesion displacement and peak uptake error by shift direction and magnitude, using the original registration as the zero point.
+  refs:
+    - {label: 'Wang et al. (2024) · M³S-Net', url: 'https://doi.org/10.1088/1361-6560/ad14c5'}
+  links:
+    - to: wrong-prior
+      zh-CN: 错位 CT 是一种可控的错误先验。EIT 的错先验实验提示还应寻找能独立识别偏差的观测。
+      en: A displaced CT image supplies a controlled prior error. EIT tests of incorrect priors suggest looking for independent measurements that can expose the bias.
+    - to: pet-counts
+      zh-CN: 设计独立参照前，需先确认短时 PET 与完整参考图共享了哪些计数事件。
+      en: Before choosing an independent reference, identify which events the short PET image shares with the full acquisition.
+
+- id: mri-metrics
+  topic: mri
+  source: /research/mri/#temporal
+  date: '2026-12-24'
+  use: intro
+  title:
+    zh-CN: 动态增强 MRI 的图像保真度与定量精度可能分离
+    en: Image fidelity and parameter accuracy can diverge in DCE-MRI
+  claim:
+    zh-CN: 选择动态增强 MRI 的时间正则项时，若目标是估计药代动力学参数，需直接比较参数误差。整幅图像的误差可能掩盖短时信号变化。
+    en: Choosing a temporal regularizer for pharmacokinetic estimation requires comparing parameter errors directly. Whole-image errors can obscure brief signal changes.
+  evidence:
+    zh-CN: Wang 等对约 4.5 倍回顾性欠采样的乳腺数据比较了五种时间正则项。核范数取得最高图像信误比，全变分和二阶广义全变分给出的药代动力学参数与参考值更一致。
+    en: Wang and colleagues compared five temporal regularizers on breast data retrospectively undersampled by about 4.5 times. The nuclear norm achieved the highest image signal-to-error ratio. Total variation and second-order total generalized variation gave closer agreement with reference pharmacokinetic parameters.
+  limit:
+    zh-CN: 这一排序对应特定乳腺数据和采样条件。换用其他序列或采样率时需要重新比较。
+    en: The ranking applies to the breast scans and sampling conditions studied. Other sequences and sampling rates require fresh comparisons.
+  implication:
+    zh-CN: 在引言中明确待估参数，并在实验中并列展示信号快速上升阶段的曲线误差、最终参数偏差和图像信误比。
+    en: Name the target parameter in the introduction. Report error during the rapid signal rise alongside final parameter bias and image signal-to-error ratio.
+  refs:
+    - {label: 'Wang et al. (2017) · Breast DCE-MRI', url: 'https://doi.org/10.1155/2017/7835749'}
+  links:
+    - to: pet-edges
+      zh-CN: 类似的评价分歧出现在 PET 增强中，需回到病灶摄取曲线核查局部变化。
+      en: A similar disagreement in PET enhancement calls for examining uptake profiles through lesions.
+    - to: ventilation
+      zh-CN: EIT 分区信号换算气量时，同样需要为最终物理量寻找独立参照。
+      en: Converting regional EIT signals to air volume also requires a reference for the final physical quantity.
+
+- id: mri-sampling
+  topic: mri
+  source: /research/mri/#sampling
+  date: '2026-12-24'
+  use: results
+  title:
+    zh-CN: 动态 MRI 的最强对照方法随采样量改变
+    en: The strongest dynamic MRI comparator changes with sampling density
+  claim:
+    zh-CN: 在同一次动态扫描中改变每帧伪径向采样线数，就可能改变对照方法的排序，进而改变报告的性能差距。
+    en: Varying the number of pseudoradial spokes per frame within a single scan can change the order of competing methods and the reported performance gap.
+  evidence:
+    zh-CN: 论文表 3 的 Breast1 数据上，每帧 12 条线时，TGV 与低秩联合模型的信误比为 16.49 dB，最接近的 kt-SLR 为 15.16 dB。每帧 52 条线时，联合模型为 22.96 dB，最接近的变为 kt-RPCA，达到 21.13 dB。
+    en: For Breast1 in Table 3, the joint TGV and low-rank model reached 16.49 dB at 12 spokes, followed by kt-SLR at 15.16 dB. At 52 spokes the joint model reached 22.96 dB and kt-RPCA was closest at 21.13 dB.
+  limit:
+    zh-CN: 这两档采样来自同一组乳腺动态数据，不能当作两名独立受试者。图像信误比也没有直接检验参数估计。
+    en: Both sampling levels come from a single dynamic breast scan. They are not independent subjects, and the image score does not assess parameter estimation.
+  implication:
+    zh-CN: 固定对照方法集合，逐档报告与该档最佳对照的差值，并在不同受试者中复核排序是否稳定。
+    en: Keep the comparator set fixed. Report the gap to the best comparator at each sampling level and check ranking stability across subjects.
+  refs:
+    - {label: 'Wang et al. (2020) · Magnetic Resonance in Medicine · Table 3', url: 'https://doi.org/10.1002/mrm.28064'}
+  links:
+    - to: mri-metrics
+      zh-CN: 改用药代动力学参数误差作指标，还需重新检验各采样量下的排名。
+      en: Using pharmacokinetic error as the endpoint calls for reranking the methods at each sampling level.
+    - to: mri-runtime
+      zh-CN: 研究加速时还需区分减少采集量与缩短重建计算时间。
+      en: An acceleration study should separate reduced acquisition from faster computation.
+
+- id: mri-runtime
+  topic: mri
+  source: /research/mri/#fingerprinting
+  date: '2026-12-24'
+  use: discussion
+  title:
+    zh-CN: 指纹字典能否复用决定了该比较哪段耗时
+    en: Dictionary reuse changes which fingerprinting runtime matters
+  claim:
+    zh-CN: 磁共振指纹成像在序列和字典设置相同时可以复用字典。首次处理包含建库成本，后续匹配的时间收益应单独报告。
+    en: MR fingerprinting can reuse a dictionary when sequence and dictionary settings stay fixed. The first run includes generation costs, while later runs benefit chiefly from faster matching.
+  evidence:
+    zh-CN: snapMRF 论文表 3 的固定 TR 脑部实验中，EPG-X 和 snapMRF 生成字典分别用时 18,629.8 秒和 11.3 秒，匹配分别用时 143.6 秒和 6.1 秒。
+    en: In the fixed-TR brain experiment in Table 3, EPG-X and snapMRF took 18,629.8 and 11.3 seconds to generate the dictionary. Matching took 143.6 and 6.1 seconds respectively.
+  limit:
+    zh-CN: 耗时来自双 Xeon E5-2630、NVIDIA TITAN V 工作站，不含扫描。改变硬件、字典大小或序列后，这些耗时可能变化。
+    en: The timings exclude scanning and come from a dual Xeon E5-2630 workstation with an NVIDIA TITAN V. Hardware, dictionary size and sequence affect runtime.
+  implication:
+    zh-CN: 同一字典连续匹配 n 次时，可将单次平均计算耗时写成建库耗时除以 n 再加单次匹配耗时。分别报告首次运行和复用字典的结果。
+    en: For n matches against one dictionary, divide generation time by n and add the time per match. Report first-run and reused-dictionary timings separately.
+  refs:
+    - {label: 'Wang et al. (2020) · snapMRF · Table 3', url: 'https://doi.org/10.1016/j.mri.2019.11.015'}
+  links:
+    - to: transfer
+      zh-CN: 类似地，比较 EIT 跨设备推理耗时时，要交代哪些预计算可以沿用，哪些必须重做。
+      en: When timing EIT inference on a new device, also identify which precomputations can be reused and which must be repeated.

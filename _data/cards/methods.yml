@@ -1,0 +1,211 @@
+- id: electrode-rank
+  topic: eit
+  source: /knowledge/eit/finite-electrode-identifiability/#count
+  date: '2026-11-29'
+  use: intro
+  title:
+    zh-CN: 互易性让 208 个电压读数只占 104 个独立坐标
+    en: Reciprocity reduces 208 voltage readings to 104 independent coordinates
+  claim:
+    zh-CN: 理想互易模型下，交换注流对和测压对会得到相同的转移阻抗，因此评价 EIT 协议时要把互易读数成对计数。
+    en: Exchanging the drive and sensing pairs preserves transfer impedance in a reciprocal model, so each reciprocal pair contributes one response coordinate.
+  evidence:
+    zh-CN: 本站推导中，16 电极相邻注流、相邻测压且避开驱动电极，每次保留 13 项。16 × 13 项两两配对后得到 104 项。完整实对称响应有 120 个独立坐标，协议缺少共享一个电极的 16 个组合。
+    en: In our derivation, 16 adjacent drives each leave 13 adjacent sensing pairs after excluding drive electrodes. Pairing reciprocal entries gives 104 of the 120 coordinates of the full real symmetric response. The 16 missing combinations share one electrode.
+  limit:
+    zh-CN: 104 描述协议对响应矩阵的约束数。能分辨多少电导率参数还取决于几何、灵敏度和噪声。
+    en: The count describes constraints on the response matrix. Geometry, sensitivity and noise determine how many conductivity parameters can be distinguished.
+  implication:
+    zh-CN: 在采集协议表中并列给出原始读数、去重后的秩和互易对的实测偏差，用第三项检查仪器一致性。
+    en: Report raw counts, protocol rank and measured discrepancies within reciprocal pairs. Use the discrepancies to assess instrument consistency.
+  refs:
+    - {label: 'Somersalo et al. (1992)', url: 'https://doi.org/10.1137/0152060'}
+    - {label: 'Harrach (2019) · §3.1', url: 'https://doi.org/10.1088/1361-6420/aaf6fc'}
+  links:
+    - to: completion
+      zh-CN: 评估补全网络前，先算清实测输入的秩，才能判断预测通道增加了什么。
+      en: The rank of the measured inputs sets a ceiling on the sensitivity rank of completed channels.
+    - to: independent-holdout
+      zh-CN: 即使两组电压没有互易重复，不同注流之间的线性关系仍会压低留出集的增量秩。
+      en: Even without reciprocal duplicates, linear dependencies among drives can reduce the rank added by a holdout.
+
+- id: completion
+  topic: eit
+  source: /knowledge/eit/voltage-completion-and-independent-data/
+  date: '2026-12-08'
+  use: intro
+  title:
+    zh-CN: 单帧电压补全无法提高局部观测秩
+    en: Completing one voltage frame cannot increase its local measurement rank
+  claim:
+    zh-CN: 若补全网络可微、参数固定且只接收当前一帧电压，原测量对某个扰动的一阶响应为零时，补全通道对它的一阶响应也为零。
+    en: If a fixed differentiable network uses only one voltage frame, any perturbation invisible to that frame at first order remains invisible to the predicted channels at first order.
+  evidence:
+    zh-CN: Shi 等用八电极的 32 项电压预测十六电极的 192 项电压，无噪声头模仿真的预测 R² 为 0.941。本站用链式法则推得，补全后的灵敏度矩阵 GJ₈ 的秩至多等于原矩阵 J₈ 的秩，其中 G 为网络对输入的导数。
+    en: Shi et al. predicted 192 voltages from 32 readings and reported R² of 0.941 in a noiseless head simulation. By the chain rule, multiplying the eight-electrode sensitivity J₈ by the network derivative G gives GJ₈, whose rank cannot exceed that of J₈.
+  limit:
+    zh-CN: 训练先验仍可改善常见目标的估计。一旦加入新的实测帧或外部几何信息，就要重新核算输入的信息量。
+    en: Learned priors can still improve estimates for familiar targets. Extra measurements or independent geometry change the inputs to this argument.
+  implication:
+    zh-CN: 选取一对八电极下电压差接近复采噪声、十六电极下可分辨的靶位，对照同帧补全与全阵列实测的区分能力。
+    en: Choose two targets whose voltage difference approaches repeat noise with eight electrodes but is resolvable with sixteen. Compare completion against actual full-array acquisition on this pair.
+  refs:
+    - {label: 'Shi et al. (2024) · Table I', url: 'https://doi.org/10.1109/JSEN.2024.3400829'}
+  links:
+    - to: independent-holdout
+      zh-CN: 用额外实测通道检验预测时，先确认这些通道给原协议增加了多少独立约束。
+      en: Before testing a prediction on extra recorded channels, count the independent constraints they add to the original protocol.
+    - to: transfer
+      zh-CN: 在新几何或新设备上重复补全试验，可以检验训练时学到的对应关系能否迁移。
+      en: Repeating completion on a new geometry or device tests whether the learned mapping transfers.
+
+- id: independent-holdout
+  topic: eit
+  source: /knowledge/eit/ktc2023-held-out-protocol-rank/#results
+  date: '2026-12-12'
+  use: methods
+  title:
+    zh-CN: 留出电压能增加多少约束，取决于拟合时已用的通道
+    en: The rank added by held-out voltages depends on the fitted channels
+  claim:
+    zh-CN: 要衡量留出集新增的响应方向，应从联合协议的秩中减去拟合协议的秩，即便整组注流都已留出也要这样核算。
+    en: To count new response directions, subtract the fitted protocol’s rank from the combined rank, even when entire drives were held out.
+  evidence:
+    zh-CN: 本站复算 KTC2023 第五级协议。把 992 项留出读数直接加入 1,012 项比赛输入，秩从 198 升至 360，增加 162。若拟合时已加回 352 项同注流读数，起点变成 286，同一留出集只增加 74。
+    en: Our KTC2023 level 5 calculation gives rank 198 for the 1,012 competition readings. Adding 992 held-out readings raises it to 360, a gain of 162. If the fit already includes 352 extra readings on the original drives, the gain falls to 74 from a starting rank of 286.
+  limit:
+    zh-CN: 这些秩来自固定对象的线性互易模型。重复方向仍能检验仪器一致性，74 个方向也不能当作 74 个独立模体。
+    en: These ranks assume a fixed object and linear reciprocal response. Redundant directions still test instrument consistency. The 74 directions do not count as independent phantoms.
+  implication:
+    zh-CN: 在验证方案中列出参与拟合、调参和最终检验的注流及接收对，逐步报告增量秩，再按实体模体统计预测误差。
+    en: List the drives and sensing pairs used for fitting, tuning and final evaluation. Report incremental rank at each step and summarize prediction errors by physical phantom.
+  refs:
+    - {label: 'KTC2023 · Table 1', url: 'https://doi.org/10.3934/ammc.2024009'}
+    - {label: 'KTC2023 · v3', url: 'https://zenodo.org/records/10986692'}
+  links:
+    - to: spectral
+      zh-CN: 多频材料分离给出了秩相同而稳定性不同的例子，可据此考虑怎样给新增方向评估噪声敏感度。
+      en: Spectral unmixing illustrates how two designs of equal rank differ in stability. How sensitive to noise are the added directions?
+
+- id: spectral
+  topic: eit
+  source: /knowledge/eit/multifrequency-material-separation/#simulation
+  date: '2026-11-29'
+  use: methods
+  title:
+    zh-CN: 材料谱越接近平行，分离系数越容易受噪声影响
+    en: Nearly parallel material spectra amplify noise in the estimated coefficients
+  claim:
+    zh-CN: 频点数相同时，两条归一化材料谱的夹角越小，最小二乘分离就越容易把一种材料的贡献分给另一种。
+    en: With the same number of frequencies, a smaller angle between two normalized spectra makes least squares more likely to assign one material’s signal to the other.
+  evidence:
+    zh-CN: 本站固定四个频点和系数 (0.65, 0.35)，每组抽取 20,000 次标准差为 0.02 的独立高斯噪声。两条合成谱的夹角从 5° 增至 40° 时，系数向量的相对均方根误差从 44.2% 降至 6.0%。
+    en: Our four-frequency simulation fixed the coefficients at (0.65, 0.35) and used 20,000 independent Gaussian noise draws per setting with standard deviation 0.02. Increasing the angle between the synthetic spectra from 5° to 40° reduced relative vector RMSE from 44.2% to 6.0%.
+  limit:
+    zh-CN: 算例只检验谱分离。真实水槽的目标深度、空间灵敏度和电极接触频谱都会改变材料图的误差。
+    en: The calculation isolates spectral unmixing. Target depth, spatial sensitivity and electrode contact spectra also affect material maps in a tank.
+  implication:
+    zh-CN: 先测材料谱和空槽噪声，选两组数量相同但可分性不同的频点。交换材料位置后，分别记录材料串扰和定位误差。
+    en: Measure sample spectra and empty-tank noise, then compare two equal-sized frequency sets with different separability. Swap the materials’ positions and score cross-talk and localization separately.
+  refs:
+    - {label: 'Malone et al. (2014) · Figs. 2, 6', url: 'https://doi.org/10.1109/TMI.2013.2284966'}
+    - {label: 'Alberti et al. (2016)', url: 'https://doi.org/10.1137/16M1061564'}
+  links:
+    - to: contact
+      zh-CN: 接触漂移若与材料差异沿相同方向改变电压，抑制漂移也可能削弱材料信号。
+      en: Suppressing contact drift can attenuate material contrast if the two produce similar voltage patterns.
+    - to: tcm-patches
+      zh-CN: 同样的选样问题也出现在色卡校正中，固定色块数后怎样选取更能约束模型的颜色？
+      en: Colour calibration poses a related design question. With a fixed patch budget, which colours constrain the model best?
+
+- id: contact
+  topic: eit
+  source: /knowledge/eit/contact-impedance-drift/#evidence
+  date: '2026-11-28'
+  use: discussion
+  title:
+    zh-CN: 消除接触漂移时可能同时滤掉真实目标信号
+    en: Removing contact drift can also suppress the target signal
+  claim:
+    zh-CN: 当真实电导率变化与电极接触变化产生的电压模式有重叠时，投影去除接触分量会一并丢失这部分目标信息。
+    en: Projecting voltages away from the contact sensitivity space removes any component of the conductivity signal that lies in the same space.
+  evidence:
+    zh-CN: Jääskeläinen 等的表 4.2 汇总了 1,000 组三层头模仿真。本站按投影前后电压信号二范数的样本均值计算，接触信号仅剩原来的 0.33%（1.23 / 368.57），电导率信号也只保留 49.3%（323.71 / 656.58）。
+    en: Table 4.2 of Jääskeläinen et al. covers 1,000 three-layer head simulations. Dividing the mean voltage norms after projection by those before it gives 0.33% retention for contact signals (1.23 / 368.57) and 49.3% for conductivity signals (323.71 / 656.58).
+  limit:
+    zh-CN: 两个百分比都描述电压信号强度。局部目标是否仍可见，需要独立的图像和位置参照。
+    en: Both percentages measure voltage magnitude. Target visibility requires a separate image assessment with an independent position reference.
+  implication:
+    zh-CN: 用空槽、仅有目标、仅接触扰动和两者并存四组采集，分别报告伪影降低幅度和真实目标的对比度保留率。
+    en: Acquire four conditions with neither intervention, target only, contact change only and both together. Report artifact suppression and target contrast retention separately.
+  refs:
+    - {label: 'Jääskeläinen et al. (2025) · Table 4.2', url: 'https://doi.org/10.1137/24M1719517'}
+  links:
+    - to: weak-target
+      zh-CN: 若抑制伪影后整图评分提高，还要单独检查弱目标的局部对比度是否下降。
+      en: If artifact removal improves a global score, check local contrast at the weak target for concurrent losses.
+    - to: mesh
+      zh-CN: 评估接触补偿前先固定网格和正则参数，避免把离散化引起的幅值变化归功于补偿算法。
+      en: Hold the mesh and regularization fixed when evaluating contact compensation so that discretization changes cannot explain the gain.
+
+- id: motion
+  topic: eit
+  source: /knowledge/eit/electrode-motion-and-conductivity/#experiment
+  date: '2026-12-02'
+  use: results
+  title:
+    zh-CN: 注流方式会改变电极滑动造成的假对比度
+    en: The drive pattern changes the false contrast induced by electrode motion
+  claim:
+    zh-CN: 电极位移和内部电导率变化引起的电压模式越相似，固定电极位置的差分反演就越容易把位移归入材料变化。
+    en: The more closely the voltage patterns of motion and conductivity align, the more readily a fixed-electrode inversion attributes motion to a material change.
+  evidence:
+    zh-CN: 本站在均匀圆盘上将 E1 移动 1°。仅用 E1 向 E2 注流时，两种灵敏度的余弦为 0.875，固定坐标估出 +16.42% 的假对比度。轮换整圈 16 组相邻注流后，余弦为 −0.013，假对比度为 −0.60%。
+    en: In our uniform disk simulation E1 moved by 1°. With a single E1 to E2 drive, the sensitivity cosine was 0.875 and a fixed-position fit returned +16.42% false contrast. Using all 16 adjacent drives gave a cosine of −0.013 and false contrast of −0.60%.
+  limit:
+    zh-CN: 这是已知候选区域、单个点电极移动且无噪声的一步线性估计。换一个目标位置，灵敏度的夹角就可能改变。
+    en: This was a noiseless one-step linear estimate with a predefined target region and one moving point electrode. A different target location can change the angle between sensitivities.
+  implication:
+    zh-CN: 分别施加已知位移、已知电导率变化和两者的组合，逐组比较固定坐标与联合估计的对比度误差及电压残差。
+    en: Apply known motion, a known conductivity change and both together. Compare fixed and jointly estimated positions using contrast errors and voltage residuals for each condition.
+  refs:
+    - {label: 'Soleimani et al. (2006) · Fig. 2', url: 'https://doi.org/10.1088/0967-3334/27/5/S09'}
+    - {label: 'Dardé et al. (2013) · §4', url: 'https://doi.org/10.1088/0266-5611/29/8/085004'}
+  links:
+    - to: contact
+      zh-CN: 近电极伪影也可能来自接触变化，可固定位置单独改变接触条件作为对照。
+      en: A contact change can also produce an artifact near an electrode. Vary contact at fixed positions as a control.
+    - to: electrode-rank
+      zh-CN: 比较单组和整圈注流时，要把整圈的互易读数配对后再统计独立通道。
+      en: When comparing a single drive with a full cycle, pair reciprocal readings before counting independent channels.
+
+- id: mesh
+  topic: eit
+  source: /knowledge/eit/mesh-refinement-and-reconstruction/#experiment
+  date: '2026-11-28'
+  use: results
+  title:
+    zh-CN: 网格加密改善了电压拟合，电导率误差却几乎不变
+    en: A finer mesh improved voltage fit with little change in conductivity error
+  claim:
+    zh-CN: 固定电导率基函数与正则化强度后，增加有限元单元数可以改善电势计算，却未必能恢复目标对比度。
+    en: With a fixed conductivity basis and regularization weight, refining the finite element mesh can improve the potential calculation while leaving the target contrast underestimated.
+  evidence:
+    zh-CN: 本站圆槽仿真固定 208 项电压、37 个高斯基函数和较强正则档。单元数由 384 增至 3,456 时，电压拟合 RMS 从 0.03615 降至 0.03450 mV，电导率 RMSE 仅从 0.05122 降至 0.05116 S/m。
+    en: Our tank simulation reused 208 voltages, 37 Gaussian basis functions and the stronger fixed regularization weight. Refining from 384 to 3,456 elements lowered voltage RMS error from 0.03615 to 0.03450 mV. Conductivity RMSE changed from 0.05122 to 0.05116 S/m.
+  limit:
+    zh-CN: 算例使用单个圆靶和无噪声差分数据。反演的空间自由度始终为 37，尚未检验同步加密电导率表示的效果。
+    en: This noiseless difference experiment used one circular target. The inversion kept 37 spatial degrees of freedom throughout, leaving refinement of the conductivity representation untested.
+  implication:
+    zh-CN: 固定同一套电压，交叉改变正演网格、反演基函数和正则权重，在相同时间预算下比较定位误差、区域幅值与计算耗时。
+    en: Reuse the same voltages in a factorial comparison of forward meshes, inverse bases and regularization weights. Compare localization, regional amplitudes and runtime under a common time budget.
+  refs:
+    - {label: 'Gehre et al. (2014) · Theorem 3.1', url: 'https://doi.org/10.1088/0266-5611/30/4/045013'}
+    - {label: 'Jin et al. (2017) · Example 5.2', url: 'https://doi.org/10.1093/imanum/drw045'}
+  links:
+    - to: weak-target
+      zh-CN: 电导率的全域均方根误差也会稀释小目标的变化，可以用局部对比度复核。
+      en: Whole-domain RMSE can dilute changes at a small target. Local contrast provides a separate check.
+    - to: wrong-prior
+      zh-CN: 若离散误差已很小，仍需用留出电压检验模型预设的目标数。
+      en: Once discretization errors are small, use held-out voltages to test the assumed number of targets.

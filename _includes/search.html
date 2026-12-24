@@ -62,6 +62,16 @@
       {% endcapture %}
       {% include search-item.html type=type url=link key=d.url title=d.title meta=meta detail=d.summary tags=tags %}
     {% endfor %}
+    {% include collect-cards.html %}
+    {% for card in permanent_cards %}
+      {% assign link = root | append: '/knowledge/#note-' | append: card.id %}
+      {% assign meta = '知识卡片' %}{% if lang == 'en' %}{% assign meta = 'Permanent note' %}{% endif %}
+      {% assign meta = meta | append: ' · ' | append: site.data.writing_sections[card.use][lang] %}
+      {% capture tags %}{{ card.topic }} {{ card.title.en }} {{ card.title['zh-CN'] }} {{ card.evidence[lang] }} {% for ref in card.refs %}{{ ref.label }} {{ ref.url }} {% endfor %}{% endcapture %}
+      {% assign note_title = card.title[lang] %}
+      {% assign note_claim = card.claim[lang] %}
+      {% include search-item.html type="knowledge" url=link title=note_title detail=note_claim meta=meta tags=tags %}
+    {% endfor %}
     {% for nav in site.data.navigation %}
       {% unless nav.url %}{% continue %}{% endunless %}
       {% assign link = root | append: nav.url %}

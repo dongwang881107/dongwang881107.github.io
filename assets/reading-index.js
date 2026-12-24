@@ -9,63 +9,6 @@
     if (language) language.search = url.search;
   }
 
-  function knowledge(root) {
-    const nav = root.querySelector('.reading-routes');
-    const heading = root.querySelector('#knowledge-list-title');
-    const all = heading.textContent;
-    const list = root.querySelector('[data-notes]');
-    const latest = [...list.children];
-    const topics = new Map([...root.querySelectorAll('[data-topic]')].map(link => [link.dataset.topic, link]));
-    const resources = [...root.querySelectorAll('[data-resources]')];
-    const byURL = new Map(latest.map(note => [note.dataset.note, note]));
-    const routes = new Map();
-    for (const aside of root.querySelectorAll('[data-route]')) {
-      const rows = aside.dataset.order.split(' ').map(slug => byURL.get('/knowledge/eit/' + slug + '/')).filter(Boolean);
-      if (rows.length) routes.set(aside.dataset.route, { rows, aside });
-    }
-    const links = [...nav.querySelectorAll('[data-path]')];
-    function show(url, push = false) {
-      const id = url.searchParams.get('path');
-      const requested = url.searchParams.get('topic');
-      // Existing bookmarks use ?path=... without specifying the EIT collection.
-      const topic = topics.has(requested) ? requested : (routes.has(id) ? 'eit' : '');
-      const route = topic === 'eit' && routes.get(id);
-      if (!topics.has(requested)) url.searchParams.delete('topic');
-      if (!route) url.searchParams.delete('path');
-      for (const [key, link] of topics) {
-        if (key === topic) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-      nav.hidden = topic !== 'eit' || !routes.size;
-      for (const section of resources) section.hidden = section.dataset.resources !== topic;
-      for (const link of links) {
-        if (link.dataset.path === (route ? id : '')) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-      for (const item of routes.values()) item.aside.hidden = route !== item;
-      list.classList.toggle('reading-steps', !!route);
-      const matching = route ? route.rows : latest.filter(note => !topic || note.dataset.category === topic);
-      list.replaceChildren(...matching);
-      heading.parentElement.hidden = matching.length === 0;
-      heading.textContent = route ? route.aside.dataset.question : topics.get(topic).dataset.title || all;
-      setURL(url, push);
-    }
-    for (const link of [...topics.values(), ...links]) {
-      link.hidden = !!link.dataset.path && !routes.has(link.dataset.path);
-      link.addEventListener('click', event => {
-        if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        const url = new URL(link.href);
-        url.hash = '';
-        show(url, true);
-        const target = heading.parentElement.hidden ? root.querySelector('[data-resources]:not([hidden]) h2') : heading;
-        target?.focus({ preventScroll: true });
-      });
-    }
-    window.addEventListener('popstate', () => show(new URL(location.href)));
-    show(new URL(location.href));
-  }
-
   const normalized = value => value.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').trim();
 
   // Match terms in either language, without treating the letters "ct" inside a word as CT.
@@ -192,8 +135,6 @@
     form.hidden = false;
   }
 
-  const paths = document.querySelector('[data-knowledge]');
-  if (paths) knowledge(paths);
   const notes = document.querySelector('[data-highlights]');
   if (notes?.querySelector('.reading-filters')) highlights(notes);
 })();

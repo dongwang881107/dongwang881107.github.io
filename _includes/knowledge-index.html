@@ -4,32 +4,72 @@
 {% assign en_reading = false %}
 {% if page.lang == 'en' %}{% assign en_reading = true %}{% endif %}
 
-  <div class="reading-index" data-knowledge>
-    <nav class="knowledge-topics" aria-label="{% if en_reading %}Research topics{% else %}研究方向{% endif %}">
-      <a data-topic="" aria-current="page" href="{{ page.url | relative_url }}">
-        <strong>{% if en_reading %}All notes{% else %}全部专题{% endif %}</strong>
-        <small>{% if en_reading %}{{ notes.size }} notes{% else %}{{ notes.size }} 篇文章{% endif %}</small>
-      </a>
+{% include collect-cards.html %}
+<div class="reading-index kn" data-knowledge>
+  <nav class="kn-views" aria-label="{% if en_reading %}Browse knowledge{% else %}知识库视图{% endif %}">
+    <a data-mode="cards" href="{{ page.url | relative_url }}#cards">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      {% if en_reading %}Cards{% else %}知识卡片{% endif %}</a>
+    <a data-mode="articles" href="{{ page.url | relative_url }}?view=articles#articles">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 14h8"/></svg>
+      {% if en_reading %}Articles &amp; projects{% else %}专题与资料{% endif %}</a>
+    <a data-mode="outline" href="{{ page.url | relative_url }}?view=outline" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>
+      {% if en_reading %}Outline{% else %}写作清单{% endif %} <span data-selected>0</span></a>
+  </nav>
+  <div class="kn-toolbar" hidden>
+    <nav class="kn-topics" aria-label="{% if en_reading %}Research topics{% else %}研究方向{% endif %}">
+      <a data-topic="" href="{{ page.url | relative_url }}">{% if en_reading %}All{% else %}全部{% endif %} <small>{{ permanent_cards.size }}</small></a>
       {% for topic in site.data.knowledge_topics %}
-        {% assign directory = '/knowledge/' | append: topic.id | append: '/' %}
-        {% assign count = notes | where_exp: 'note', 'note.url contains directory' | size %}
-        <a data-topic="{{ topic.id }}" data-title="{{ topic.title[page.lang] | escape }}"
-           href="{{ page.url | relative_url }}?topic={{ topic.id }}#{% if count > 0 %}knowledge-list-title{% else %}resources-{{ topic.id }}{% endif %}">
-          <strong>{{ topic.label[page.lang] | escape }}</strong>
-          <small>
-            {% if count > 0 %}
-              {% if en_reading %}{{ count }} {% if count == 1 %}note{% else %}notes{% endif %}{% else %}{{ count }} 篇文章{% endif %}
-            {% else %}
-              {% if en_reading %}{{ topic.resources.size }} resources{% else %}{{ topic.resources.size }} 项资料{% endif %}
-            {% endif %}
-          </small>
-        </a>
+        {% assign count = permanent_cards | where: 'topic', topic.id | size %}
+        <a data-topic="{{ topic.id }}" data-title="{{ topic.title[page.lang] | escape }}" href="{{ page.url | relative_url }}?topic={{ topic.id }}">{{ topic.label[page.lang] | escape }} <small>{{ count }}</small></a>
       {% endfor %}
     </nav>
+    <div class="kn-tools">
+      <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" data-filter aria-label="{% if en_reading %}Find a card{% else %}搜索卡片{% endif %}" placeholder="{% if en_reading %}Claim, evidence or DOI{% else %}搜索论点、证据或 DOI{% endif %}">
+      </label>
+      <select data-section aria-label="{% if en_reading %}Manuscript section{% else %}按论文章节筛选{% endif %}">
+        <option value="">{% if en_reading %}All sections{% else %}全部章节{% endif %}</option>
+        {% for section in site.data.writing_sections %}
+          <option value="{{ section[0] }}">{{ section[1][page.lang] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <section id="cards" aria-label="{% if en_reading %}Permanent notes{% else %}永久笔记{% endif %}">
+    <div class="kn-return" hidden>
+      <a href="#cards" data-back>← {% if en_reading %}Back to cards{% else %}返回卡片列表{% endif %}</a>
+      <span data-current></span>
+    </div>
+    <div class="kn-outline" hidden>
+      <h2>{% if en_reading %}Manuscript outline{% else %}论文提纲{% endif %}</h2>
+      <p>{% if en_reading %}Bookmark cards, arrange your argument and add comments. Selections and comments stay in this browser across both languages. Only the outline export includes comments.{% else %}点击书签加入清单，按论证顺序排列卡片并添加批注。清单和批注只保存在当前浏览器，中英文共用。批注仅随提纲导出。{% endif %}</p>
+      <button type="button" data-outline-md>{% if en_reading %}Export outline (.md){% else %}导出提纲 .md{% endif %}</button>
+    </div>
+    <div class="kn-info" hidden>
+      <span data-summary aria-live="polite"></span>
+      <button type="button" data-vault>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        {% if en_reading %}All cards for Obsidian (.zip){% else %}导出全部卡片至 Obsidian (.zip){% endif %}
+      </button>
+    </div>
+    <p class="kn-status" role="status"></p>
+    <div class="kn-grid">
+      {% for card in permanent_cards %}
+        {% include knowledge-card.html %}
+      {% endfor %}
+    </div>
+    <div class="kn-empty" hidden>
+      <p></p>
+      <a href="{{ page.url | relative_url }}#cards">{% if en_reading %}Browse all cards{% else %}查看全部卡片{% endif %} →</a>
+    </div>
+  </section>
+  <div id="articles">
     <nav class="reading-routes" aria-labelledby="knowledge-paths" hidden>
       <h2 id="knowledge-paths">{% if en_reading %}EIT reading paths{% else %}EIT 阅读路径{% endif %}</h2>
       <div>
-        <a data-path="" aria-current="page" href="{{ page.url | relative_url }}?topic=eit">
+        <a data-path="" aria-current="page" href="{{ page.url | relative_url }}?view=articles&amp;topic=eit">
           {% if en_reading %}Newest first{% else %}最新在前{% endif %}
         </a>
         {% for path in site.data.reading_paths %}
@@ -92,5 +132,7 @@
         </div>
       </aside>
     {% endfor %}
+
   </div>
-  <script defer src="{{ '/assets/reading-index.js' | relative_url }}?v=topics-1"></script>
+</div>
+<script type="module" src="{{ '/assets/knowledge-cards.js' | relative_url }}"></script>

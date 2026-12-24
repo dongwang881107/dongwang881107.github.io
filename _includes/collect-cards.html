@@ -1,0 +1,10 @@
+{%- assign permanent_cards = '' | split: '' -%}
+{%- for batch in site.data.cards -%}
+  {%- assign permanent_cards = permanent_cards | concat: batch[1] -%}
+{%- endfor -%}
+{%- assign card_days = permanent_cards | group_by: 'date' | sort: 'name' | reverse -%}
+{%- assign permanent_cards = '' | split: '' -%}
+{%- for card_day in card_days -%}
+  {%- assign daily_cards = card_day.items | sort: 'id' | reverse -%}
+  {%- assign permanent_cards = permanent_cards | concat: daily_cards -%}
+{%- endfor -%}

@@ -1,0 +1,72 @@
+{% assign subject = site.data.knowledge_topics | where: 'id', card.topic | first %}
+{% assign incoming_count = 0 %}
+{% capture incoming_links %}
+  {% for sender in permanent_cards %}
+    {% for relation in sender.links %}
+      {% if relation.to == card.id %}
+        {% assign incoming_count = incoming_count | plus: 1 %}
+        {% assign neighbour = sender %}
+        {% include card-link.html %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+<article class="kn-card" id="note-{{ card.id }}" data-card="{{ card.id }}" data-field="{{ card.topic }}" data-use="{{ card.use }}" aria-labelledby="title-{{ card.id }}">
+  <header class="kn-meta">
+    <span class="kn-subject">{{ subject.label[page.lang] | escape }}</span>
+    <span class="kn-use">{{ site.data.writing_sections[card.use][page.lang] | escape }}</span>
+    {% if card.stage == 'proposal' %}<span class="kn-stage">{% if en_reading %}Proposed{% else %}待验证{% endif %}</span>{% endif %}
+    {% if card.stage == 'simulation' %}<span class="kn-stage">{% if en_reading %}Simulation{% else %}仿真{% endif %}</span>{% endif %}
+    <button type="button" class="kn-save" data-pin aria-pressed="false" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>
+      <span></span>
+    </button>
+  </header>
+  <div class="kn-body">
+    <div class="kn-argument">
+      <h2 id="title-{{ card.id }}"><a href="#note-{{ card.id }}" class="kn-title">{{ card.title[page.lang] | escape }}</a></h2>
+      <p class="kn-claim">{{ card.claim[page.lang] | escape }}</p>
+      <div class="kn-expanded">
+        <h3>{% if card.stage == 'proposal' %}{% if en_reading %}Proposed test{% else %}验证方案{% endif %}{% elsif en_reading %}Evidence{% else %}证据{% endif %}</h3>
+        <p class="kn-evidence">{{ card.evidence[page.lang] | escape }}</p>
+        <h3>{% if en_reading %}Limits{% else %}适用边界{% endif %}</h3>
+        <p class="kn-limit">{{ card.limit[page.lang] | escape }}</p>
+        <div class="kn-implication">
+          <h3>{% if en_reading %}For the manuscript{% else %}写作思路{% endif %}</h3>
+          <p>{{ card.implication[page.lang] | escape }}</p>
+        </div>
+        <h3>{% if en_reading %}Sources{% else %}证据来源{% endif %}</h3>
+        <ul class="kn-sources">
+          <li><a href="{{ card.source | prepend: reading_prefix | relative_url | escape }}">{% if card.source contains '/knowledge/' %}{% if en_reading %}Full research note{% else %}查看专题原文{% endif %}{% else %}{% if en_reading %}Project details{% else %}查看项目资料{% endif %}{% endif %}</a></li>
+          {% for ref in card.refs %}<li><a href="{{ ref.url | escape }}">{{ ref.label | escape }} ↗</a></li>{% endfor %}
+        </ul>
+        <div class="kn-actions" hidden>
+          <button type="button" data-copy-card>{% if en_reading %}Copy link{% else %}复制链接{% endif %}</button>
+          <button type="button" data-md>{% if en_reading %}Download note (.md){% else %}下载单卡 .md{% endif %}</button>
+        </div>
+      </div>
+    </div>
+    <aside class="kn-expanded kn-neighbours" aria-label="{% if en_reading %}Linked notes{% else %}关联卡片{% endif %}">
+      <h3>{% if en_reading %}Outgoing links{% else %}这张卡引用了{% endif %} <span>{{ card.links.size }}</span></h3>
+      <ul data-out>
+        {% for relation in card.links %}
+          {% assign neighbour = permanent_cards | where: 'id', relation.to | first %}
+          {% if neighbour %}{% include card-link.html %}{% endif %}
+        {% endfor %}
+      </ul>
+      <h3>{% if en_reading %}Backlinks{% else %}反向链接{% endif %} <span>{{ incoming_count }}</span></h3>
+      {% if incoming_count > 0 %}
+        <ul data-in>{{ incoming_links }}</ul>
+      {% else %}
+        <p class="muted">{% if en_reading %}No other notes cite this one yet.{% else %}暂时没有其他卡片引用这条笔记。{% endif %}</p>
+      {% endif %}
+      <a class="kn-index-link" href="#cards">{% if en_reading %}Back to cards{% else %}返回卡片列表{% endif %} ↑</a>
+    </aside>
+  </div>
+  <footer class="kn-bottom">
+    <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 15l6-6M10 6l2-2a5.7 5.7 0 0 1 8 8l-2 2M14 18l-2 2a5.7 5.7 0 0 1-8-8l2-2"/></svg>
+      {% if en_reading %}{{ card.links.size }} out · {{ incoming_count }} in{% else %}{{ card.links.size }} 条引用 · {{ incoming_count }} 条反链{% endif %}
+    </span>
+    <time datetime="{{ card.date }}">{{ card.date }}</time>
+  </footer>
+</article>
