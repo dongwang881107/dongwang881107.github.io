@@ -1,4 +1,11 @@
 {% assign prefix = '' %}{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+<nav class="platform-index" aria-label="{% if en %}MRI studies{% else %}磁共振研究目录{% endif %}">
+  <a href="#temporal">{% if en %}Temporal constraints{% else %}时间正则化{% endif %}</a>
+  <a href="#dynamic">{% if en %}Dynamic MRI{% else %}动态 MRI{% endif %}</a>
+  <a href="#sampling">{% if en %}Sampling comparison{% else %}采样线数对照{% endif %}</a>
+  <a href="#fingerprinting">snapMRF</a>
+  <a href="#inventions">{% if en %}Patents{% else %}授权专利{% endif %}</a>
+</nav>
 <section>
   {% if en %}
     <h2>What should a fast scan preserve?</h2>
@@ -8,7 +15,7 @@
     <p>我的博士研究从快速定量 MRI 入手。每一帧少采一些数据，可以借助相邻帧补回信息。但如果把时间曲线平滑得过头，造影剂到达组织时的快速变化也会被抹掉。因此我把图像质量和由图像估计的生理参数放在一起评估。</p>
   {% endif %}
 </section>
-<section>
+<section id="temporal">
   <h2>{% if en %}Temporal regularization in breast DCE-MRI{% else %}乳腺动态增强 MRI 的时间正则化{% endif %}</h2>
   {% if en %}
   <p>We compared five temporal regularizers after retrospectively undersampling breast scans by a factor of 4.5. The nuclear norm gave the highest image signal-to-error ratio. Total variation and second-order total generalized variation gave closer agreement with the reference pharmacokinetic parameters. The choice depends on whether the goal is a faithful image or a quantitative time course.</p>
@@ -17,18 +24,20 @@
   {% endif %}
   {% include projects/paper.html doi='10.1155/2017/7835749' %}
 </section>
-<section>
+<section id="dynamic">
   <h2>{% if en %}Separating background and motion in dynamic MRI{% else %}动态 MRI 中的背景与局部变化{% endif %}</h2>
   {% if en %}
   <p>In our reconstruction model the nuclear norm captures structures shared across frames. Spatiotemporal total generalized variation (TGV) represents local changes. On the cardiac perfusion and breast DCE-MRI datasets in the study, the model improved signal-to-error ratio and structural similarity over four comparison methods under both Cartesian and pseudoradial sampling.</p>
   {% else %}
   <p>我们把动态图像分成两个部分。用核范数提取多帧共享的低秩背景，再用时空广义全变分（TGV）刻画局部的动态变化。在论文所用的心肌灌注和乳腺动态增强数据上，无论采用笛卡尔还是伪径向采样，这个模型的信误比与结构相似度都高于文中对比的四种方法。</p>
   {% endif %}
+  {% include projects/figure.html key="dynamic" %}
+  {% include projects/mri-sampling.html %}
   {% include projects/paper.html doi='10.1002/mrm.28064' %}
   {% assign talk = site.data.cv.talks | where_exp: 'item', "item.title.en contains 'Dynamic MR'" | first %}
   <a class="project-more" href="{{ talk.slides | relative_url }}">{% if en %}Talk slides in Chinese{% else %}查看动态 MR 重建报告{% endif %} · PDF ↓</a>
 </section>
-<section>
+<section id="fingerprinting">
   <h2>{% if en %}GPU acceleration for magnetic resonance fingerprinting{% else %}磁共振指纹成像与 GPU 加速{% endif %}</h2>
   {% if en %}
   <p>In snapMRF, we simulate how different combinations of tissue parameters affect the measured signal over time. These signal histories form a dictionary. The GPU generates entries in parallel and matches each voxel to a dictionary entry to estimate T1 and T2.</p>
@@ -37,9 +46,19 @@
   <p>在 snapMRF 中，我们模拟不同组织参数对应的信号随时间变化的轨迹，形成指纹字典，再把每个体素的实测信号与字典匹配，估计 T1 和 T2。生成字典和信号匹配都可以在 GPU 上并行完成。</p>
   <p>在论文报告的开源软件对比中，生成字典的速度提高约 10–1,000 倍，匹配速度提高约 10–100 倍。使用相同的序列和字典配置时，校准体模上的 T1、T2 相对误差接近。具体加速幅度取决于硬件和任务规模。</p>
   {% endif %}
+  {% include projects/figure.html key="snap" %}
+  <table class="project-comparison">
+    <caption>{% if en %}Brain data, fixed TR · Runtime in seconds · Table 3{% else %}脑部数据、固定 TR · 计算耗时（秒） · 论文表 3{% endif %}</caption>
+    <thead><tr><th scope="col">{% if en %}Operation{% else %}计算步骤{% endif %}</th><th scope="col">EPG-X</th><th scope="col">snapMRF</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{% if en %}Dictionary generation{% else %}生成字典{% endif %}</th><td>18,629.8</td><td>11.3</td></tr>
+      <tr><th scope="row">{% if en %}Matching{% else %}指纹匹配{% endif %}</th><td>143.6</td><td>6.1</td></tr>
+    </tbody>
+  </table>
+  <p class="study-note">{% if en %}The study used a dual Xeon E5-2630 workstation with an NVIDIA TITAN V GPU. The timing excludes acquisition. Reusing a dictionary for the same settings saves the generation step.{% else %}实验使用配备两颗 Xeon E5-2630 处理器与一张 NVIDIA TITAN V 显卡的工作站。表中的计算耗时不含扫描时间。序列与字典设置相同时，后续匹配可复用已生成的字典。{% endif %}</p>
   {% include projects/paper.html doi='10.1016/j.mri.2019.11.015' %}
 </section>
-<section>
+<section id="inventions">
   <h2>{% if en %}From dynamic textures to joint coil estimation{% else %}从动态纹理到多线圈联合重建{% endif %}</h2>
   <p>{% if en %}Two patents I co-invented address distinct aspects of the reconstruction. One models texture at multiple orientations against a low-rank background. The other estimates coil sensitivity maps together with the MR image from compressed measurements.{% else %}我参与的两项授权专利分别处理图像结构和采集模型。前者在低秩背景上刻画不同方向的纹理，后者把线圈敏感度也作为未知量，与磁共振图像一起从欠采样数据中估计。{% endif %}</p>
   <ul class="project-reading">

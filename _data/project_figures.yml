@@ -1,0 +1,110 @@
+# Original figures from the papers and group report. Overview windows use
+# pixel coordinates "x y width height". Details link to the complete figures.
+snap:
+  image: /assets/images/projects/snapmrf-fig3.png
+  width: 1292
+  height: 1372
+  doi: 10.1016/j.mri.2019.11.015
+  credit: Wang et al. · Magnetic Resonance Imaging (2020)
+  number: 3
+  alt:
+    zh-CN: 脑部 T1、T2 和质子密度参数图，四行分别为固定 TR 的 EPG-X、固定 TR 的 snapMRF、可变 TR 的 snapMRF 和加入 B1+ 校正的可变 TR 结果。
+    en: Brain T1, T2 and proton density maps for fixed-TR EPG-X, fixed-TR snapMRF, variable-TR snapMRF and variable-TR snapMRF with B1+ correction.
+  caption:
+    zh-CN: 从左至右为 T1、T2 和质子密度。前两行采用相同的固定重复时间（TR）序列，可直接比较 EPG-X 和 snapMRF。后两行改变了序列或加入了 B1⁺ 校正，图像变化也包含采集与建模的影响。
+    en: Compare EPG-X with snapMRF across the first two rows, which use the same fixed repetition time (TR) sequence. Rows three and four change the sequence or add B1⁺ correction. Columns show T1, T2 and proton density.
+  views: ["0 0 1292 687"]
+  label: {zh-CN: 磁共振指纹, en: Fingerprinting}
+  title:
+    zh-CN: 生成脑部成像的指纹字典要多久？
+    en: How fast can we compute quantitative brain maps?
+  text:
+    zh-CN: 我们用 GPU 并行模拟组织信号，再逐体素匹配。在同一固定 TR 脑部实验中，EPG-X 和 snapMRF 的参数图看起来很接近，字典生成耗时分别为 18,629.8 秒和 11.3 秒。
+    en: We simulated tissue signals in parallel on the GPU. In one fixed-TR brain experiment, EPG-X and snapMRF produced similar-looking maps. Dictionary generation took 18,629.8 and 11.3 seconds, respectively.
+  note:
+    zh-CN: 图 3 前两行 · 上为 EPG-X，下为 snapMRF
+    en: Fig. 3, first two rows · EPG-X above, snapMRF below
+  target: /research/mri/#fingerprinting
+  action: {zh-CN: 查看参数图与耗时对照, en: Compare the maps and timings}
+pet:
+  image: /assets/images/projects/wang-2024-fig5.png
+  width: 1260
+  height: 1260
+  doi: 10.1088/1361-6560/ad14c5
+  credit: Wang et al. · Physics in Medicine & Biology (2024)
+  number: 5
+  alt:
+    zh-CN: 同一切片的 10 秒 PET、CT、60 秒 PET、多种增强方法和逐项去除模块的结果，各 PET 子图右上角放大病灶。
+    en: The same slice in 10-second PET, CT, 60-second PET and several enhancement and ablation experiments, with lesion insets.
+  caption:
+    zh-CN: 先比较首行的 10 秒和 60 秒 PET，再看末行第二列去掉 CT 的结果与右下角的完整模型。各图右上角放大了同一处病灶。蓝字只反映这一张切片，下表列出测试集均值。
+    en: Compare 10 s and 60 s PET in the top row. In the bottom row, compare the second column without CT against the full model on the right. Insets show the same lesion. Blue numbers refer to this slice, while the table reports test-set means.
+  views: ["0 0 281 318", "977 939 281 318", "651 0 281 318"]
+  label: {zh-CN: PET/CT, en: PET/CT}
+  title:
+    zh-CN: 只取 10 秒的 PET 数据，病灶还清楚吗？
+    en: What does ten seconds of PET data reveal?
+  text:
+    zh-CN: 我们用 CT 提供解剖结构信息，帮助 M³S-Net 增强低计数 PET 图像。在测试集上，加入 CT 后峰值信噪比提高，结构相似度却略降。病灶局部的摄取曲线提供了另一种比较方式。
+    en: M³S-Net uses CT anatomy to enhance low-count PET. Adding CT improved average peak signal-to-noise ratio but slightly reduced structural similarity. The insets show why we also examined local uptake near lesions.
+  note:
+    zh-CN: 图 5 选图 · 10 秒输入、M³S-Net 结果与 60 秒参考
+    en: Fig. 5 excerpts · 10 s input, M³S-Net and 60 s reference
+  target: /research/nuclear-imaging/#results
+  action: {zh-CN: 查看原图与消融实验, en: Inspect the CT ablation}
+fluorescence:
+  image: /assets/images/projects/hou-2024-fig7.png
+  width: 1436
+  height: 932
+  doi: 10.1177/15533506241246576
+  credit: Hou et al. · Surgical Innovation (2024)
+  number: 7
+  alt:
+    zh-CN: 两帧术中肝脏荧光图像的分割对照。绿色为人工标注，黄色为各网络预测轮廓。
+    en: Two liver fluorescence frames with annotated contours in green and model predictions in yellow.
+  caption:
+    zh-CN: 绿色为人工标注，黄色为模型预测。对照上半部分的 TUNet++ 和 UNet++ 两列，观察同一组织边缘哪里漏画、哪里多画。T 表示使用了迁移学习。
+    en: Green outlines are manual annotations and yellow outlines are predictions. Compare TUNet++ and UNet++ in the top half, looking for missed regions and extra contours. T denotes transfer learning.
+  views: ["0 0 863 463"]
+  label: {zh-CN: 荧光分割, en: Fluorescence}
+  title:
+    zh-CN: 轮廓重合度提高，误分就更少吗？
+    en: Can higher overlap hide a segmentation error?
+  text:
+    zh-CN: 在 24 帧肝脏手术图像上，迁移学习让 UNet++ 的 Dice 从 83.68% 提高到 85.49%。把误差拆开后能看到，模型漏掉的区域变少了，同时也把更多周围组织圈了进来。
+    en: On 24 liver surgery frames, transfer learning raised UNet++ Dice from 83.68% to 85.49%. The network missed less of the target but included more surrounding tissue.
+  note:
+    zh-CN: 图 7 局部 · 绿色为人工标注，黄色为模型预测
+    en: Fig. 7 detail · Green annotations and yellow predictions
+  target: /research/fluorescence/#results
+  action: {zh-CN: 比较三组分割结果, en: Compare three datasets}
+eit:
+  image: /assets/images/group/eit-synthetic-reconstruction.png
+  width: 1164
+  height: 734
+  views: ["909 7 235 241", "909 250 235 241", "909 490 235 241"]
+  label: {zh-CN: 电阻抗成像, en: EIT}
+  title:
+    zh-CN: 同一组电压能还原出三角形吗？
+    en: Can the same voltages recover a triangle?
+  text:
+    zh-CN: 在课题组的合成算例中，一个圆和一个三角形分别具有较低和较高的电导率。两种正则化都能显示目标的大致位置，三角形的尖角和靠近槽壁的边界却很难恢复。这里的色标随子图变化，适合先比较形状。
+    en: Our simulated tank contains a less conductive disk and a more conductive triangle. Both penalties locate the targets but soften the corners. The colour scales differ between panels, so compare shapes first.
+  note:
+    zh-CN: 技术报告第 19 页 · 合成真值、类 L¹ 与类 TV 重建
+    en: Technical report, p. 19 · Truth, L¹-type and TV-type reconstructions
+  target: /group/research/eit-technical-progress/#reconstruction
+  action: {zh-CN: 查看四组合成算例, en: See all four synthetic cases}
+dynamic:
+  image: /assets/images/projects/wang-2020-fig5.png
+  width: 1392
+  height: 1044
+  doi: 10.1002/mrm.28064
+  credit: Wang et al. · Magnetic Resonance in Medicine (2020)
+  number: 5
+  alt:
+    zh-CN: Breast1 第 105 帧的参考图、零填充、四种对比算法与本文方法，附红框局部放大和误差图。
+    en: Breast1 frame 105 with reference, zero filling, four comparison methods and the proposed model, including zoomed regions and difference images.
+  caption:
+    zh-CN: Breast1 第 105 帧。第一行比较重建图像，第二行放大红框区域。第三、四行将相对参考图的差值放大 10 倍显示。可沿蓝色箭头比较不同方法留在边缘的误差。
+    en: Breast1, frame 105. The second row enlarges the red box in the first. Rows three and four show differences from the reference amplified tenfold. Follow the blue arrows to compare residual structure near the boundary.

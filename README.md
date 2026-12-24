@@ -69,6 +69,8 @@ node --test tools/test_eit_solver.mjs tools/test_conference_calendar.cjs
 
 中医药色卡实验使用 `_data/tcm_calibration.csv` 中的 18 行合成实验汇总值。线性和非线性响应各配 6、8、12 个色块，比较随机、D 和 I 三种选块方式。各组统计 100 轮结果。更新时同步核对 `_includes/projects/tcm.html` 的数值解读，实测结果与合成结果分开记录。
 
+论文插图的原文 DOI、图号、双语说明与总览选图范围在 `_data/project_figures.yml` 中维护。总览的 `views` 按原图像素指定左上角横坐标、纵坐标、宽、高。点击选图可打开整图。磁共振采样对照来自 [Wang 等人论文](https://doi.org/10.1002/mrm.28064) 表 3 的 Breast1 实验，`_data/mri_sampling.csv` 按每帧采样线数和方法保存 SER、SSIM。切换数值时保留论文图 5 的原始图像。
+
 ## 更新课题组页面
 
 `_data/group.yml` 集中维护双语简介、人员、方向和代表成果。`_data/group_progress.yml` 维护科研进展入口和产业化时间线，新专题可放在 `group/research/` 和 `en/group/research/`。产业化活动按日期倒序排列，单张图片填 `image`，多张图片按展示顺序填入 `images` 列表，视频填 `video`，并填写相应的双语说明。同一条目可同时提供照片和可展开的视频。人员条目注明课题组角色或合作经历。需要加入组照时，在该文件添加 `photo`，字段为 `path`、`width`、`height`、双语 `alt` 和可选双语 `caption`。

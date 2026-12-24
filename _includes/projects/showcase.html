@@ -1,0 +1,33 @@
+{% assign cases = 'snap,pet,fluorescence,eit' | split: ',' %}
+<section class="study-gallery" aria-label="{% if english %}Selected experiments{% else %}代表性实验{% endif %}">
+  <div class="study-choices" hidden role="group" aria-label="{% if english %}Choose an experiment{% else %}选择实验{% endif %}">
+    {% for key in cases %}
+      <button type="button" aria-controls="study-{{ key }}" aria-pressed="{{ forloop.first }}">{{ site.data.project_figures[key].label[lang] }}</button>
+    {% endfor %}
+  </div>
+  {% for key in cases %}
+    {% assign study = site.data.project_figures[key] %}
+    <article id="study-{{ key }}" class="study-panel">
+      <div class="study-copy">
+        <h2>{{ study.title[lang] | escape }}</h2>
+        <p>{{ study.text[lang] | escape }}</p>
+        <a href="{{ study.target | prepend: prefix | relative_url }}">{{ study.action[lang] | escape }} →</a>
+      </div>
+      <figure>
+        <a class="study-images" href="{{ study.image | relative_url }}" aria-label="{% if english %}Open full figure{% else %}查看完整原图{% endif %} · {{ study.label[lang] }}">
+          {% assign first_image = forloop.first %}
+          {% for view in study.views %}
+            {% assign rect = view | split: ' ' %}
+            <span style="aspect-ratio:{{ rect[2] }}/{{ rect[3] }}">
+              <img src="{{ study.image | relative_url }}" width="{{ study.width }}" height="{{ study.height }}" alt=""
+                {% unless first_image %}loading="lazy"{% endunless %}
+                style="width:{{ study.width | times: 100.0 | divided_by: rect[2] | round: 4 }}%;left:{{ rect[0] | times: -100.0 | divided_by: rect[2] | round: 4 }}%;top:{{ rect[1] | times: -100.0 | divided_by: rect[3] | round: 4 }}%">
+            </span>
+          {% endfor %}
+        </a>
+        <figcaption>{% if study.doi %}<a href="https://doi.org/{{ study.doi }}">{{ study.credit | split: ' · ' | first }}</a> · {% endif %}{{ study.note[lang] | escape }}</figcaption>
+      </figure>
+    </article>
+  {% endfor %}
+</section>
+<script src="{{ '/assets/project-gallery.js' | relative_url }}"></script>

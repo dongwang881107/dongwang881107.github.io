@@ -175,15 +175,17 @@ publications:
       citation: >-
         Tumor Segmentation in Intraoperative Fluorescence Images Based on Transfer Learning and Convolutional Neural Networks. <cite>Surgical Innovation</cite>, 2024, 31(3), 291–306.
       paper: https://doi.org/10.1177/15533506241246576
+      code: https://github.com/ZouLiwen-1999/TSIFI
     - authors:
         - { name: "Dong Wang", highlight: true }
         - { name: "Chong Jiang" }
+        - { name: "Jian He" }
         - { name: "Yue Teng" }
         - { name: "Hourong Qin" }
         - { name: "Jijun Liu" }
         - { name: "Xiaoping Yang", corresponding: true }
       citation: >-
-        M<sup>3</sup>S-Net: Multi-Modality Multi-Branch Multi-Self-Attention Network with Structure-Promoting Loss for Low-Dose PET/CT Reconstruction. <cite>Physics in Medicine &amp; Biology</cite>, 2024, 69, 025001.
+        M<sup>3</sup>S-Net: multi-modality multi-branch multi-self-attention network with structure-promoting loss for low-dose PET/CT enhancement. <cite>Physics in Medicine &amp; Biology</cite>, 2024, 69, 025001.
       paper: https://doi.org/10.1088/1361-6560/ad14c5
       code: https://github.com/dongwang881107/DeepPETCT
     - authors:

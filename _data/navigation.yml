@@ -35,6 +35,11 @@
   label: 科研进展
   label_en: Research
   url: /group/research/
+- id: lab
+  menu: team
+  label: EIT 在线实验室
+  label_en: EIT Lab
+  url: /group/research/eit-lab/
 - id: industry
   menu: team
   label: 产业化进展
@@ -45,10 +50,6 @@
   label: 课题组动态
   label_en: Group updates
   url: /group/updates/
-- id: lab
-  label: EIT 在线实验室
-  label_en: EIT Lab
-  url: /group/research/eit-lab/
 - id: resources
   label: 学术资源
   label_en: Resources

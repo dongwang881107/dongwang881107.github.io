@@ -1,0 +1,31 @@
+{% assign scans = site.data.mri_sampling | group_by: "spokes" %}
+<div class="sampling-study" id="sampling">
+  <h3>{% if en %}How much does the sampling pattern matter?{% else %}每帧多采几条线，重建能改善多少？{% endif %}</h3>
+  <p>{% if en %}Choose the number of pseudoradial spokes per frame. This displays the published measurements for Breast1, a single dynamic breast scan. Both the signal-to-error ratio (SER) and structural similarity (SSIM) increase with closer agreement to the reference. The figure above stays fixed.{% else %}选择每帧的伪径向采样线数，比较同一组乳腺动态增强数据 Breast1 上的结果。信误比（SER）与结构相似度（SSIM）越高，代表相应指标下越接近参考图。切换时读取论文表 3 中的数值，上方论文原图保持不变。{% endif %}</p>
+  <fieldset hidden>
+    <legend>{% if en %}Spokes per frame{% else %}每帧采样线数{% endif %}</legend>
+    {% for scan in scans %}
+      <label><input type="radio" name="spokes" value="{{ scan.name }}"{% if scan.name == '32' %} checked{% endif %}><span>{{ scan.name }}</span></label>
+    {% endfor %}
+  </fieldset>
+  <div aria-live="polite">
+    {% for scan in scans %}
+      <table class="project-comparison" data-spokes="{{ scan.name }}">
+        <caption>Breast1 · {{ scan.name }} {% if en %}spokes per frame · Table 3{% else %}条采样线 · 论文表 3{% endif %}</caption>
+        <thead><tr><th scope="col">{% if en %}Method{% else %}重建方法{% endif %}</th><th scope="col">SER (dB)</th><th scope="col">SSIM</th></tr></thead>
+        <tbody>
+          {% for row in scan.items %}
+            <tr>
+              <th scope="row">{% if row.method == 'Proposed' %}{% if en %}TGV + low rank{% else %}TGV + 低秩{% endif %}{% else %}{{ row.method }}{% endif %}</th>
+              <td><i aria-hidden="true" style="--score:{{ row.ser | times: 4 }}%"></i>{{ row.ser }}</td>
+              <td><i aria-hidden="true" style="--score:{{ row.ssim | times: 100 }}%"></i>{{ row.ssim }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endfor %}
+  </div>
+  <p class="study-note">{% if en %}Bar scales are 0–25 dB for SER and 0–1 for SSIM. Compare within columns.{% else %}SER 横条按 0–25 dB 显示，SSIM 按 0–1 显示，请在同一列内比较。{% endif %}</p>
+  <p class="project-finding">{% if en %}At 12 spokes, our model and kt-SLR scored 16.49 and 15.16 dB. At 52 spokes, kt-RPCA was the closest competitor at 21.13 dB versus 22.96 dB. The ranking of the alternatives depends on the sampling budget.{% else %}每帧采 12 条线时，我们的方法和 kt-SLR 的信误比分别为 16.49 和 15.16 dB。采到 52 条线时，最接近我们方法的是 kt-RPCA，分别为 22.96 和 21.13 dB。即使在同一组数据上，采样条件也会改变对照方法的排序。{% endif %}</p>
+</div>
+<script defer src="{{ '/assets/mri-sampling.js' | relative_url }}"></script>

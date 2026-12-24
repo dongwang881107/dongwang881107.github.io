@@ -1,19 +1,95 @@
-{% assign prefix = '' %}{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
-<section>
-  <h2>{% if en %}Prior work{% else %}前期研究{% endif %}</h2>
-  {% if page.project_key == 'fluorescence' %}
-    <p>{% if en %}In a 2024 paper in <cite>Surgical Innovation</cite>, we explored how to adapt a convolutional network to intraoperative fluorescence images through transfer learning. The task is to outline the tumour region in the image. I was the corresponding author.{% else %}在 2024 年发表于 <cite>Surgical Innovation</cite> 的工作中，我们研究了如何通过迁移学习让卷积神经网络适应术中荧光图像，逐像素标出肿瘤区域。我担任该论文的通讯作者。{% endif %}</p>
-    {% include projects/paper.html doi='10.1177/15533506241246576' %}
+{% assign en = false %}{% assign prefix = '' %}{% if page.lang == 'en' %}{% assign en = true %}{% assign prefix = '/en' %}{% endif %}
+{% if page.project_key == 'fluorescence' %}
+<section id="method">
+  {% if en %}
+    <h2>Can natural images help delineate a tumour?</h2>
+    <p>For our 2024 study, we selected 61 images from a public breast fluorescence dataset (ABFM) and extracted 106 frames from five pancreatic surgery videos (DTHP). With so few labelled images, how much could a network learn from features it had already seen in everyday photographs?</p>
+    <p>We froze the encoders of four networks pretrained on ImageNet and trained their decoders separately on the two fluorescence datasets. We compared them with networks trained from scratch and a level-set method, then tested the trained models on 24 frames from liver surgery (DTHL). I was the corresponding author.</p>
   {% else %}
-    {% assign grant = site.data.cv.projects | where_exp: 'item', "item.details.en contains '12201109'" | first %}
-    <p>{% if en %}Our M³S-Net study combined PET and CT features in separate network branches. A structure-promoting loss guided reconstruction of low-dose PET data. The associated code is available in DeepPETCT.{% else %}在 M³S-Net 研究中，我们用不同的网络分支提取 PET 与 CT 的信息，并在训练时引入结构约束，研究如何重建低剂量 PET 图像。相关代码已在 DeepPETCT 公开。{% endif %}</p>
-    {% include projects/paper.html doi='10.1088/1361-6560/ad14c5' %}
-    <h3>{% if en %}Completed research grant{% else %}已结题项目{% endif %}</h3>
-    <p><a href="{{ '/publications/' | prepend: prefix | relative_url }}#projects">{{ grant.title[page.lang] | escape }}</a></p>
-    <p class="muted">{{ grant.details[page.lang] | escape }}</p>
+    <h2>用自然图像学到的特征，能帮助勾画肿瘤吗？</h2>
+    <p>在 2024 年的研究中，我们从公开数据集中选取 61 张乳腺荧光图像（ABFM），又从 5 段胰腺手术视频中选取 106 帧图像（DTHP）。人工勾画的样本有限，能否借用网络从日常照片中学到的特征，减少对标注数据的依赖？</p>
+    <p>我们固定四种网络在 ImageNet 上预训练的编码器，分别用两组荧光图像训练负责勾画区域的解码器。对照组包括从头训练的网络和传统水平集方法。随后，我们用 24 帧肝脏手术图像（DTHL）测试训练好的模型。我担任这篇论文的通讯作者。</p>
   {% endif %}
 </section>
-<section>
-  <h2>{% if en %}Project updates{% else %}近期进展{% endif %}</h2>
-  <p class="muted">{% if en %}New experiments and results will be added here.{% else %}最新的实验方案与研究进展待补充。{% endif %}</p>
+<section id="results">
+  <h2>{% if en %}Where did transfer learning help?{% else %}迁移学习改善了哪些结果？{% endif %}</h2>
+  <p>{% if en %}Keeping the UNet++ architecture fixed lets us compare the training strategies. Dice measures how much the predicted region overlaps the annotation. Higher is better.{% else %}固定网络结构为 UNet++，只比较训练方式。下表用 Dice 系数衡量预测区域与人工标注的重合程度，数值越高，重合越多。{% endif %}</p>
+  <table class="project-comparison">
+    <caption>{% if en %}UNet++ Dice scores · Tables 2, 3 and 5 of the paper{% else %}UNet++ 的 Dice 系数 · 论文表 2、3、5{% endif %}</caption>
+    <thead><tr>
+      <th scope="col">{% if en %}Dataset{% else %}数据集{% endif %}</th>
+      <th scope="col">{% if en %}From scratch{% else %}从头训练{% endif %}</th>
+      <th scope="col">{% if en %}Transfer learning{% else %}迁移学习{% endif %}</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row">ABFM</th><td>80.71%</td><td>82.17%</td></tr>
+      <tr><th scope="row">DTHP</th><td>94.90%</td><td>95.61%</td></tr>
+      <tr><th scope="row">DTHL</th><td>83.68%</td><td>85.49%</td></tr>
+    </tbody>
+  </table>
+  {% if en %}
+    <p class="project-finding"><strong>On the liver frames, Dice rose by 1.81 percentage points.</strong> The model missed less of the annotated region but included more surrounding tissue. The paper’s undersegmentation measure fell from 11.29% to 2.02%, while its oversegmentation measure rose from 5.03% to 12.49%.</p>
+    <p>Both error measures divide the area in error by the sum of the predicted and annotated areas. They describe contours on individual frames. They tell us little about whether the contour stays stable as the camera moves.</p>
+  {% else %}
+    <p class="project-finding"><strong>肝脏图像上的 Dice 提高了 1.81 个百分点。</strong>拆开看，模型少漏画了一些目标区域，也多圈进了一些周围组织。论文中的漏分割率从 11.29% 降至 2.02%，过分割率从 5.03% 升至 12.49%。</p>
+    <p>两个比率都用预测区域面积与标注区域面积之和作分母。它们反映单帧轮廓的偏差，无法直接回答镜头移动时轮廓能否保持稳定。</p>
+  {% endif %}
+  {% include projects/figure.html key="fluorescence" %}
+  {% include projects/paper.html doi='10.1177/15533506241246576' %}
 </section>
+<section id="questions">
+  <h2>{% if en %}Would the contour hold steady in a video?{% else %}连续画面中的轮廓会抖动吗？{% endif %}</h2>
+  <p>{% if en %}One way to test this is to hold out complete surgical videos, align adjacent frames to account for motion, then measure contour displacement alongside undersegmentation and oversegmentation. This could distinguish a steadier contour from one that simply smooths away a small target.{% else %}一个可检验的方案是按整段手术视频划分训练集和测试集，先校正相邻帧间的运动，再同时测量轮廓位移、漏分割率和过分割率。这样可以检查轮廓看起来更稳时，小目标是否也被平滑掉了。{% endif %}</p>
+</section>
+{% else %}
+<section id="method">
+  {% if en %}
+    <h2>How much can CT add to a 10-second PET image?</h2>
+    <p>We used the first 10 seconds of each 60-second PET acquisition per bed position to reconstruct a low-count image. The full 60 seconds provided the reference. This comparison changes the counting time within one scan. The injected activity stays the same.</p>
+    <p>In our 2024 paper, which I led as first author, M³S-Net processes PET and CT images in separate branches. Self-attention links distant features before fusion. A loss term uses CT edge directions to guide the enhanced PET image.</p>
+  {% else %}
+    <h2>每床位只取 10 秒数据，CT 能给 PET 补充什么？</h2>
+    <p>我们截取每床位 60 秒 PET 采集记录中的前 10 秒，重建低计数图像，再用完整 60 秒重建参考图像。这组对照改变了用于重建的计数时间，两幅图像对应同一次注射。</p>
+    <p>在我以第一作者发表的 2024 年论文中，M³S-Net 用两个分支分别提取 PET 和 CT 特征，通过自注意力联系相距较远的区域，再融合两个分支的信息。训练时，我们还把 CT 中的边缘方向写入损失函数，引导 PET 图像增强。</p>
+  {% endif %}
+</section>
+<section id="results">
+  <h2>{% if en %}What changes when we remove CT?{% else %}去掉 CT 后，结果有什么变化？{% endif %}</h2>
+  <p>{% if en %}Of the 68 cases in the main dataset, we used 58 for training, five for validation and five for testing. We retrained the model without CT and compared both versions with the original 10-second PET image. Higher peak signal-to-noise ratio (PSNR) and structural similarity (SSIM) indicate closer agreement with the 60-second reference on their respective measures.{% else %}在主数据集的 68 例中，我们用 58 例训练、5 例验证、5 例测试。去掉 CT 后重新训练模型，再将两个版本与原始 10 秒 PET 图像作比较。峰值信噪比（PSNR）和结构相似度（SSIM）越高，表示在相应指标上越接近 60 秒参考图像。{% endif %}</p>
+  {% include projects/figure.html key="pet" %}
+  <table class="project-comparison">
+    <caption>{% if en %}Mean scores on the 2D test set · Table 3 of the paper{% else %}二维测试集上的平均结果 · 论文表 3{% endif %}</caption>
+    <thead><tr>
+      <th scope="col">{% if en %}Method{% else %}方法{% endif %}</th>
+      <th scope="col">PSNR (dB)</th>
+      <th scope="col">SSIM</th>
+    </tr></thead>
+    <tbody>
+      <tr><th scope="row">{% if en %}10 s PET{% else %}10 秒 PET{% endif %}</th><td>30.9934</td><td>0.9202</td></tr>
+      <tr><th scope="row">{% if en %}M³S-Net without CT{% else %}M³S-Net 去掉 CT{% endif %}</th><td>33.3044</td><td>0.9469</td></tr>
+      <tr><th scope="row">{% if en %}Full M³S-Net{% else %}完整 M³S-Net{% endif %}</th><td>33.7884</td><td>0.9441</td></tr>
+    </tbody>
+  </table>
+  {% if en %}
+    <p class="project-finding"><strong>Adding CT raised PSNR by 0.4840 dB but lowered SSIM by 0.0028.</strong> The two scores rank the models differently. To understand what happened near a lesion, we also compared uptake profiles and measured contrast-to-noise ratios in three manually selected tumour regions.</p>
+    <p>The full model came closest to the reference contrast-to-noise ratios in those examples. Three selected regions are too few to establish how often a reader would detect a small lesion.</p>
+  {% else %}
+    <p class="project-finding"><strong>加入 CT 后，PSNR 提高了 0.4840 dB，SSIM 却降低了 0.0028。</strong>两项指标给出的排序不同。为了看清病灶附近发生了什么，我们又比较了穿过病灶的摄取曲线，并在三个手工选取的肿瘤区域测量对比噪声比。</p>
+    <p>在这三个实例中，完整模型的对比噪声比最接近参考值。仅凭这几个选定区域，还无法判断阅片者检出小病灶的概率是否提高。</p>
+  {% endif %}
+  {% include projects/paper.html doi='10.1088/1361-6560/ad14c5' %}
+</section>
+<section id="questions">
+  <h2>{% if en %}What if the CT boundary shifts?{% else %}如果 CT 边界发生偏移呢？{% endif %}</h2>
+  <p>{% if en %}To test whether the model follows a misplaced anatomical edge, we could keep PET fixed and shift only CT by a known distance. Comparing the resulting changes in peak uptake and lesion position against the model trained without CT would show how sensitive the output is to misregistration.{% else %}可以固定 PET 图像，只将 CT 平移已知距离，逐次记录病灶峰值和位置的变化。再与去掉 CT 的模型对照，就能检验增强结果在多大程度上跟随了错位的解剖边界。{% endif %}</p>
+</section>
+<section id="support">
+  {% assign grant = site.data.cv.projects | where_exp: 'item', "item.details.en contains '12201109'" | first %}
+  {% assign patent = site.data.cv.patents | where_exp: 'item', "item.status.en contains 'ZL202211366435.9'" | first %}
+  <h2>{% if en %}Research grant and patent{% else %}相关项目与专利{% endif %}</h2>
+  <ul class="project-reading">
+    <li><a href="{{ '/publications/' | prepend: prefix | relative_url }}#projects">{{ grant.title[page.lang] | escape }}</a><br><small>{{ grant.details[page.lang] | escape }}</small></li>
+    <li><a href="{{ '/publications/' | prepend: prefix | relative_url }}#patents">{{ patent.title[page.lang] | escape }}</a><br><small>{{ patent.status[page.lang] | escape }}</small></li>
+  </ul>
+</section>
+{% endif %}

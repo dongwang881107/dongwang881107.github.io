@@ -6,7 +6,7 @@ publications:
     journal: Applied Mathematical Modelling
     year: 2025
     doi: https://doi.org/10.1016/j.apm.2024.115784
-  - title: M³S-Net for Low-Dose PET/CT Reconstruction
+  - title: 'M³S-Net: multi-modality multi-branch multi-self-attention network with structure-promoting loss for low-dose PET/CT enhancement'
     journal: Physics in Medicine & Biology
     year: 2024
     doi: https://doi.org/10.1088/1361-6560/ad14c5

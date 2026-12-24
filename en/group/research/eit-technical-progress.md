@@ -20,6 +20,7 @@ alternate_url: /group/research/eit-technical-progress/
 The complete electrode model (CEM) represents the net current on each finite electrode and accounts for electrode contact impedance. The finite-element forward solver predicts electrode voltages from the conductivity, contact impedances, and current pattern. The report derives adjoint sensitivities to compute the gradient of the voltage misfit with respect to the conductivity. The implementation also tracks electrode endpoints and insulating boundary segments and imposes a zero-mean gauge on electrode potentials. [Technical report, Section 1, PDF pp. 1–8]
 
 ## Two-point acceleration and multiple current patterns
+{: #reconstruction }
 
 The inverse method combines a two-point gradient Landweber iteration with Kaczmarz updates over multiple current patterns. The report compares L¹-type and total-variation penalties and shows reconstructions from simulated data and measured voltages from the open KIT4 tank dataset. The figures illustrate how penalties change reconstruction shape. Matched comparisons would be needed to quantify runtime, error, and robustness, and an independent physical reference is needed to assess absolute conductivity. [Technical report, Sections 2 and 5, PDF pp. 9–10 and 17–22] · [Public KIT4 data](https://zenodo.org/records/1203914)
 
@@ -27,6 +28,10 @@ The inverse method combines a two-point gradient Landweber iteration with Kaczma
   <a href="{{ '/assets/images/group/eit-synthetic-reconstruction.png' | relative_url }}"><img src="{{ '/assets/images/group/eit-synthetic-reconstruction.png' | relative_url }}" width="1164" height="734" alt="Four synthetic test cases showing the reference conductivity and the L1-type and TV-type reconstructions." loading="lazy" decoding="async"></a>
   <figcaption>Top to bottom are the synthetic reference, L¹-type reconstruction, and TV-type reconstruction. Compare target shape and artifacts near the boundary. The reported penalty parameters are 10 and 0.1 respectively. Cropped from the technical report, PDF p. 19.</figcaption>
 </figure>
+
+**Reading the comparison.** In column four both reconstructions locate the less conductive disk and the more conductive triangle, but round off the triangle’s corners. Colour scales differ, so shade alone cannot tell us which estimate is closer to the true conductivity.
+
+**Change one condition.** [Compare inversion algorithms on the same simulated voltages]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=algorithms#experiment-settings) or [change only the contact impedance at E4]({{ '/en/group/research/eit-lab/' | relative_url }}?experiment=drift#experiment-settings) and look for boundary changes with a stationary target. The online lab uses a separate circular tank model and different algorithms.
 
 ## Irregular boundaries, electrode placement, and forward validation
 

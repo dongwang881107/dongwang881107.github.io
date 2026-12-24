@@ -1,0 +1,11 @@
+{% assign fig = site.data.project_figures[include.key] %}
+<figure class="paper-figure" id="figure-{{ include.key }}">
+  <a href="{{ fig.image | relative_url }}">
+    <img src="{{ fig.image | relative_url }}" width="{{ fig.width }}" height="{{ fig.height }}" loading="lazy" decoding="async" alt="{{ fig.alt[page.lang] | escape }}">
+    <span>{% if page.lang == 'en' %}Full size{% else %}查看原图{% endif %} ↗</span>
+  </a>
+  <figcaption>
+    <a href="https://doi.org/{{ fig.doi }}">{{ fig.credit | escape }} · {% if page.lang == 'en' %}Fig. {% else %}图 {% endif %}{{ fig.number }}</a>
+    {{ fig.caption[page.lang] | escape }}
+  </figcaption>
+</figure>

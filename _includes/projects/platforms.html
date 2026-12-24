@@ -11,6 +11,7 @@
   <a href="#mipp">MIPP EIT</a>
   <a href="#lab">{{ lab.title[lang] }}</a>
   <a href="#dicom">DICOM</a>
+  <a href="#platform-talks">{% if en %}Earlier work{% else %}前期报告{% endif %}</a>
 </nav>
 <section class="software" id="mipp">
   <div>
@@ -59,4 +60,14 @@
     </ol>
     <p>首个试点计划从胰腺 CT 分割开始，验证能否从一份分割标注找回对应的 CT 序列并复现预处理过程。平台目前尚未开放数据上传。</p>
   {% endif %}
+</section>
+<section id="platform-talks">
+  <h2>{% if en %}Earlier work on research imaging databases{% else %}从影像数据库到可追溯的分析流程{% endif %}</h2>
+  <p>{% if en %}My earlier talks covered the organisation of a shared image archive and the challenges of combining several imaging modalities. The current platform takes up a related question. If a CT series has several reconstructions, which one was used to draw a particular mask?{% else %}早期报告讨论了如何组织共享影像数据，以及如何把胰胆疾病的多模态影像放在一起分析。现在，我想把数据管理细化到每一次处理。例如，同一次 CT 检查有多种层厚的重建序列时，能否准确找出一份标注对应的是哪一组图像？{% endif %}</p>
+  <ul class="project-reading">
+    {% assign reports = site.data.cv.talks | where: "format", "PPTX" %}
+    {% for report in reports %}
+      <li><a href="{{ report.slides | relative_url }}">{{ report.title[lang] | escape }}</a> · PPTX<br><small>{{ report.details[lang] | escape }}</small></li>
+    {% endfor %}
+  </ul>
 </section>

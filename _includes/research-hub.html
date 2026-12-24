@@ -10,8 +10,16 @@
 <header class="projects-header" id="resources-top">
   <h1>{{ page.title | escape }}</h1>
   <p>{{ page.description | escape }}</p>
-  <a href="#open-resources">{% if english %}Open resources{% else %}开放资源{% endif %} <span aria-hidden="true">↓</span></a>
+  <div class="project-shortcuts">
+    <a href="#projects">{% if english %}All projects{% else %}全部课题{% endif %} ↓</a>
+    <a href="#open-resources">{% if english %}Open resources{% else %}开放资源{% endif %} ↓</a>
+  </div>
 </header>
+{% include projects/showcase.html %}
+<div class="section-heading projects-heading" id="projects">
+  <h2>{% if english %}Research areas{% else %}研究课题{% endif %}</h2>
+  <a href="{{ root }}/publications/">{% if english %}All publications{% else %}全部科研成果{% endif %} →</a>
+</div>
 <ul class="project-grid" role="list">
   {% for project in projects %}
     <li id="project-{{ project.project_key }}">
@@ -70,7 +78,7 @@
     <summary>{% if english %}Papers and open code{% else %}论文与开放代码{% endif %}</summary>
     {% assign pet = site.data.cv.projects.first %}
     <p><a href="{{ root }}/publications/#projects">{{ pet.title[lang] | escape }}</a><br><small>{{ pet.details[lang] | escape }}</small></p>
-    <p>{% if english %}The following papers cover PET/CT, dynamic MRI, fingerprinting and image restoration. Each links to its own code repository.{% else %}以下论文涵盖低剂量 PET/CT、动态 MRI、磁共振指纹成像和图像恢复，每篇均附对应的代码仓库。{% endif %}</p>
+    <p>{% if english %}Papers and code for low-count PET/CT, dynamic MRI, fingerprinting, fluorescence segmentation and image restoration.{% else %}以下论文涵盖低计数 PET/CT、动态 MRI、磁共振指纹成像、术中荧光分割和图像恢复，每篇均附对应的代码仓库。{% endif %}</p>
     <ul class="hub-papers" role="list">
       {% assign papers = site.data.cv.publications.journals | concat: site.data.cv.publications.conferences %}
       {% for paper in papers %}

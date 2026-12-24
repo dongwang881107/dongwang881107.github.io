@@ -34,13 +34,13 @@ zh:
     - title: 医学影像重建
       description: 研究怎样在减少 PET/CT 辐射剂量和缩短 MRI 采集时间时保留图像细节。
       links:
-        - { label: PET/CT 论文, url: '/publications/?q=PET#papers' }
+        - { label: PET/CT 研究, url: /research/nuclear-imaging/ }
         - { label: MRI 研究, url: /research/mri/ }
     - title: 医学影像分析
       description: 研究图像分割、配准、融合与生成，关注肿瘤边界与视网膜血管等细节。
       links:
         - { label: 舌象颜色校准, url: /research/tcm/ }
-        - { label: 图像分割论文, url: '/publications/?q=segmentation#papers' }
+        - { label: 术中荧光分割, url: /research/fluorescence/ }
         - { label: MICCAI 分割研究, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }
 
 en:
@@ -79,11 +79,11 @@ en:
     - title: Medical image reconstruction
       description: I develop methods to preserve image detail at lower radiation doses in PET/CT and with shorter MRI scans.
       links:
-        - { label: PET/CT papers, url: '/publications/?q=PET#papers' }
+        - { label: PET/CT research, url: /research/nuclear-imaging/ }
         - { label: MRI research, url: /research/mri/ }
     - title: Medical image analysis
       description: I combine mathematical models and deep learning for segmentation, registration, fusion and synthesis, with particular interest in tumor boundaries and retinal vessels.
       links:
         - { label: Tongue image calibration, url: /research/tcm/ }
-        - { label: Segmentation papers, url: '/publications/?q=segmentation#papers' }
+        - { label: Fluorescence segmentation, url: /research/fluorescence/ }
         - { label: Segmentation at MICCAI, url: '/conferences/?series=MICCAI&topic=segmentation#view-papers' }

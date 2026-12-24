@@ -27,9 +27,9 @@
   {% endif %}
   {% include discovery-head.html %}
   <script src="{{ '/assets/preferences.js' | relative_url }}?v=platform-1"></script>
-  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=projects-1">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=projects-2">
   {% for stylesheet in page.stylesheets %}
-    <link rel="stylesheet" href="{{ stylesheet | relative_url | escape }}{% if stylesheet contains '?' %}&amp;{% else %}?{% endif %}v=platform-1">
+    <link rel="stylesheet" href="{{ stylesheet | relative_url | escape }}{% if stylesheet contains '?' %}&amp;{% else %}?{% endif %}v=projects-2">
   {% endfor %}
   <link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}?v=contours" type="image/png" sizes="64x64">
 </head>
