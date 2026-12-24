@@ -18,7 +18,14 @@ layout: default
 <article class="article-page"{% if page.paper.doi and page.paper.url %} data-entity-paper="{{ page.paper.doi | escape }}" data-entity-paper-url="{{ page.paper.url | escape }}"{% endif %}>
   <header class="page-header">
     {% if page.parent_url or section_link %}
-      <p class="breadcrumbs"><a href="{{ page.parent_url | default: article_parent_url | relative_url }}">{{ page.parent_label | default: article_parent_label | escape }}</a></p>
+      <p class="breadcrumbs">
+        <a href="{{ page.parent_url | default: article_parent_url | relative_url }}">{{ page.parent_label | default: article_parent_label | escape }}</a>
+        {% if page.collection == 'knowledge_notes' %}
+          {% assign direction_id = page.url | replace_first: '/en/', '/' | split: '/' | slice: 2 | first %}
+          {% assign direction = site.data.knowledge_topics | where: 'id', direction_id | first %}
+          {% if direction %} / <a href="{{ article_parent_url | relative_url }}?topic={{ direction.id }}">{{ direction.label[page.lang] | escape }}</a>{% endif %}
+        {% endif %}
+      </p>
     {% endif %}
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}

@@ -1,0 +1,33 @@
+{% assign chamber_en = false %}{% if page.lang == 'en' %}{% assign chamber_en = true %}{% endif %}
+{% assign regions = "VR VL DR DL" | split: " " %}
+{% assign valves = "a b c d" | split: " " %}
+<figure class="literature-figure chamber-grid" id="valves">
+  <table id="chamber-table">
+    <caption>{% if chamber_en %}Regional shares (%) · Table 1 means{% else %}各区域信号占比（%）· 原表 1 均值{% endif %}</caption>
+    <thead><tr><th scope="col">{% if chamber_en %}Open{% else %}开阀{% endif %}</th>
+    {% for key in regions %}<th scope="col">{{ key }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in site.data.eit_chambers %}
+      <tr data-valves="{{ row.valves }}">
+        <th scope="row">{{ row.valves }}</th>
+        {% for key in regions %}
+          {% assign valve = valves[forloop.index0] %}
+          <td{% if row.valves contains valve %} class="is-open"{% endif %}>{{ row[key] }}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="chamber-side">
+    <div id="chamber-map" hidden>
+      <label for="valve-set">{% if chamber_en %}Select open valves{% else %}切换开阀组合{% endif %}</label>
+      <select id="valve-set">
+        {% for row in site.data.eit_chambers %}<option value="{{ row.valves }}"{% if row.valves == "b" %} selected{% endif %}>{{ row.valves }}</option>{% endfor %}
+      </select>
+      <div class="chamber-cells" aria-live="polite" aria-atomic="true">
+        {% for key in regions %}<div><span>{{ valves[forloop.index0] }} · {{ key }}</span><strong></strong><small></small></div>{% endfor %}
+      </div>
+    </div>
+    <figcaption>{% if chamber_en %}Bold cells mark open valves. The four quadrants follow the original image orientation. Values are signed and rounded independently. Some rows add to 101%.{% else %}粗体色块对应开阀区域。四个象限的方位与原图一致。各项保留正负号，独立取整后，部分行的合计为 101%。{% endif %}</figcaption>
+  </div>
+</figure>

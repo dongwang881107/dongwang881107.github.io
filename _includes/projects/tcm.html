@@ -68,7 +68,7 @@
   <p><strong>先看非线性响应下的 6 个色块。</strong> D 设计减小了尾部误差，中位色差却从 1.7956 升到 1.9441。I 设计把 95 分位色差从 3.8952 降到 3.2954，在 100 轮里有 65 轮优于随机。换成 12 个色块，I 设计汇总后的 95 分位色差反而略高于随机。设备响应含有非线性成分时，增加色块也无法保证线性模型校得更准。</p>
   {% endif %}
 </section>
-<section>
+<section id="validation">
   {% if en %}
   <h2>Planned bench validation</h2>
   <p>The protocol schedules 270 chart exposures across three devices, three light sources, two angles and three days, with five repeats per condition. I plan to hold out devices, light sources and days in separate tests. A second chart, excluded from calibration, will test the colour error. With traceable references I will use CIEDE2000. Otherwise I will report repeatability only.</p>
@@ -79,7 +79,7 @@
   <p>我会固定允许重拍的比例，再看根据反光、过曝和光照不均筛掉部分照片后，表现最差的设备能否减少大误差。这个结果将用于判断是否值得进入配对舌像研究。</p>
   {% endif %}
 </section>
-<section>
+<section id="impedance">
   <h2>{% if en %}An exploratory EIT question{% else %}交叉研究设想 · 穴位附近的电阻抗测量{% endif %}</h2>
   {% if en %}
     <p>Could a small electrode displacement or a change in contact imitate a conductive band? I plan to start with a uniform phantom, varying one factor at a time, and then repeat the test with a known inclusion. Before interpreting a local impedance change near an acupuncture point, the experiment needs to distinguish a real target from a boundary artefact.</p>

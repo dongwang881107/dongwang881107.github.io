@@ -1,4 +1,9 @@
 experiments:
+  - slug: four-chamber-ventilation
+    title: {zh-CN: 四腔体模的区域信号占比, en: Regional shares in a four-chamber phantom}
+    kind: {zh-CN: 13 种阀门组合的表格复算, en: Reanalysis of 13 valve configurations}
+    code: verify.py
+    result: chamber-means.csv
   - slug: contact-impedance-drift
     title: {zh-CN: 接触漂移与伪影, en: Contact drift and artifacts}
     kind: {zh-CN: 四种网格仿真, en: Four simulated meshes}

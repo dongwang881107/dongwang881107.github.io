@@ -1,0 +1,57 @@
+.chamber-original { max-width: 38rem; margin-inline: auto; }
+.chamber-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.4rem;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+#chamber-table { border-spacing: 2px; width: 100%; font-size: .92rem; line-height: 1.55; }
+#chamber-table caption { font-weight: 600; text-align: left; margin-bottom: .5rem; }
+#chamber-table :is(th, td) { padding: .18rem .2rem; text-align: center; }
+#chamber-table td, .chamber-cells > div { background: var(--soft); }
+#chamber-table .is-selected { outline: 2px solid var(--ink); outline-offset: 1px; }
+#chamber-map label, .chamber-mix label { font-weight: 600; }
+#valve-set, .chamber-buttons button {
+  padding: .45rem .65rem;
+  border-radius: .3rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+#valve-set { margin-left: .6rem; }
+.chamber-cells { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin-top: .8rem; }
+.chamber-cells > div { display: grid; text-align: center; padding: .55rem; line-height: 1.5; }
+.chamber-cells strong { font-size: 1.45rem; }
+#chamber-table td.is-open, .chamber-cells .is-open { background: var(--accent); color: var(--paper); font-weight: 650; }
+.chamber-mix {
+  background: var(--soft);
+  border-radius: .4rem;
+  padding: 1rem;
+  margin-block: 1.2rem;
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+.chamber-mix input { display: block; width: 100%; margin: .65rem 0; accent-color: var(--accent); cursor: pointer; }
+.chamber-buttons { display: flex; gap: .4rem; flex-wrap: wrap; font-size: .91rem; }
+.chamber-buttons button:hover { border-color: var(--accent); }
+.mix-result { margin-block: 1.25rem; }
+.mix-scale { position: relative; height: 1rem; background: var(--paper); margin-top: .4rem; }
+.mix-scale i { display: block; height: 100%; background: var(--accent); }
+/* The band spans two percentage points on a common 0–55% scale. */
+.mix-scale b {
+  position: absolute;
+  inset-block: -.25rem;
+  width: calc(200% / 55);
+  transform: translateX(-50%);
+  background: #da941b66;
+}
+.mix-scale b::after { content: ""; position: absolute; inset-block: 0; left: 50%; width: 2px; background: var(--ink); }
+.chamber-mix small { display: block; color: var(--muted); font-size: .87rem; }
+@media (max-width: 42rem) {
+  .chamber-grid { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .chamber-side { grid-row: 1; }
+  .chamber-buttons button { font-size: .86rem; padding: .45rem; }
+}

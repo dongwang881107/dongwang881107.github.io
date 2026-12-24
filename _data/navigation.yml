@@ -66,8 +66,8 @@
   label: 知识库
   label_en: Knowledge Base
   url: /knowledge/
-  summary: 从电极建模到重建验证的 EIT 研究专题
-  summary_en: EIT research notes from electrode modeling to validation
+  summary: EIT、中医药、PET/CT 与 MRI 研究专题和资料
+  summary_en: Research notes and resources on EIT, TCM, PET/CT and MRI
 - id: conferences
   menu: resources
   label: CCF 会议追踪

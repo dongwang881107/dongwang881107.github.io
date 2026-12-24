@@ -38,6 +38,7 @@
   notes:
     - weak-target-and-global-scores
     - kit4-ring-phantom
+    - four-chamber-ventilation
     - held-out-voltage-and-wrong-priors
     - conductivity-interval-calibration
     - learning-across-geometries-and-devices

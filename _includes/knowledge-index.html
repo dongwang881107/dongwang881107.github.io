@@ -1,30 +1,51 @@
 {% include reading-header.html %}
 {% assign copy = site.data.archive_labels[page.lang].knowledge %}
-{% assign notes = site.knowledge_notes | where: 'lang', page.lang | sort: 'updated' | reverse %}
+{% assign notes = site.knowledge_notes | where: 'lang', page.lang | where_exp: 'note', 'note.sample != true' | sort: 'updated' | reverse %}
 {% assign en_reading = false %}
 {% if page.lang == 'en' %}{% assign en_reading = true %}{% endif %}
 
-{% if notes.size > 0 %}
   <div class="reading-index" data-knowledge>
+    <nav class="knowledge-topics" aria-label="{% if en_reading %}Research topics{% else %}研究方向{% endif %}">
+      <a data-topic="" aria-current="page" href="{{ page.url | relative_url }}">
+        <strong>{% if en_reading %}All notes{% else %}全部专题{% endif %}</strong>
+        <small>{% if en_reading %}{{ notes.size }} notes{% else %}{{ notes.size }} 篇文章{% endif %}</small>
+      </a>
+      {% for topic in site.data.knowledge_topics %}
+        {% assign directory = '/knowledge/' | append: topic.id | append: '/' %}
+        {% assign count = notes | where_exp: 'note', 'note.url contains directory' | size %}
+        <a data-topic="{{ topic.id }}" data-title="{{ topic.title[page.lang] | escape }}"
+           href="{{ page.url | relative_url }}?topic={{ topic.id }}#{% if count > 0 %}knowledge-list-title{% else %}resources-{{ topic.id }}{% endif %}">
+          <strong>{{ topic.label[page.lang] | escape }}</strong>
+          <small>
+            {% if count > 0 %}
+              {% if en_reading %}{{ count }} {% if count == 1 %}note{% else %}notes{% endif %}{% else %}{{ count }} 篇文章{% endif %}
+            {% else %}
+              {% if en_reading %}{{ topic.resources.size }} resources{% else %}{{ topic.resources.size }} 项资料{% endif %}
+            {% endif %}
+          </small>
+        </a>
+      {% endfor %}
+    </nav>
     <nav class="reading-routes" aria-labelledby="knowledge-paths" hidden>
       <h2 id="knowledge-paths">{% if en_reading %}EIT reading paths{% else %}EIT 阅读路径{% endif %}</h2>
       <div>
-        <a data-path="" aria-current="page" href="{{ page.url | relative_url }}">
+        <a data-path="" aria-current="page" href="{{ page.url | relative_url }}?topic=eit">
           {% if en_reading %}Newest first{% else %}最新在前{% endif %}
         </a>
         {% for path in site.data.reading_paths %}
-          <a data-path="{{ path.id }}" href="{{ page.url | relative_url }}?path={{ path.id }}">{{ path.title[page.lang] | escape }}</a>
+          <a data-path="{{ path.id }}" href="{{ page.url | relative_url }}?topic=eit&amp;path={{ path.id }}">{{ path.title[page.lang] | escape }}</a>
         {% endfor %}
       </div>
     </nav>
     <section aria-labelledby="knowledge-list-title">
-      <h2 id="knowledge-list-title" tabindex="-1">{% if en_reading %}All notes{% else %}全部专题{% endif %}</h2>
+      <h2 id="knowledge-list-title" tabindex="-1">{% if en_reading %}Latest notes{% else %}最新专题{% endif %}</h2>
       <ol class="archive-list" data-notes>
         {% assign days = notes | group_by: 'updated' %}
         {% for day in days %}
           {% assign day_notes = day.items | sort: 'series_order' | reverse %}
           {% for note in day_notes %}
-            <li class="archive-item" data-note="{{ note.url | replace_first: '/en/', '/' | escape }}">
+            {% assign note_url = note.url | replace_first: '/en/', '/' %}
+            <li class="archive-item" data-note="{{ note_url | escape }}" data-category="{{ note_url | split: '/' | slice: 2 | first | escape }}">
               <p class="muted">
                 {{ note.topic | default: copy.other_notes | escape }}
                 {% if note.updated %} · {{ copy.updated | escape }} <time datetime="{{ note.updated | date: '%Y-%m-%d' }}">{{ note.updated | date: '%Y-%m-%d' }}</time>{% endif %}
@@ -36,6 +57,21 @@
         {% endfor %}
       </ol>
     </section>
+    {% for topic in site.data.knowledge_topics %}
+      {% if topic.resources %}
+        <section data-resources="{{ topic.id }}" id="resources-{{ topic.id }}">
+          <h2 tabindex="-1">{{ topic.title[page.lang] | escape }} · {% if en_reading %}Project resources{% else %}项目资料{% endif %}</h2>
+          <ul class="archive-list">
+            {% for item in topic.resources %}
+              <li class="archive-item">
+                <h3><a href="{{ item.url | prepend: reading_prefix | relative_url }}">{{ item.title[page.lang] | escape }} →</a></h3>
+                <p>{{ item.summary[page.lang] | escape }}</p>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endfor %}
     {% for path in site.data.reading_paths %}
       <aside class="reading-related" data-route="{{ path.id }}" data-order="{{ path.notes | join: ' ' | escape }}"
           data-question="{{ path.question[page.lang] | escape }}" hidden>
@@ -57,17 +93,4 @@
       </aside>
     {% endfor %}
   </div>
-  <script defer src="{{ '/assets/reading-index.js' | relative_url }}"></script>
-{% else %}
-  <section class="content-section" aria-labelledby="knowledge-topics">
-    <h2 id="knowledge-topics">{{ copy.planned_topics | escape }}</h2>
-    <ul class="archive-list">
-      {% for topic in copy.topics %}
-        <li class="archive-item">
-          <h3>{{ topic.title | escape }}</h3>
-          <p>{{ topic.description | escape }}</p>
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
-{% endif %}
+  <script defer src="{{ '/assets/reading-index.js' | relative_url }}?v=topics-1"></script>

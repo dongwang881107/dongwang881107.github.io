@@ -101,6 +101,14 @@
     {% assign link = root | append: '/research/#lesson' %}
     {% if lang == 'en' %}{% assign lesson = 'How does regularization suppress noise?' %}{% else %}{% assign lesson = '正则化如何抑制噪声？' %}{% endif %}
     {% include search-item.html type="lab" url=link title=lesson meta="SVD · Tikhonov" tags="奇异值 反问题 教学 singular values" %}
+    {% for direction in site.data.knowledge_topics %}
+      {% assign link = root | append: '/knowledge/?topic=' | append: direction.id %}
+      {% assign search_title = direction.title[lang] %}
+      {% assign tags = direction.title.en | append: ' ' | append: direction.title['zh-CN'] | append: ' ' | append: direction.label.en %}
+      {% for item in direction.resources %}{% assign tags = tags | append: ' ' | append: item.title[lang] %}{% endfor %}
+      {% if lang == 'en' %}{% assign category_label = 'Research topic' %}{% else %}{% assign category_label = '研究方向' %}{% endif %}
+      {% include search-item.html type="knowledge" url=link title=search_title meta=category_label tags=tags %}
+    {% endfor %}
     {% for path in site.data.reading_paths %}
       {% assign link = root | append: '/knowledge/?path=' | append: path.id %}
       {% assign search_title = path.title[lang] %}

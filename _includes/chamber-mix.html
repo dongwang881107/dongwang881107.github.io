@@ -1,0 +1,19 @@
+<div class="chamber-mix" id="mix" hidden>
+  <label for="weight">{% if chamber_en %}Weight of the right pair (ac){% else %}右侧两腔（ac）权重{% endif %} <strong id="weight-value"></strong></label>
+  <input type="range" id="weight" min="0" max="1000" step="1" value="500">
+  <div class="chamber-buttons">
+    <button type="button" data-fit="DR">{% if chamber_en %}Match DR{% else %}对准右背侧 DR{% endif %}</button>
+    <button type="button" data-fit="DL">{% if chamber_en %}Match DL{% else %}对准左背侧 DL{% endif %}</button>
+    <button type="button" data-fit="both">{% if chamber_en %}Balance errors{% else %}平衡两侧误差{% endif %}</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    {% for key in regions offset:2 %}
+      <div class="mix-result" data-region="{{ key }}">
+        <div><strong>{{ key }}</strong> <span></span></div>
+        <div class="mix-scale" aria-hidden="true"><i></i><b></b></div>
+      </div>
+    {% endfor %}
+  </div>
+  <small>{% if chamber_en %}Bars show predictions on a 0–55% scale. Vertical marks show the all-open means. The shaded bands allow for rounding of both the inputs and the target (±1 percentage point in total).{% else %}横条表示预测值（统一刻度 0–55%），竖线表示四阀全开的原表均值，阴影带表示两端取整合计允许的 ±1 个百分点。{% endif %}</small>
+</div>
+<script defer src="{{ '/assets/eit-chambers.js' | relative_url }}"></script>

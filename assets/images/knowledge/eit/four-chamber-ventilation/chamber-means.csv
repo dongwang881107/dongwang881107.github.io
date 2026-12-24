@@ -1,0 +1,6 @@
+---
+layout: null
+---
+valves,VR,VL,DR,DL,weights
+{% for row in site.data.eit_chambers %}{{ row.valves }},{{ row.VR }},{{ row.VL }},{{ row.DR }},{{ row.DL }},{{ row.weights }}
+{% endfor -%}

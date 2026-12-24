@@ -1,0 +1,83 @@
+# IDs match /[en/]knowledge/<id>/<slug>/. Resources link to existing projects
+# and are kept separate from knowledge notes, dates and series numbering.
+- id: eit
+  label: { zh-CN: EIT, en: EIT }
+  title: { zh-CN: 电阻抗成像（EIT）, en: Electrical impedance tomography (EIT) }
+
+- id: tcm
+  label: { zh-CN: 中医药, en: TCM }
+  title: { zh-CN: 中医药, en: Traditional Chinese medicine }
+  resources:
+    - url: /research/tcm/#calibration
+      title:
+        zh-CN: 舌象颜色校正，色卡上保留哪几个色块？
+        en: Which colour patches should we keep for tongue imaging?
+      summary:
+        zh-CN: 在 100 轮仿真的结果中切换色块数量和设备响应，比较随机选块、D 设计与 I 设计的中位色差和第 95 百分位色差。
+        en: Vary the number of patches and the simulated camera response. Compare median and 95th-percentile colour errors across three selection methods in 100 trials.
+    - url: /research/tcm/#validation
+      title:
+        zh-CN: 换一台相机，怎样检验色彩校正是否可靠？
+        en: How can we test colour calibration on a new camera?
+      summary:
+        zh-CN: 台架实验计划拍摄 270 次，用独立色板检验误差，分别考察更换设备、光源和采集日期的影响。
+        en: A proposed 270-exposure bench study uses a separate colour chart to test how errors change across devices, light sources and days.
+    - url: /research/tcm/#impedance
+      title:
+        zh-CN: 穴位附近的阻抗测量，如何排查电极接触伪影？
+        en: Can electrode contact mimic a local impedance change?
+      summary:
+        zh-CN: 从均匀体模的对照实验设想出发，在 EIT 在线实验室模拟单个电极的接触漂移，观察重建图里的变化。
+        en: Explore a proposed phantom control for measurements near acupuncture points. Simulate drift at one electrode in the EIT lab and inspect the reconstruction.
+
+- id: pet-ct
+  label: { zh-CN: PET/CT, en: PET/CT }
+  title: { zh-CN: PET/CT, en: PET/CT }
+  resources:
+    - url: /research/nuclear-imaging/#method
+      title:
+        zh-CN: 每床位只取 10 秒数据，CT 能为 PET 提供什么信息？
+        en: What can CT add to a 10-second PET image?
+      summary:
+        zh-CN: 用同一次采集的完整 60 秒数据作参考，了解 M³S-Net 如何利用 CT 的解剖边缘来增强低计数 PET 图像。
+        en: See how M³S-Net uses CT edges to enhance low-count PET, with the full 60 seconds from the same acquisition as the reference.
+    - url: /research/nuclear-imaging/#figure-pet
+      title:
+        zh-CN: 加入 CT 后，为什么两项图像指标给出了不同的排名？
+        en: Why do two image metrics rank the models differently?
+      summary:
+        zh-CN: 在二维测试集上，加入 CT 后 PSNR 升高、SSIM 略降。对照论文原图、病灶摄取曲线和消融实验，看看差异出现在哪里。
+        en: Adding CT raised PSNR but slightly lowered SSIM on the 2D test set. Compare the original figure, lesion uptake profiles and ablation results.
+    - url: /research/nuclear-imaging/#questions
+      title:
+        zh-CN: 如果 PET 和 CT 没有对齐，病灶位置会受影响吗？
+        en: What happens when PET and CT are misaligned?
+      summary:
+        zh-CN: 一项待验证的实验设想是固定 PET、只平移 CT，检查重建的摄取峰值和病灶位置是否随之改变。
+        en: A proposed experiment shifts CT while holding PET fixed, then tracks changes in peak uptake and lesion location.
+
+- id: mri
+  label: { zh-CN: MRI, en: MRI }
+  title: { zh-CN: 磁共振成像（MRI）, en: Magnetic resonance imaging (MRI) }
+  resources:
+    - url: /research/mri/#temporal
+      title:
+        zh-CN: 动态增强 MRI 中，图像更清晰，定量参数就更准吗？
+        en: Does better image fidelity mean more accurate DCE-MRI parameters?
+      summary:
+        zh-CN: 比较五种时间正则项在乳腺动态增强数据上的表现，区分图像信误比和药代动力学参数的一致性。
+        en: Compare five temporal regularizers on breast MRI using image signal-to-error ratio and agreement with reference pharmacokinetic parameters.
+    - url: /research/mri/#sampling
+      title:
+        zh-CN: 每帧多采几条线，动态 MRI 重建能改善多少？
+        en: How much do extra spokes per frame improve dynamic MRI?
+      summary:
+        zh-CN: 切换每帧的伪径向采样线数，对照论文表 3 中各方法在同一组乳腺数据上的信误比和结构相似度。
+        en: Change the number of pseudoradial spokes and compare signal-to-error ratios and structural similarity from Table 3 for the same breast scan.
+    - url: /research/mri/#fingerprinting
+      title:
+        zh-CN: 磁共振指纹成像中，GPU 加快了哪些计算？
+        en: Which steps in MR fingerprinting benefit from a GPU?
+      summary:
+        zh-CN: 对照 EPG-X 和 snapMRF 的脑部参数图，分别查看固定重复时间下生成字典和匹配指纹的耗时。
+        en: Compare EPG-X and snapMRF brain maps at fixed repetition time, then examine runtimes for dictionary generation and matching separately.
