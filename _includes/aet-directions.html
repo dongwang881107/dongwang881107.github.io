@@ -1,0 +1,37 @@
+{% assign aet_en = false %}{% if page.lang == 'en' %}{% assign aet_en = true %}{% endif %}
+<section class="aet-panel" id="aet-demo" aria-labelledby="aet-title" hidden>
+  <strong id="aet-title">{% if aet_en %}Try two local field directions{% else %}试一试两组局部场方向{% endif %}</strong>
+  <div class="aet-controls">
+    <label for="aet-theta">{% if aet_en %}Normal angle θ{% else %}结构法线 θ{% endif %} <output id="aet-angle" for="aet-theta">45°</output></label>
+    <input type="range" id="aet-theta" min="0" max="180" step="0.5" value="45">
+    <label for="aet-phi">{% if aet_en %}Second field φ{% else %}第二组场 φ{% endif %}</label>
+    <select id="aet-phi">
+      {% for angle in (0..6) %}{% assign phi = angle | times: 15 %}
+        <option value="{{ phi }}"{% if phi == 90 %} selected{% endif %}>{{ phi }}°</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="aet-legend">
+    <span>{% if aet_en %}Sensitivity squared{% else %}灵敏度平方和{% endif %} · 0° + <b id="aet-field">90°</b></span>
+    <span>{% if aet_en %}Reference{% else %}参照{% endif %} · 0° + 45°</span>
+  </div>
+  <svg viewBox="0 0 372 158" role="img" aria-labelledby="aet-plot-title">
+    <title id="aet-plot-title">{% if aet_en %}Sensitivity squared versus normal angle. The dashed reference stays at one.{% else %}灵敏度平方和随法线角度变化，虚线参照恒为 1。{% endif %}</title>
+    <path class="aet-axis" d="M30 12H350 M30 12V124H350"/>
+    <g text-anchor="end"><text x="22" y="16">2</text><text x="22" y="72">1</text><text x="22" y="128">0</text></g>
+    <g text-anchor="middle">
+      {% for tick in (0..4) %}<text x="{{ tick | times: 80 | plus: 30 }}" y="145">{{ tick | times: 45 }}°</text>{% endfor %}
+    </g>
+    <path id="aet-curve" fill="none" stroke-width="3"/>
+    <path class="aet-reference" d="M30 68H350" stroke-width="2" stroke-dasharray="6 4"/>
+    <path id="aet-pointer" d="M0 12V124" stroke="currentColor" stroke-dasharray="2 3"/>
+    <circle id="aet-point" r="4.5" stroke-width="1.5"/>
+  </svg>
+  <div class="aet-readout" aria-live="polite" aria-atomic="true">
+    <span>{% if aet_en %}First{% else %}第一组响应{% endif %}<b id="aet-first"></b></span>
+    <span>{% if aet_en %}Second{% else %}第二组响应{% endif %}<b id="aet-second"></b></span>
+    <span>{% if aet_en %}Sum of squares{% else %}平方和{% endif %}<b id="aet-sum"></b></span>
+  </div>
+  <small>{% if aet_en %}Signed responses per unit perturbation. The first field stays at 0°. Change φ to 45° to make the two curves coincide.{% else %}单项为单位扰动对应的带符号响应。第一组场固定在 0°。把第二组改为 45°，两条曲线就会重合。{% endif %}</small>
+</section>
+<script src="{{ '/assets/aet-directions.js' | relative_url }}" defer></script>

@@ -21,6 +21,9 @@
   refs:
     - {label: 'Tian et al. (2023) · Figs. 12, 14', url: 'https://doi.org/10.1109/JBHI.2023.3265385'}
   links:
+    - to: hd95
+      zh-CN: 目标配对后再量边缘距离，先约定两个方向的距离如何汇总。
+      en: Once targets are matched, specify how the two directional distance lists are combined.
     - to: ring
       zh-CN: 即使目标数量和位置都对，内孔是否保留仍需要单独验证。
       en: A correct object count and location still leave the inner boundary of a ring untested.

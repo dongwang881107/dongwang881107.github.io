@@ -37,7 +37,15 @@
         </div>
         <h3>{% if en_reading %}Sources{% else %}证据来源{% endif %}</h3>
         <ul class="kn-sources">
-          <li><a href="{{ card.source | prepend: reading_prefix | relative_url | escape }}">{% if card.source contains '/knowledge/' %}{% if en_reading %}Full research note{% else %}查看专题原文{% endif %}{% else %}{% if en_reading %}Project details{% else %}查看项目资料{% endif %}{% endif %}</a></li>
+          <li><a href="{{ card.source | prepend: reading_prefix | relative_url | escape }}">
+            {%- if card.source contains '/knowledge/' -%}
+              {% if en_reading %}Full research note{% else %}查看专题原文{% endif %}
+            {%- elsif card.source contains '/literature/' -%}
+              {% if en_reading %}Literature highlight{% else %}查看文献热点{% endif %}
+            {%- else -%}
+              {% if en_reading %}Project details{% else %}查看项目资料{% endif %}
+            {%- endif -%}
+          </a></li>
           {% for ref in card.refs %}<li><a href="{{ ref.url | escape }}">{{ ref.label | escape }} ↗</a></li>{% endfor %}
         </ul>
         <div class="kn-actions" hidden>

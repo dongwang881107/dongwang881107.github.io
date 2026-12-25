@@ -1,0 +1,85 @@
+- id: aet-directions
+  topic: eit
+  source: /knowledge/eit/power-density-blind-directions/#directions
+  date: '2026-12-25'
+  use: intro
+  title:
+    zh-CN: 正交电场也会漏掉同一方向的边缘
+    en: Orthogonal fields can miss the same edge direction
+  claim:
+    zh-CN: 在二维均匀背景中，水平和竖直两组自功率对法线为 45° 的弱扰动都失去一阶高频响应。
+    en: For a uniform 2D background, horizontal and vertical power measurements both lose leading high-frequency sensitivity to a perturbation with a 45° normal.
+  evidence:
+    zh-CN: 将 Bal 等的式 (11) 取指数 2 和单位背景梯度，两组响应分别为 −cos(2θ) 和 cos(2θ)。把第二组旋转到 45°，两项平方和从 2cos²(2θ) 变为常数 1。
+    en: With exponent 2 and unit gradients in Eq. (11) of Bal et al., the responses are −cos(2θ) and cos(2θ). Rotating the second field to 45° changes the sum of squares from 2cos²(2θ) to one.
+  limit:
+    zh-CN: θ 是结构法线的方向。局部主项为零不能推出有限区域的完整信号消失，电极摆放角度也不能直接代替内部场方向。
+    en: The angle θ describes the edge normal. A zero leading term permits lower-order signals. Electrode angles need not equal local field angles.
+  implication:
+    zh-CN: 在采集设计中同时报告场强、最弱响应方向和该方向的灵敏度，再用不同摆位检验边缘定位误差。
+    en: Report field magnitudes, the weakest direction and its sensitivity. Test edge localization across independent placements.
+  refs:
+    - {label: 'Bal, Hoffmann & Knudsen (2017) · Eqs. (11), (14)', url: 'https://arxiv.org/pdf/1708.00621#page=5'}
+  links:
+    - to: aet-mixed
+      zh-CN: 方向缺口出现在两幅自功率图中，混合激励可以提取交叉项。
+      en: The directional gap in the two diagonal powers motivates measuring a cross term.
+    - to: hd95
+      zh-CN: 转动仿真边缘做方向检验时，统一距离的汇总规则，避免把计分差异当成方向效应。
+      en: Use a fixed surface metric when rotating a test edge so that scoring conventions do not confound orientation.
+
+- id: aet-mixed
+  topic: eit
+  source: /knowledge/eit/power-density-blind-directions/#cross
+  date: '2026-12-25'
+  use: methods
+  title:
+    zh-CN: 混合激励能测出两幅自功率图缺少的交叉项
+    en: A mixed drive measures a cross term absent from separate power maps
+  claim:
+    zh-CN: 固定介质和增益，采集两组激励归一化叠加后的功率，再减去原两幅功率图的均值，就能得到交叉功率。
+    en: With fixed conductivity and gain, subtract the mean of the original powers from the power of their normalized sum drive to obtain cross power.
+  evidence:
+    zh-CN: 将 Zhu 与 Zhong 第 5 节的第三组电流写成前两组之和除以 √2。展开电势梯度的平方得 H₁₂ = P₊ − (P₁ + P₂)/2，这是对该激励的代数推导。
+    en: In Section 5 of Zhu and Zhong, the third current is the sum of the first two divided by √2. Expanding the squared gradient gives H₁₂ = P₊ − (P₁ + P₂)/2 for that drive.
+  limit:
+    zh-CN: 若各次误差独立且方差相同，交叉项方差是单次的 1.5 倍。共用参考帧时，需重新估计协方差。
+    en: Independent errors with equal variance give 1.5 times the individual variance in the cross term. A shared reference requires covariance estimates.
+  implication:
+    zh-CN: 在方法中写明电流归一化、增益和参考帧。比较混合激励与重复采集时，保持总时间和能量一致。
+    en: Specify current normalization, gain and reference frames. Match total time and energy when comparing a mixed drive with a repeat.
+  refs:
+    - {label: 'Zhu & Zhong (2025) · §5, Table 2', url: 'https://doi.org/10.1088/1361-6420/adb3c4'}
+    - {label: 'Bal et al. (2013) · Theorem 3.1', url: 'https://doi.org/10.3934/ipi.2013.7.353'}
+  links:
+    - to: independent-holdout
+      zh-CN: 交叉项复用了两次观测。要检验预测能力，另外留出独立采集的数据。
+      en: The cross term reuses two observations. Hold out an independent acquisition to evaluate prediction.
+
+- id: hd95
+  topic: eit
+  source: /literature/2026-12-25/#method
+  date: '2026-12-25'
+  use: methods
+  stage: proposal
+  title:
+    zh-CN: 比较 EIT 目标边缘前先固定 HD95 的计算方法
+    en: Fix the HD95 convention before comparing EIT boundaries
+  claim:
+    zh-CN: 对已配对的目标，分别取双向距离的分位数再取大值，与合并后取分位数会给出不同的边缘误差。
+    en: For matched objects, the larger directional quantile can differ from the quantile of pooled surface distances.
+  evidence:
+    zh-CN: 本站手算例中，正向 94 个零和 6 个 10 mm，反向 94 个零。按等权经验分位数，分向取大为 10 mm，先合并为 0 mm。原文图 3 列出了这两种实现。
+    en: Take 94 zeros and six values of 10 mm in one direction, and 94 zeros in reverse. Equal-weight empirical quantiles give 10 mm for the directional maximum and zero after pooling. Figure 3 documents both conventions.
+  limit:
+    zh-CN: 原文实验使用乳腺和头颈部掩膜。例子只比较统计定义，EIT 电导率图上的差异需要另测。
+    en: The paper used breast and head-and-neck masks. The example isolates aggregation. Its effect on EIT conductivity images needs a separate test.
+  implication:
+    zh-CN: 先报告漏检。对已配对目标注明阈值、物理间距、面元权重、分位数算法和软件版本，并保存双向距离。
+    en: Report misses first. For matched targets specify the threshold, physical spacing, surface weights, quantile rule and software version. Save both distance lists.
+  refs:
+    - {label: 'Podobnik & Vrtovec · Fig. 3, Tables 6–7', url: 'https://doi.org/10.1016/j.patcog.2026.115525'}
+  links:
+    - to: ring
+      zh-CN: 环形目标的内外边界可分别计分，避免较长的外轮廓掩盖内孔误差。
+      en: Score inner and outer contours separately so the longer perimeter cannot conceal error at the hole.

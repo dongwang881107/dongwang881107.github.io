@@ -2,10 +2,11 @@
 - id: sampling
   title: { zh-CN: 采样与可辨识性, en: Sampling and identifiability }
   question:
-    zh-CN: 增加电压读数，能给反演增加多少独立信息？
-    en: How much independent information does an extra voltage reading provide?
+    zh-CN: 多做一次测量，能给反演增加多少独立信息？
+    en: How much independent information does an extra measurement provide?
   notes:
     - finite-electrode-identifiability
+    - power-density-blind-directions
     - voltage-completion-and-independent-data
     - ktc2023-held-out-protocol-rank
     - multifrequency-material-separation
@@ -42,10 +43,10 @@
     - held-out-voltage-and-wrong-priors
     - conductivity-interval-calibration
     - learning-across-geometries-and-devices
-  issues: ['2026-11-20', '2026-11-21']
+  issues: ['2026-11-20', '2026-11-21', '2026-12-25']
   bridge:
-    zh-CN: 比较 CT 的正则化选参与 MRI 的像素区间校准，看看两种方法各自能保证什么。
-    en: Compare what regularization in CT and calibrated pixel intervals in MRI can each tell us about a reconstruction.
+    zh-CN: 从 CT 的正则化选参、MRI 的像素区间校准，读到分割轮廓的距离计算，逐步检查评价结果。
+    en: Examine how regularization in CT, interval calibration in MRI and distance metrics for segmentation affect evaluation.
   experiment: /group/research/eit-lab/?experiment=algorithms#experiment-settings
   action: { zh-CN: 用同一组电压比较反演算法, en: Compare inverse methods on the same voltages }
 - id: dynamics

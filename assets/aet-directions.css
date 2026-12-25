@@ -1,0 +1,43 @@
+.literature-figure.aet-paper { max-width: 35rem; margin-inline: auto; }
+.aet-panel {
+  background: var(--soft);
+  padding: clamp(.8rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  max-width: 43rem;
+  margin: 1.2rem auto;
+  font-variant-numeric: tabular-nums;
+}
+.aet-controls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .5rem 1rem;
+  align-items: center;
+  margin: .8rem 0;
+}
+.aet-controls input { accent-color: var(--accent); width: 100%; min-width: 0; margin: 0; min-height: 2.5rem; }
+.aet-controls select {
+  padding: .35rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.aet-controls output { display: inline-block; min-width: 3.6em; color: var(--accent); font-weight: bold; }
+.aet-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; font-size: .88rem; }
+.aet-legend span::before { content: ""; display: inline-block; width: 1.45rem; margin-right: .36rem; vertical-align: middle; border-top: 3px solid var(--accent); }
+.aet-legend span + span::before { border-top: 2px dashed currentColor; }
+.aet-panel svg { display: block; width: 100%; margin-block: .4rem; font-size: 12px; fill: var(--ink); }
+.aet-axis { stroke: var(--muted); opacity: .45; fill: none; }
+#aet-curve { stroke: var(--accent); }
+.aet-reference { stroke: var(--ink); }
+#aet-point { stroke: var(--paper); fill: var(--ink); }
+.aet-readout { display: grid; grid-template-columns: repeat(3,1fr); gap: .35rem; font-size: .88rem; text-align: center; }
+.aet-readout span { padding: .45rem .15rem; background: var(--paper); display: flex; flex-direction: column; justify-content: space-between; }
+.aet-readout b { color: var(--accent); font-size: 1.2rem; }
+.aet-panel small { display: block; margin-top: .7rem; color: var(--muted); line-height: 1.55; }
+@media (max-width: 31rem) {
+  .aet-controls { grid-template-columns: 1fr; gap: .2rem; }
+  .aet-readout { font-size: .8rem; }
+}

@@ -22,6 +22,9 @@
     - {label: 'Somersalo et al. (1992)', url: 'https://doi.org/10.1137/0152060'}
     - {label: 'Harrach (2019) · §3.1', url: 'https://doi.org/10.1088/1361-6420/aaf6fc'}
   links:
+    - to: aet-directions
+      zh-CN: 边界电压要检查互易性。换成内部功率图，还要检查不同激励是否恰好对同一方向失去响应。
+      en: Check reciprocity for boundary voltages. With internal powers, also test whether multiple drives lose sensitivity to the same direction.
     - to: completion
       zh-CN: 评估补全网络前，先算清实测输入的秩，才能判断预测通道增加了什么。
       en: The rank of the measured inputs sets a ceiling on the sensitivity rank of completed channels.

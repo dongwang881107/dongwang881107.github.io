@@ -137,6 +137,11 @@ people:
 
 # Short author names are only linked within the corresponding article.
 paper_authors:
+  10.1016/j.patcog.2026.115525:
+    - names: [Gašper Podobnik, Gasper Podobnik, Podobnik]
+      url: https://gasperpodobnik.github.io/
+    - names: [Tomaž Vrtovec, Tomaz Vrtovec, Vrtovec]
+      url: https://fe.uni-lj.si/imenik-zaposlenih/tomaz-vrtovec/
   10.1137/25M1762774:
     - names: [Barbara Palumbo, Palumbo]
       url: https://orcid.org/0009-0002-6039-8308
