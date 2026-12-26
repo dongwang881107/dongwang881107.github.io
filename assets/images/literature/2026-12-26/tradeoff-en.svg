@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450" role="img" aria-labelledby="title desc">
+<title id="title">How many scar nodes did each model find?</title>
+<desc id="desc">Sensitivity and precision for four models on the same 45 scans.</desc>
+<rect x="0" y="0" width="600" height="450" fill="#ffffff" rx="0"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="23" y="39" fill="#152f4c" font-size="26" font-weight="700" text-anchor="start">How many scar nodes did each model find?</text>
+<rect x="24" y="65" width="25" height="12" fill="#087469" rx="3"/>
+<text x="59" y="78" fill="#087469" font-size="21" font-weight="600" text-anchor="start">Sensitivity</text>
+<rect x="208" y="65" width="25" height="12" fill="#21568a" rx="3"/>
+<text x="243" y="78" fill="#21568a" font-size="21" font-weight="600" text-anchor="start">Precision</text>
+<text x="575" y="78" fill="#445c70" font-size="20" font-weight="500" text-anchor="end">NUH · 45</text>
+<rect x="170" y="99" width="1" height="296" fill="#d6e1e8" rx="0"/>
+<text x="170" y="427" fill="#445c70" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<rect x="252" y="99" width="1" height="296" fill="#d6e1e8" rx="0"/>
+<text x="252" y="427" fill="#445c70" font-size="19" font-weight="500" text-anchor="middle">0.25</text>
+<rect x="334" y="99" width="1" height="296" fill="#d6e1e8" rx="0"/>
+<text x="334" y="427" fill="#445c70" font-size="19" font-weight="500" text-anchor="middle">0.50</text>
+<rect x="416" y="99" width="1" height="296" fill="#d6e1e8" rx="0"/>
+<text x="416" y="427" fill="#445c70" font-size="19" font-weight="500" text-anchor="middle">0.75</text>
+<rect x="498" y="99" width="1" height="296" fill="#d6e1e8" rx="0"/>
+<text x="498" y="427" fill="#445c70" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<text x="22" y="140" fill="#152f4c" font-size="23" font-weight="700" text-anchor="start">GeoMo-Net</text>
+<rect x="170" y="110" width="259.12" height="16" fill="#087469" rx="2"/>
+<text x="577" y="126" fill="#087469" font-size="22" font-weight="600" text-anchor="end">0.790</text>
+<rect x="170" y="138" width="204.016" height="16" fill="#21568a" rx="2"/>
+<text x="577" y="154" fill="#21568a" font-size="22" font-weight="600" text-anchor="end">0.622</text>
+<text x="22" y="214" fill="#152f4c" font-size="23" font-weight="500" text-anchor="start">CineMyoPS</text>
+<rect x="170" y="184" width="188.6" height="16" fill="#087469" rx="2"/>
+<text x="577" y="200" fill="#087469" font-size="22" font-weight="600" text-anchor="end">0.575</text>
+<rect x="170" y="212" width="248.952" height="16" fill="#21568a" rx="2"/>
+<text x="577" y="228" fill="#21568a" font-size="22" font-weight="600" text-anchor="end">0.759</text>
+<text x="22" y="288" fill="#152f4c" font-size="23" font-weight="500" text-anchor="start">C2I-Net</text>
+<rect x="170" y="258" width="248.296" height="16" fill="#087469" rx="2"/>
+<text x="577" y="274" fill="#087469" font-size="22" font-weight="600" text-anchor="end">0.757</text>
+<rect x="170" y="286" width="199.752" height="16" fill="#21568a" rx="2"/>
+<text x="577" y="302" fill="#21568a" font-size="22" font-weight="600" text-anchor="end">0.609</text>
+<text x="22" y="362" fill="#152f4c" font-size="23" font-weight="500" text-anchor="start">ST-GCN</text>
+<rect x="170" y="332" width="252.56" height="16" fill="#087469" rx="2"/>
+<text x="577" y="348" fill="#087469" font-size="22" font-weight="600" text-anchor="end">0.770</text>
+<rect x="170" y="360" width="187.288" height="16" fill="#21568a" rx="2"/>
+<text x="577" y="376" fill="#21568a" font-size="22" font-weight="600" text-anchor="end">0.571</text>
+</g>
+</svg>
