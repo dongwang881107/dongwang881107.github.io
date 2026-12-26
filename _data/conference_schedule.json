@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-23",
-  "through": "2027-06-21",
-  "verified_as_of": "2026-12-08",
+  "as_of": "2026-12-26",
+  "through": "2027-06-24",
+  "verified_as_of": "2026-12-26",
   "horizon_days": 180,
   "events": [
     {
@@ -14,7 +14,7 @@
       "expires": "2027-01-11T00:00:00+08:00",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -26,7 +26,7 @@
       "expires": "2027-01-14T00:00:00+08:00",
       "source": "https://2027.ieeeicassp.org/call-for-papers/",
       "ccf": "B",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -45,7 +45,7 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -57,7 +57,7 @@
       "expires": "2027-01-21T00:00:00+08:00",
       "source": "https://virtual.aistats.org/Conferences/2027/CallForPapers",
       "ccf": "C",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -76,7 +76,7 @@
       },
       "source": "https://icml.cc/Conferences/2027/CallForPapers",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -139,7 +139,7 @@
       "expires": "2027-02-24T00:00:00+08:00",
       "source": "https://aaai.org/conference/aaai/aaai-27/",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -152,7 +152,7 @@
       "expires": "2027-02-26T00:00:00-12:00",
       "source": "https://cvpr.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -190,7 +190,7 @@
       },
       "source": "https://auai.org/uai2027/important_dates",
       "ccf": "B",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -203,7 +203,7 @@
       "expires": "2027-03-05T00:00:00-12:00",
       "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -216,7 +216,7 @@
       "expires": "2027-03-12T00:00:00-12:00",
       "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -228,7 +228,7 @@
       "expires": "2027-03-25T00:00:00+08:00",
       "source": "https://2027.ieeeicme.org/about/important-dates",
       "ccf": "B",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "submission",
@@ -260,7 +260,7 @@
       "expires": "2027-04-29T00:00:00+08:00",
       "source": "https://iclr.cc/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "conference",
@@ -348,7 +348,7 @@
       },
       "source": "https://auai.org/uai2027/important_dates",
       "ccf": "B",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -361,7 +361,7 @@
       "expires": "2027-06-10T00:00:00-12:00",
       "source": "https://iccv.thecvf.com/Conferences/2027/Dates",
       "ccf": "A",
-      "checked": "2026-12-23"
+      "checked": "2026-12-26"
     },
     {
       "kind": "decision",
@@ -381,9 +381,28 @@
       "source": "https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html",
       "ccf": "B",
       "checked": "2026-12-23"
+    },
+    {
+      "kind": "conference",
+      "uid": "CVPR-2027-conference",
+      "conference": "CVPR 2027",
+      "label_zh": "主会",
+      "label_en": "Main conference",
+      "start": "2027-06-22",
+      "end": "2027-06-24",
+      "expires": "2027-06-25T00:00:00+08:00",
+      "source": "https://cvpr.thecvf.com/Conferences/2027/Dates",
+      "ccf": "A",
+      "checked": "2026-12-26"
     }
   ],
   "pending": [
+    {
+      "conference": "ACCV",
+      "label_zh": "下一届日程待官方公布。",
+      "label_en": "The next edition's schedule has yet to be announced.",
+      "source": "https://accv2026.org/"
+    },
     {
       "conference": "BIBM",
       "label_zh": "下一届日程待官方公布。",
@@ -407,6 +426,12 @@
       "label_zh": "官网日程暂定，等待确认。",
       "label_en": "The dates on the official site are tentative.",
       "source": "https://www.icpr2027.com/web/dates"
+    },
+    {
+      "conference": "NeurIPS 2027",
+      "source": "https://neurips.cc/Conferences/FutureMeetings",
+      "label_zh": "届次已确认，会期及投稿节点待公布。",
+      "label_en": "Edition confirmed. Meeting dates and submission deadlines are pending."
     }
   ],
   "series": [
@@ -671,146 +696,11 @@
       "id": "NeurIPS",
       "name": "NeurIPS",
       "group": "CCF-A",
-      "year": 2026,
-      "home": "https://neurips.cc/Conferences/2026",
-      "cfp": "published",
-      "phase": "held",
-      "milestones": [
-        {
-          "zh": "摘要截止",
-          "en": "Abstract deadline",
-          "type": "abstract_deadline",
-          "first": "2026-05-04",
-          "start": "2026-05-04",
-          "timezone": "UTC-12:00",
-          "expires": "2026-05-05T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "全文截止",
-          "en": "Full paper deadline",
-          "type": "paper_deadline",
-          "first": "2026-05-06",
-          "start": "2026-05-06",
-          "timezone": "UTC-12:00",
-          "expires": "2026-05-07T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "评审发给作者",
-          "en": "Reviews released to authors",
-          "type": "reviews_release",
-          "first": "2026-07-22",
-          "start": "2026-07-22",
-          "timezone": "UTC-12:00",
-          "expires": "2026-07-23T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "作者及评审讨论",
-          "en": "Author response window",
-          "type": "author_response",
-          "first": "2026-07-27",
-          "start": "2026-07-27",
-          "end": "2026-08-03",
-          "timezone": "UTC-12:00",
-          "expires": "2026-08-04T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "录用通知",
-          "en": "Acceptance notification",
-          "type": "decision",
-          "first": "2026-09-24",
-          "start": "2026-09-24",
-          "timezone": "UTC-12:00",
-          "expires": "2026-09-25T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "早注册截止",
-          "en": "Early registration deadline",
-          "type": "early_registration",
-          "first": "2026-10-30",
-          "start": "2026-10-30",
-          "timezone": "UTC-12:00",
-          "expires": "2026-10-31T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "主轨终稿截止",
-          "en": "Camera-ready deadline",
-          "type": "camera_ready",
-          "first": "2026-11-06",
-          "start": "2026-11-06",
-          "timezone": "UTC-12:00",
-          "expires": "2026-11-07T00:00:00-12:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "Sydney整体活动",
-          "en": "Sydney programme",
-          "type": "conference_session",
-          "first": "2026-12-06",
-          "start": "2026-12-06",
-          "end": "2026-12-12",
-          "expires": "2026-12-13T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "Sydney主会",
-          "en": "Sydney main conference",
-          "type": "conference",
-          "first": "2026-12-08",
-          "start": "2026-12-08",
-          "end": "2026-12-10",
-          "expires": "2026-12-11T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "Atlanta卫星整体活动",
-          "en": "Atlanta satellite programme",
-          "type": "conference_session",
-          "first": "2026-12-09",
-          "start": "2026-12-09",
-          "end": "2026-12-13",
-          "expires": "2026-12-14T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "Paris卫星整体活动",
-          "en": "Paris satellite programme",
-          "type": "conference_session",
-          "first": "2026-12-09",
-          "start": "2026-12-09",
-          "end": "2026-12-13",
-          "expires": "2026-12-14T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        },
-        {
-          "zh": "Sydney研讨会",
-          "en": "Workshops",
-          "type": "workshops",
-          "first": "2026-12-11",
-          "start": "2026-12-11",
-          "end": "2026-12-12",
-          "expires": "2026-12-13T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://neurips.cc/Conferences/2026/Dates"
-        }
-      ],
-      "portal": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+      "year": 2027,
+      "home": "https://neurips.cc/Conferences/FutureMeetings",
+      "cfp": "not_verified",
+      "phase": "waiting",
+      "milestones": [],
       "reviews": "unverified"
     },
     {
@@ -1937,7 +1827,7 @@
       "name": "UAI",
       "group": "方法与交叉会议",
       "year": 2027,
-      "home": "https://www.auai.org/uai2027/",
+      "home": "https://auai.org/uai2027/",
       "cfp": "published",
       "phase": "cfp",
       "milestones": [
@@ -2211,134 +2101,11 @@
       "id": "ACCV",
       "name": "ACCV",
       "group": "方法与交叉会议",
-      "year": 2026,
+      "year": null,
       "home": "https://accv2026.org/",
-      "cfp": "published",
-      "phase": "held",
-      "milestones": [
-        {
-          "zh": "论文注册截止",
-          "en": "Paper registration deadline",
-          "type": "registration_deadline",
-          "first": "2026-07-04",
-          "start": "2026-07-04",
-          "clock": "07:59",
-          "expires": "2026-07-03T23:59:00+00:00",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-07-03",
-            "clock": "23:59",
-            "timezone": "UTC"
-          },
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "全文截止",
-          "en": "Full paper deadline",
-          "type": "paper_deadline",
-          "first": "2026-07-06",
-          "start": "2026-07-06",
-          "clock": "07:59",
-          "expires": "2026-07-05T23:59:00+00:00",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-07-05",
-            "clock": "23:59",
-            "timezone": "UTC"
-          },
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "补充材料截止",
-          "en": "Supplementary material deadline",
-          "type": "supplement_deadline",
-          "first": "2026-07-09",
-          "start": "2026-07-09",
-          "clock": "07:59",
-          "expires": "2026-07-08T23:59:00+00:00",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-07-08",
-            "clock": "23:59",
-            "timezone": "UTC"
-          },
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "作者回应窗口",
-          "en": "Author response window",
-          "type": "author_response",
-          "first": "2026-08-26",
-          "start": "2026-08-26",
-          "end": "2026-09-02",
-          "expires": "2026-09-03T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "评审向作者发布",
-          "en": "Reviews released to authors",
-          "type": "reviews_release",
-          "first": "2026-08-26",
-          "start": "2026-08-26",
-          "expires": "2026-08-27T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "录用通知",
-          "en": "Acceptance notification",
-          "type": "decision",
-          "first": "2026-09-20",
-          "start": "2026-09-20",
-          "expires": "2026-09-21T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "终稿截止",
-          "en": "Camera-ready deadline",
-          "type": "camera_ready",
-          "first": "2026-10-05",
-          "start": "2026-10-05",
-          "clock": "07:59",
-          "expires": "2026-10-04T23:59:00+00:00",
-          "timezone": "Asia/Shanghai",
-          "original": {
-            "date": "2026-10-04",
-            "clock": "23:59",
-            "timezone": "UTC"
-          },
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "教程及研讨会",
-          "en": "Workshops",
-          "type": "workshops",
-          "first": "2026-12-14",
-          "start": "2026-12-14",
-          "end": "2026-12-15",
-          "expires": "2026-12-16T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        },
-        {
-          "zh": "主会会期",
-          "en": "Main conference",
-          "type": "conference",
-          "first": "2026-12-16",
-          "start": "2026-12-16",
-          "end": "2026-12-18",
-          "expires": "2026-12-19T00:00:00+08:00",
-          "confidence": "verified",
-          "url": "https://accv2026.org/"
-        }
-      ],
-      "portal": "https://openreview.net/group?id=afcv.org/ACCV/2026/Conference",
+      "cfp": "not_verified",
+      "phase": "waiting",
+      "milestones": [],
       "reviews": "unverified"
     },
     {
@@ -2544,5 +2311,389 @@
       },
       "reviews": "unverified"
     }
-  ]
+  ],
+  "decisions": {
+    "as_of": "2026-12-26",
+    "items": [
+      {
+        "series": "ICLR",
+        "year": 2027,
+        "name": "ICLR",
+        "zh": "12 月 16 日公布决定。12 月 17 日的 OpenReview 公开数据快照中，10,876 篇录用，19 篇有条件录用，22,056 篇拒稿。统计来自独立汇总，未计撤稿和初筛拒稿。",
+        "en": "Decisions were announced on 16 December. Independent counts of public OpenReview records on 17 December show 10,876 accepts, 19 conditional accepts and 22,056 rejections, excluding withdrawals and desk rejections.",
+        "links": [
+          {
+            "url": "https://openreview.net/group?id=ICLR.cc/2027/Conference",
+            "zh": "OpenReview",
+            "en": "OpenReview"
+          },
+          {
+            "url": "https://iclr.hackmypaper.com/decisions",
+            "zh": "决策统计",
+            "en": "Decision counts"
+          },
+          {
+            "url": "https://juevn.github.io/iclr2027-reviews/",
+            "zh": "独立复核",
+            "en": "Independent analysis"
+          }
+        ]
+      },
+      {
+        "series": "AAAI",
+        "year": 2027,
+        "name": "AAAI",
+        "zh": "主技术轨已公布结果。西安电子科技大学和西江大学通报，42,024 篇进入全文评审，录用 5,545 篇，约 13.2%。完整录用目录待核对。",
+        "en": "Main technical track decisions are out. Xidian and Sogang universities report 5,545 acceptances from 42,024 full papers reviewed (13.2%). The full list still awaits verification.",
+        "links": [
+          {
+            "url": "https://aaai.org/conference/aaai/aaai-27/",
+            "zh": "会议官网",
+            "en": "Conference"
+          },
+          {
+            "url": "https://ipiu.xidian.edu.cn/info/1097/3537.htm",
+            "zh": "西电通报",
+            "en": "Xidian University"
+          },
+          {
+            "url": "https://ee.sogang.ac.kr/eng/community/notice02.php?code=news_en&idx=2917&m=v&pNo=1",
+            "zh": "西江大学通报",
+            "en": "Sogang University"
+          }
+        ]
+      },
+      {
+        "series": "NeurIPS",
+        "year": 2026,
+        "name": "NeurIPS",
+        "zh": "主轨收到 30,709 篇有效投稿，最终议程收录 7,899 篇（25.7%），含 112 篇口头报告、292 篇 Spotlight 和 7,495 篇海报。",
+        "en": "The main track had 30,709 valid submissions. The final program included 7,899 papers (25.7%), with 112 orals, 292 spotlights and 7,495 posters.",
+        "links": [
+          {
+            "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/",
+            "zh": "程序主席报告",
+            "en": "Program chairs’ report"
+          },
+          {
+            "url": "https://neurips.cc/virtual/2026/papers.html",
+            "zh": "会议论文",
+            "en": "Conference papers"
+          }
+        ]
+      },
+      {
+        "series": "ACCV",
+        "year": 2026,
+        "name": "ACCV",
+        "zh": "官方录用页列出 378 个论文编号。程序册按 11 月 18 日统计，1,308 篇投稿中仍有 373 篇列入议程（28.5%），包括 36 篇口头报告和 337 篇仅海报展示。",
+        "en": "The acceptance list contains 378 paper IDs. As of 18 November, the program retained 373 of 1,308 submissions (28.5%), including 36 orals and 337 poster-only papers.",
+        "links": [
+          {
+            "url": "https://accv2026.org/accepted-papers/",
+            "zh": "录用名单",
+            "en": "Accepted papers"
+          },
+          {
+            "url": "https://accv2026.org/wp-content/uploads/2026/12/accv2026_program.pdf#page=6",
+            "zh": "程序册第 6 页",
+            "en": "Program, p. 6"
+          }
+        ]
+      },
+      {
+        "series": "BIBM",
+        "year": 2026,
+        "name": "BIBM",
+        "zh": "主会录用名单共 907 篇，常规论文 475 篇，短文 432 篇。",
+        "en": "The main conference lists 907 accepted papers, including 475 regular and 432 short papers.",
+        "links": [
+          {
+            "url": "https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html",
+            "zh": "主会名单",
+            "en": "Main conference list"
+          }
+        ]
+      },
+      {
+        "series": "BMVC",
+        "year": 2026,
+        "name": "BMVC",
+        "zh": "官方论文集已上线，共 405 个独立论文页面。",
+        "en": "The official proceedings are available with 405 distinct paper pages.",
+        "links": [
+          {
+            "url": "https://bmvc2026.bmva.org/proceedings/",
+            "zh": "官方论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "MICCAI",
+        "year": 2026,
+        "name": "MICCAI",
+        "zh": "学会通报送审 4,402 篇，录用 1,167 篇（约 27%）。开放目录收录 1,165 篇。",
+        "en": "The society reported 1,167 acceptances from 4,402 reviewed submissions (about 27%). The open catalog lists 1,165 papers.",
+        "links": [
+          {
+            "url": "https://miccai.org/2026/09/07/miccai-quarterly-fall-september-2026/",
+            "zh": "学会通报",
+            "en": "Society report"
+          },
+          {
+            "url": "https://papers.miccai.org/miccai-2026/",
+            "zh": "开放目录",
+            "en": "Open catalog"
+          }
+        ]
+      },
+      {
+        "series": "MIDL",
+        "year": 2026,
+        "name": "MIDL",
+        "zh": "PMLR 第 315 卷已收录 221 篇完整论文。短文另列。",
+        "en": "PMLR volume 315 contains 221 full papers. Short papers are separate.",
+        "links": [
+          {
+            "url": "https://proceedings.mlr.press/v315/",
+            "zh": "完整论文",
+            "en": "Full papers"
+          }
+        ]
+      },
+      {
+        "series": "CVPR",
+        "year": 2026,
+        "name": "CVPR",
+        "zh": "大会闭幕公告列出 16,092 篇投稿，4,089 篇获接收展示。CVF 开放目录收录 4,042 篇。",
+        "en": "The closing announcement reports 16,092 submissions and 4,089 accepted presentations. The CVF open catalog contains 4,042 papers.",
+        "links": [
+          {
+            "url": "https://cvpr.thecvf.com/Conferences/2026/News/Closing",
+            "zh": "闭幕公告",
+            "en": "Closing announcement"
+          },
+          {
+            "url": "https://openaccess.thecvf.com/CVPR2026?day=all",
+            "zh": "开放目录",
+            "en": "CVF papers"
+          }
+        ]
+      },
+      {
+        "series": "ECCV",
+        "year": 2026,
+        "name": "ECCV",
+        "zh": "电子科技大学通报，主会 10,473 篇进入评审，程序委员会建议录用 2,883 篇。大会公开名单列出 2,834 篇。",
+        "en": "UESTC reports 2,883 recommendations for acceptance from 10,473 reviewed submissions. The conference list contains 2,834 papers.",
+        "links": [
+          {
+            "url": "https://eccv.ecva.net/Conferences/2026/AcceptedPapers",
+            "zh": "大会名单",
+            "en": "Conference list"
+          },
+          {
+            "url": "https://news.uestc.edu.cn/info/1005/44163.htm",
+            "zh": "高校通报",
+            "en": "UESTC"
+          }
+        ]
+      },
+      {
+        "series": "ICML",
+        "year": 2026,
+        "name": "ICML",
+        "zh": "伦敦大学学院通报，初筛和撤稿后有 23,918 篇进入评审，录用 6,352 篇（26.6%）。论文集另含其他类别。",
+        "en": "UCL reports 6,352 acceptances among 23,918 papers entering review after initial screening and withdrawals (26.6%). Proceedings also include other categories.",
+        "links": [
+          {
+            "url": "https://www.ucl.ac.uk/engineering/news/papers-accepted-icml-2026",
+            "zh": "高校通报",
+            "en": "UCL report"
+          },
+          {
+            "url": "https://proceedings.mlr.press/v306/",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "ICLR",
+        "year": 2026,
+        "name": "ICLR",
+        "zh": "程序主席报告列出 19,525 篇有效投稿和 5,355 篇录用（27.4%）。",
+        "en": "The program chairs report 5,355 acceptances from 19,525 valid submissions (27.4%).",
+        "links": [
+          {
+            "url": "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/",
+            "zh": "程序主席报告",
+            "en": "Program chairs’ report"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2026",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "AAAI",
+        "year": 2026,
+        "name": "AAAI",
+        "zh": "据北航通报，主赛道 23,680 篇进入评审，录用 4,167 篇（17.6%）。大会论文集另含其他轨道。",
+        "en": "Beihang University reports 4,167 acceptances from 23,680 main-track papers reviewed (17.6%). The proceedings also cover other tracks.",
+        "links": [
+          {
+            "url": "https://irip.buaa.edu.cn/info/1067/1833.htm",
+            "zh": "高校通报",
+            "en": "Beihang University"
+          },
+          {
+            "url": "https://aaai.org/proceeding/aaai-40-2026/",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "ACM-MM",
+        "year": 2026,
+        "name": "ACM MM",
+        "zh": "主会研究论文录用 1,703 篇。各来源列出的投稿总数有差异。",
+        "en": "The main research track accepted 1,703 papers. Published reports differ on the submission total.",
+        "links": [
+          {
+            "url": "https://2026.acmmm.org/site/technical-programme.html",
+            "zh": "技术议程",
+            "en": "Technical program"
+          },
+          {
+            "url": "https://ce.xmu.edu.cn/info/1018/3571.htm",
+            "zh": "厦门大学",
+            "en": "Xiamen University"
+          },
+          {
+            "url": "https://en-cist.buct.edu.cn/2026/1117/c10280a224505/page.htm",
+            "zh": "北京化工大学",
+            "en": "BUCT"
+          }
+        ]
+      },
+      {
+        "series": "ICME",
+        "year": 2026,
+        "name": "ICME",
+        "zh": "大会主席公布共收到 3,989 篇投稿，录用 1,092 篇（27.4%）。",
+        "en": "The general chair reports 1,092 accepted papers from 3,989 submissions (27.4%).",
+        "links": [
+          {
+            "url": "https://www.linkedin.com/posts/supavadee_icme2026-ieee-multimedia-activity-7482467345958047744-m3Al",
+            "zh": "大会主席通报",
+            "en": "General chair’s report"
+          },
+          {
+            "url": "https://api.conflux.events/public/83/program",
+            "zh": "会议程序",
+            "en": "Program"
+          }
+        ]
+      },
+      {
+        "series": "ICPR",
+        "year": 2026,
+        "name": "ICPR",
+        "zh": "大会收到 1,432 篇投稿，录用并交齐终稿的论文有 715 篇。",
+        "en": "The conference received 1,432 submissions. The accepted list includes 715 papers with camera-ready manuscripts.",
+        "links": [
+          {
+            "url": "https://icpr2026.org/acceptedPapers.html",
+            "zh": "录用名单",
+            "en": "Accepted papers"
+          }
+        ]
+      },
+      {
+        "series": "ICASSP",
+        "year": 2026,
+        "name": "ICASSP",
+        "zh": "IEEE 信号处理学会访谈披露，常规投稿近 11,200 篇，各类别合计录用近 4,800 篇。两个数字覆盖的类别不同。",
+        "en": "The IEEE Signal Processing Society reports nearly 11,200 regular submissions and close to 4,800 acceptances across all categories. The two counts cover different tracks.",
+        "links": [
+          {
+            "url": "https://signalprocessingsociety.org/our-story/news-updates/2026/06/meet-icassp-2026-organizers-ana-isabel-perez-neira-and-xavier-mestre",
+            "zh": "学会访谈",
+            "en": "IEEE SPS interview"
+          },
+          {
+            "url": "https://ieeexplore.ieee.org/xpl/conhome/11460365/proceeding",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "ICIP",
+        "year": 2026,
+        "name": "ICIP",
+        "zh": "IEEE 论文集已上线，本站收录 635 条题录。",
+        "en": "IEEE proceedings are available. The local index contains 635 records.",
+        "links": [
+          {
+            "url": "https://ieeexplore.ieee.org/xpl/conhome/11629556/proceeding",
+            "zh": "IEEE 目录",
+            "en": "IEEE catalog"
+          }
+        ]
+      },
+      {
+        "series": "AISTATS",
+        "year": 2026,
+        "name": "AISTATS",
+        "zh": "暨南大学通报，2,102 篇投稿中有 589 篇获录用（约 28%）。",
+        "en": "Jinan University reports 589 acceptances from 2,102 submissions (about 28%).",
+        "links": [
+          {
+            "url": "https://ise.jnu.edu.cn/_t2787/2026/0127/c32423a850451/page.htm",
+            "zh": "高校通报",
+            "en": "Jinan University"
+          },
+          {
+            "url": "https://proceedings.mlr.press/v300/",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "UAI",
+        "year": 2026,
+        "name": "UAI",
+        "zh": "PMLR 第 337 卷已上线，本站收录 330 条题录。",
+        "en": "PMLR volume 337 is available with 330 records indexed here.",
+        "links": [
+          {
+            "url": "https://proceedings.mlr.press/v337/",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      },
+      {
+        "series": "COLT",
+        "year": 2026,
+        "name": "COLT",
+        "zh": "PMLR 第 336 卷已上线，本站收录 196 条题录。",
+        "en": "PMLR volume 336 is available with 196 records indexed here.",
+        "links": [
+          {
+            "url": "https://proceedings.mlr.press/v336/",
+            "zh": "论文集",
+            "en": "Proceedings"
+          }
+        ]
+      }
+    ]
+  }
 }

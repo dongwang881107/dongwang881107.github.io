@@ -1,0 +1,26 @@
+{% assign result_lang = 'zh' %}
+{% if page.lang == 'en' %}{% assign result_lang = 'en' %}{% endif %}
+<section id="view-decisions" class="conference-decisions" data-conference-view aria-labelledby="decisions-heading">
+  <h2 class="conference-view-heading" id="decisions-heading" tabindex="-1">{{ wb.decisions }}</h2>
+  <p class="conference-date-note">{{ wb.decisions_checked }} <time datetime="{{ include.decisions.as_of }}">{{ include.decisions.as_of }}</time> · {{ wb.decision_note }}</p>
+  {% assign results_by_year = include.decisions.items | group_by: 'year' %}
+  {% for result_group in results_by_year %}
+    <h3 class="conference-category-heading">{{ result_group.name }}</h3>
+    <ul class="conference-events">
+      {% for result in result_group.items %}
+        {% assign indexed = archive.editions | where: 'series', result.name | where: 'year', result.year | first %}
+        <li id="decision-{{ result.series | escape }}-{{ result.year }}" class="conference-event">
+          <h4 class="conference-event-title">{{ result.name | escape }} {{ result.year }}</h4>
+          <p class="conference-event-label">{{ result[result_lang] | escape }}</p>
+          <div class="conference-event-source">
+            {% for link in result.links %}
+              <a href="{{ link.url | escape }}">{{ link[result_lang] | escape }}</a>
+            {% endfor %}
+            {% if indexed %}<a href="?edition={{ indexed.id | uri_escape }}#conference-papers">{{ wb.indexed_papers }} ({{ indexed.records }})</a>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  {% include conference-top-link.html label=copy.views.top %}
+</section>

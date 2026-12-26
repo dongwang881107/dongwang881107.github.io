@@ -5,6 +5,10 @@ zh-CN:
   abstracts: 源库已存摘要
   jump: 快速跳转到会议
   research: 研究分析
+  decisions: 录用结果
+  decision_note: 各会按公布时的轨道和评审范围统计。录用后可能撤稿或改轨，论文集也可能包含其他栏目。
+  decisions_checked: 更新于
+  indexed_papers: 站内题录
   papers: 统一论文库
   future: 未来会议
   archives: 历年论文集
@@ -69,6 +73,10 @@ zh-CN:
   profile: 会议画像
   timetable: 当届日程
 en:
+  decisions: Decisions
+  decision_note: Counts follow each source’s track and review criteria. Withdrawals, track changes and additional proceedings sections can affect catalog totals.
+  decisions_checked: Updated
+  indexed_papers: Indexed papers
   series: Conference series
   editions: Catalogued editions
   records: Catalogue records

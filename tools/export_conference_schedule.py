@@ -234,6 +234,26 @@ def series_directory(series, editions, sources, as_of):
     return directory
 
 
+def public_decisions(updates, series):
+    """Only export the published summaries and public links, never local evidence paths."""
+    rows = []
+    seen = set()
+    for result in updates["items"]:
+        key = result["series"], result["year"]
+        if key in seen or key[0] not in series or not result["links"]:
+            raise ValueError(f"Invalid or duplicate conference result: {key}")
+        seen.add(key)
+        rows.append({
+            "series": key[0], "year": key[1], "name": series[key[0]]["display_name"],
+            "zh": result["zh"], "en": result["en"],
+            "links": [
+                {"url": official_url(link), "zh": link["zh"], "en": link["en"]}
+                for link in result["links"]
+            ],
+        })
+    return {"as_of": date.fromisoformat(updates["as_of"]).isoformat(), "items": rows}
+
+
 def export_schedule(watchlist, as_of, horizon_days):
     if watchlist.get("schema_version") != 1:
         raise ValueError("Unsupported watchlist schema")
@@ -257,10 +277,11 @@ def export_schedule(watchlist, as_of, horizon_days):
         if edition["track"] != "Main Conference":
             conference += f" · {edition['track']}"
         if edition.get("pending_submissions"):
+            has_dates = any(event["event_type"] == "conference" for event in edition["events"])
             pending[conference] = {
                 "conference": conference, "source": official_url(sources[edition["official_home_source_id"]]),
-                "label_zh": "会期已公布，投稿和录用通知日期待确认。",
-                "label_en": "Meeting dates announced. Submission and notification dates are still pending.",
+                "label_zh": "会期已公布，投稿和录用通知日期待确认。" if has_dates else "届次已确认，会期及投稿节点待公布。",
+                "label_en": "Meeting dates announced. Submission and notification dates are still pending." if has_dates else "Edition confirmed. Meeting dates and submission deadlines are pending.",
             }
 
         for event in edition["events"]:
@@ -303,7 +324,7 @@ def export_schedule(watchlist, as_of, horizon_days):
             schedule.append((max(start, as_of), dates.get("clock", ""), conference, kind, row))
 
     schedule.sort(key=lambda item: item[:-1])
-    return {
+    snapshot = {
         "as_of": as_of.isoformat(),
         "through": through.isoformat(),
         "verified_as_of": date.fromisoformat(watchlist["verified_as_of"]).isoformat(),
@@ -312,6 +333,10 @@ def export_schedule(watchlist, as_of, horizon_days):
         "pending": [pending[name] for name in sorted(pending)],
         "series": series_directory(series, watchlist["editions"], sources, as_of),
     }
+    updates = watchlist.get("decision_updates")
+    if updates and date.fromisoformat(updates["as_of"]) <= as_of:
+        snapshot["decisions"] = public_decisions(updates, series)
+    return snapshot
 
 
 def main():

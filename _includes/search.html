@@ -97,6 +97,12 @@
       {% capture tags %}{{ event.label_zh }} {{ event.label_en }}{% endcapture %}
       {% include search-item.html type="calendar" url=link title=event_name meta=when_text tags=tags expires=event.expires %}
     {% endfor %}
+    {% for decision in site.data.conference_schedule.decisions.items %}
+      {% capture link %}{{ root }}/conferences/#decision-{{ decision.series }}-{{ decision.year }}{% endcapture %}
+      {% capture result_title %}{{ decision.name }} {{ decision.year }} · {{ site.data.conference_workbench[lang].decisions }}{% endcapture %}
+      {% assign summary = decision.zh %}{% if lang == 'en' %}{% assign summary = decision.en %}{% endif %}
+      {% include search-item.html type="calendar" url=link title=result_title detail=summary tags="接收 录用率 论文集 accepted papers acceptance rate proceedings" %}
+    {% endfor %}
     {% assign lab = site.data.eit_live[lang] %}
     {% assign base = root | append: '/group/research/eit-lab/' %}
     {% for exp in lab.experiments %}

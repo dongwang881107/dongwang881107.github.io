@@ -25,6 +25,7 @@
 
   <nav class="conference-view-nav" aria-label="{{ copy.browse | escape }}">
     {% if review %}<a href="#view-research" data-conference-view-link>{{ wb.research | escape }}</a>{% endif %}
+    {% if schedule.decisions %}<a href="#view-decisions" data-conference-view-link>{{ wb.decisions | escape }}</a>{% endif %}
     {% if archive.editions.size > 0 %}
       <a href="#view-papers" data-conference-view-link>{{ wb.papers | escape }}</a>
     {% endif %}
@@ -35,6 +36,9 @@
 
   {% if review %}
     {% include conference-review.html review=review papers_label=copy.archive.papers top_label=copy.views.top %}
+  {% endif %}
+  {% if schedule.decisions %}
+    {% include conference-decisions.html decisions=schedule.decisions %}
   {% endif %}
   {% if archive.editions.size > 0 %}
     {% assign conference_years = archive.editions | group_by: 'year' %}

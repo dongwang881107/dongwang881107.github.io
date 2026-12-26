@@ -261,6 +261,28 @@
   white-space: nowrap;
 }
 
+.conference-decisions .conference-event {
+  scroll-margin-block-start: var(--conference-nav-offset);
+}
+
+.conference-decisions .conference-event-label {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+@media (min-width: 43.01rem) {
+  .conference-decisions .conference-event {
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(9rem, 12rem);
+    padding-block: 1rem;
+  }
+
+  .conference-decisions .conference-event-source {
+    display: grid;
+    gap: .22rem;
+  }
+}
+
 .conference-calendar-actions {
   display: flex;
   flex-wrap: wrap;
