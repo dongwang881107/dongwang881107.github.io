@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="583" viewBox="0 0 600 583" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">Real dental CT vs. clean reference set</title><desc id="d">Unpaired sets. FID falls from 115.83 to 108.73 for ProCT.</desc>
+<rect x="0" y="0" width="600" height="583" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">Real dental CT vs. clean reference set</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">FID  ↓   Further left means closer distributions</text>
+<rect x="12" y="420" width="576" height="50" rx="6" fill="#e6f4f1"/>
+<rect x="222" y="95" width="1" height="376" rx="0" fill="#cfdee4"/>
+<text x="222" y="505" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">100</text>
+<rect x="284" y="95" width="1" height="376" rx="0" fill="#cfdee4"/>
+<text x="284" y="505" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">120</text>
+<rect x="346" y="95" width="1" height="376" rx="0" fill="#cfdee4"/>
+<text x="346" y="505" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">140</text>
+<rect x="408" y="95" width="1" height="376" rx="0" fill="#cfdee4"/>
+<text x="408" y="505" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">160</text>
+<rect x="470" y="95" width="1" height="376" rx="0" fill="#cfdee4"/>
+<text x="470" y="505" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">180</text>
+<text x="22" y="124" fill="#425d70" font-size="22" font-weight="500" text-anchor="start">Uncorrected</text>
+<rect x="222" y="115" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="361.7" cy="116" r="9" fill="#425d70"/>
+<text x="572" y="124" fill="#425d70" font-size="23" font-weight="700" text-anchor="end">145.05</text>
+<text x="22" y="171" fill="#a54818" font-size="22" font-weight="500" text-anchor="start">LI</text>
+<rect x="222" y="162" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="449.6" cy="163" r="9" fill="#a54818"/>
+<text x="572" y="171" fill="#a54818" font-size="23" font-weight="700" text-anchor="end">173.41</text>
+<text x="22" y="218" fill="#425d70" font-size="22" font-weight="500" text-anchor="start">NMAR</text>
+<rect x="222" y="209" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="354.0" cy="210" r="9" fill="#425d70"/>
+<text x="572" y="218" fill="#425d70" font-size="23" font-weight="700" text-anchor="end">142.58</text>
+<text x="22" y="265" fill="#425d70" font-size="22" font-weight="500" text-anchor="start">FBPConvNet</text>
+<rect x="222" y="256" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="285.0" cy="257" r="9" fill="#425d70"/>
+<text x="572" y="265" fill="#425d70" font-size="23" font-weight="700" text-anchor="end">120.31</text>
+<text x="22" y="312" fill="#425d70" font-size="22" font-weight="500" text-anchor="start">FredNet</text>
+<rect x="222" y="303" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="264.9" cy="304" r="9" fill="#425d70"/>
+<text x="572" y="312" fill="#425d70" font-size="23" font-weight="700" text-anchor="end">113.83</text>
+<text x="22" y="359" fill="#425d70" font-size="22" font-weight="500" text-anchor="start">RISE-MAR</text>
+<rect x="222" y="350" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="262.5" cy="351" r="9" fill="#425d70"/>
+<text x="572" y="359" fill="#425d70" font-size="23" font-weight="700" text-anchor="end">113.05</text>
+<text x="22" y="406" fill="#285996" font-size="22" font-weight="700" text-anchor="start">ProCT</text>
+<rect x="222" y="397" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="271.1" cy="398" r="9" fill="#285996"/>
+<text x="572" y="406" fill="#285996" font-size="23" font-weight="700" text-anchor="end">115.83</text>
+<text x="22" y="453" fill="#007569" font-size="22" font-weight="700" text-anchor="start">+ GraphMAR</text>
+<rect x="222" y="444" width="248" height="2" rx="0" fill="#cfdee4"/>
+<circle cx="249.1" cy="445" r="9" fill="#007569"/>
+<text x="572" y="453" fill="#007569" font-size="23" font-weight="700" text-anchor="end">108.73</text>
+<rect x="22" y="531" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="565" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Li et al.  ·  GraphMAR v1</text>
+<text x="578" y="565" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">Table III</text>
+</svg>

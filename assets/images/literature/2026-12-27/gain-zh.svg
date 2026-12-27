@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="554" viewBox="0 0 600 554" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">给 ProCT 加上 GraphMAR 后</title><desc id="d">按金属尺寸从小到大分五组，各列减去同组 ProCT。</desc>
+<rect x="0" y="0" width="600" height="554" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">给 ProCT 加上 GraphMAR 后</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">模拟数据  ·  PSNR 增量（dB）   越高越好</text>
+<rect x="25" y="100" width="25" height="16" rx="3" fill="#285996"/>
+<text x="59" y="117" fill="#285996" font-size="22" font-weight="700" text-anchor="start">DDMAR</text>
+<rect x="217" y="100" width="25" height="16" rx="3" fill="#007569"/>
+<text x="251" y="117" fill="#007569" font-size="22" font-weight="700" text-anchor="start">Dental</text>
+<rect x="115" y="160" width="1" height="326" rx="0" fill="#cfdee4"/>
+<text x="115" y="150" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.0</text>
+<rect x="241" y="160" width="1" height="326" rx="0" fill="#cfdee4"/>
+<text x="241" y="150" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.5</text>
+<rect x="367" y="160" width="1" height="326" rx="0" fill="#cfdee4"/>
+<text x="367" y="150" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">1.0</text>
+<rect x="493" y="160" width="1" height="326" rx="0" fill="#cfdee4"/>
+<text x="493" y="150" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">1.5</text>
+<text x="22" y="198" fill="#112f46" font-size="20" font-weight="600" text-anchor="start">小 1</text>
+<rect x="115" y="167" width="357.84" height="19" rx="3" fill="#285996"/>
+<text x="481.84" y="184" fill="#285996" font-size="21" font-weight="700" text-anchor="start">1.42</text>
+<rect x="115" y="193" width="120.96" height="19" rx="3" fill="#007569"/>
+<text x="244.95999999999998" y="210" fill="#007569" font-size="21" font-weight="700" text-anchor="start">0.48</text>
+<text x="22" y="263" fill="#112f46" font-size="20" font-weight="600" text-anchor="start"> 2</text>
+<rect x="115" y="232" width="335.16" height="19" rx="3" fill="#285996"/>
+<text x="459.16" y="249" fill="#285996" font-size="21" font-weight="700" text-anchor="start">1.33</text>
+<rect x="115" y="258" width="83.16" height="19" rx="3" fill="#007569"/>
+<text x="207.16" y="275" fill="#007569" font-size="21" font-weight="700" text-anchor="start">0.33</text>
+<text x="22" y="328" fill="#112f46" font-size="20" font-weight="600" text-anchor="start"> 3</text>
+<rect x="115" y="297" width="360.36" height="19" rx="3" fill="#285996"/>
+<text x="484.36" y="314" fill="#285996" font-size="21" font-weight="700" text-anchor="start">1.43</text>
+<rect x="115" y="323" width="85.68" height="19" rx="3" fill="#007569"/>
+<text x="209.68" y="340" fill="#007569" font-size="21" font-weight="700" text-anchor="start">0.34</text>
+<text x="22" y="393" fill="#112f46" font-size="20" font-weight="600" text-anchor="start"> 4</text>
+<rect x="115" y="362" width="73.08" height="19" rx="3" fill="#285996"/>
+<text x="197.07999999999998" y="379" fill="#285996" font-size="21" font-weight="700" text-anchor="start">0.29</text>
+<rect x="115" y="388" width="65.52" height="19" rx="3" fill="#007569"/>
+<text x="189.51999999999998" y="405" fill="#007569" font-size="21" font-weight="700" text-anchor="start">0.26</text>
+<text x="22" y="458" fill="#112f46" font-size="20" font-weight="600" text-anchor="start">大 5</text>
+<rect x="115" y="427" width="254.52" height="19" rx="3" fill="#285996"/>
+<text x="378.52" y="444" fill="#285996" font-size="21" font-weight="700" text-anchor="start">1.01</text>
+<rect x="115" y="453" width="78.12" height="19" rx="3" fill="#007569"/>
+<text x="202.12" y="470" fill="#007569" font-size="21" font-weight="700" text-anchor="start">0.31</text>
+<rect x="22" y="502" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="536" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Li et al.  ·  GraphMAR v1</text>
+<text x="578" y="536" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">表 I、II</text>
+</svg>
