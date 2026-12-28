@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="0 0 600 510" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">模拟峰值帧与真实第三帧</title><desc id="d">每行从模拟图像换到真实 XCA30。TDBM 的均值由 0.867 降到 0.755。</desc>
+<rect x="0" y="0" width="600" height="510" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">模拟峰值帧与真实第三帧</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">平均 Dice  ↑    每组 30 段，各评 1 帧</text>
+<circle cx="33" cy="110" r="9" fill="#285996"/>
+<text x="53" y="118" fill="#285996" font-size="22" font-weight="700" text-anchor="start">内部模拟</text>
+<circle cx="273" cy="110" r="9" fill="#007569"/>
+<text x="293" y="118" fill="#007569" font-size="22" font-weight="700" text-anchor="start">外部 XCA30</text>
+<rect x="10" y="357" width="580" height="46" rx="6" fill="#e6f4f1"/>
+<rect x="174" y="149" width="1" height="258" rx="0" fill="#cfdee4"/>
+<text x="174" y="438" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.6</text>
+<rect x="252" y="149" width="1" height="258" rx="0" fill="#cfdee4"/>
+<text x="252" y="438" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.7</text>
+<rect x="330" y="149" width="1" height="258" rx="0" fill="#cfdee4"/>
+<text x="330" y="438" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.8</text>
+<rect x="408" y="149" width="1" height="258" rx="0" fill="#cfdee4"/>
+<text x="408" y="438" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.9</text>
+<text x="469" y="156" fill="#285996" font-size="20" font-weight="600" text-anchor="middle">模拟</text>
+<text x="552" y="156" fill="#007569" font-size="20" font-weight="600" text-anchor="middle">真实</text>
+<text x="19" y="188" fill="#112f46" font-size="21" font-weight="500" text-anchor="start">nnUNet</text>
+<rect x="189.6" y="178" width="11.700000000000017" height="4" rx="0" fill="#9cb1be"/>
+<circle cx="201.3" cy="180" r="8" fill="#285996"/>
+<circle cx="189.6" cy="180" r="8" fill="#007569"/>
+<text x="469" y="188" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.635</text>
+<text x="552" y="188" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.620</text>
+<text x="19" y="238" fill="#112f46" font-size="21" font-weight="500" text-anchor="start">ETRPCA</text>
+<rect x="202.86" y="228" width="13.259999999999991" height="4" rx="0" fill="#9cb1be"/>
+<circle cx="216.12" cy="230" r="8" fill="#285996"/>
+<circle cx="202.86" cy="230" r="8" fill="#007569"/>
+<text x="469" y="238" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.654</text>
+<text x="552" y="238" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.637</text>
+<text x="19" y="288" fill="#112f46" font-size="21" font-weight="500" text-anchor="start">Pix2pix</text>
+<rect x="228.6" y="278" width="17.159999999999997" height="4" rx="0" fill="#9cb1be"/>
+<circle cx="245.76" cy="280" r="8" fill="#285996"/>
+<circle cx="228.6" cy="280" r="8" fill="#007569"/>
+<text x="469" y="288" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.692</text>
+<text x="552" y="288" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.670</text>
+<text x="19" y="338" fill="#112f46" font-size="21" font-weight="500" text-anchor="start">DOSTA-Net</text>
+<rect x="264.48" y="328" width="56.94" height="4" rx="0" fill="#9cb1be"/>
+<circle cx="321.42" cy="330" r="8" fill="#285996"/>
+<circle cx="264.48" cy="330" r="8" fill="#007569"/>
+<text x="469" y="338" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.789</text>
+<text x="552" y="338" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.716</text>
+<text x="19" y="388" fill="#112f46" font-size="21" font-weight="700" text-anchor="start">TDBM</text>
+<rect x="294.9" y="378" width="87.36000000000001" height="4" rx="0" fill="#9cb1be"/>
+<circle cx="382.26" cy="380" r="8" fill="#285996"/>
+<circle cx="294.9" cy="380" r="8" fill="#007569"/>
+<text x="469" y="388" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.867</text>
+<text x="552" y="388" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.755</text>
+<rect x="22" y="458" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="492" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Hao et al.  ·  TDBM v1</text>
+<text x="578" y="492" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">表 2</text>
+</svg>

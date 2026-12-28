@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="530" viewBox="0 0 600 530" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">What goes missing at two steps?</title><desc id="d">At two steps sensitivity falls to 0.093 and Dice to 0.159.</desc>
+<rect x="0" y="0" width="600" height="530" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">What goes missing at two steps?</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">XCA30  ·  Mean sensitivity and Dice, scale 0 to 1</text>
+<rect x="10" y="392" width="580" height="59" rx="7" fill="#ffede3"/>
+<text x="56" y="121" fill="#112f46" font-size="21" font-weight="700" text-anchor="middle">Steps</text>
+<text x="343" y="121" fill="#285996" font-size="21" font-weight="700" text-anchor="middle">Sens.</text>
+<text x="432" y="121" fill="#007569" font-size="21" font-weight="700" text-anchor="middle">Dice</text>
+<text x="537" y="121" fill="#112f46" font-size="21" font-weight="700" text-anchor="middle">s/frame</text>
+<rect x="108" y="137" width="1" height="310" rx="0" fill="#cfdee4"/>
+<text x="108" y="121" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0</text>
+<rect x="196" y="137" width="1" height="310" rx="0" fill="#cfdee4"/>
+<text x="196" y="121" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">0.5</text>
+<rect x="284" y="137" width="1" height="310" rx="0" fill="#cfdee4"/>
+<text x="284" y="121" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">1</text>
+<text x="55" y="173" fill="#112f46" font-size="22" font-weight="700" text-anchor="middle">1000</text>
+<rect x="108" y="150" width="142.56" height="13" rx="3" fill="#285996"/>
+<text x="343" y="173" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.810</text>
+<rect x="108" y="169" width="132.88" height="13" rx="3" fill="#007569"/>
+<text x="432" y="173" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.755</text>
+<text x="537" y="173" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">20.09</text>
+<text x="55" y="237" fill="#112f46" font-size="22" font-weight="700" text-anchor="middle">200</text>
+<rect x="108" y="214" width="142.03" height="13" rx="3" fill="#285996"/>
+<text x="343" y="237" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.807</text>
+<rect x="108" y="233" width="132.53" height="13" rx="3" fill="#007569"/>
+<text x="432" y="237" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.753</text>
+<text x="537" y="237" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">—</text>
+<text x="55" y="301" fill="#112f46" font-size="22" font-weight="700" text-anchor="middle">50</text>
+<rect x="108" y="278" width="141.86" height="13" rx="3" fill="#285996"/>
+<text x="343" y="301" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.806</text>
+<rect x="108" y="297" width="132.88" height="13" rx="3" fill="#007569"/>
+<text x="432" y="301" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.755</text>
+<text x="537" y="301" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">1.00</text>
+<text x="55" y="365" fill="#112f46" font-size="22" font-weight="700" text-anchor="middle">10</text>
+<rect x="108" y="342" width="140.62" height="13" rx="3" fill="#285996"/>
+<text x="343" y="365" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.799</text>
+<rect x="108" y="361" width="132.53" height="13" rx="3" fill="#007569"/>
+<text x="432" y="365" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.753</text>
+<text x="537" y="365" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">0.20</text>
+<text x="55" y="429" fill="#a54818" font-size="22" font-weight="700" text-anchor="middle">2</text>
+<rect x="108" y="406" width="16.37" height="13" rx="3" fill="#285996"/>
+<text x="343" y="429" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">0.093</text>
+<rect x="108" y="425" width="27.98" height="13" rx="3" fill="#007569"/>
+<text x="432" y="429" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">0.159</text>
+<text x="537" y="429" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">—</text>
+<rect x="22" y="478" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="512" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Hao et al.  ·  TDBM v1</text>
+<text x="578" y="512" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">Tables 6 and 7</text>
+</svg>
