@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="504" viewBox="0 0 600 504" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">相邻节点之间的距离如何变化？</title><desc id="d">37 °C 下平均边长逐步缩短，26 °C 下先增加后缩短。</desc>
+<rect x="0" y="0" width="600" height="504" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">相邻节点之间的距离如何变化？</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">平均边长（μm）  ·  浓度单位 mg/mL</text>
+<circle cx="31" cy="109" r="9" fill="#285996"/>
+<text x="51" y="117" fill="#285996" font-size="23" font-weight="700" text-anchor="start">37 °C</text>
+<rect x="228" y="101" width="16" height="16" rx="1" fill="#007569"/>
+<text x="256" y="117" fill="#007569" font-size="23" font-weight="700" text-anchor="start">26 °C</text>
+<text x="62" y="162" fill="#425d70" font-size="20" font-weight="500" text-anchor="end">2.5</text>
+<rect x="80" y="155" width="490" height="1" rx="0" fill="#cfdee4"/>
+<text x="62" y="215" fill="#425d70" font-size="20" font-weight="500" text-anchor="end">2.3</text>
+<rect x="80" y="208" width="490" height="1" rx="0" fill="#cfdee4"/>
+<text x="62" y="268" fill="#425d70" font-size="20" font-weight="500" text-anchor="end">2.1</text>
+<rect x="80" y="261" width="490" height="1" rx="0" fill="#cfdee4"/>
+<text x="62" y="321" fill="#425d70" font-size="20" font-weight="500" text-anchor="end">1.9</text>
+<rect x="80" y="314" width="490" height="1" rx="0" fill="#cfdee4"/>
+<text x="62" y="374" fill="#425d70" font-size="20" font-weight="500" text-anchor="end">1.7</text>
+<rect x="80" y="367" width="490" height="1" rx="0" fill="#cfdee4"/>
+<text x="128" y="396" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">1.5</text>
+<text x="128" y="429" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">N = 1 / 2</text>
+<line x1="128" y1="253.05" x2="323" y2="292.8" stroke="#285996" stroke-width="4"/>
+<text x="323" y="396" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">2.5</text>
+<text x="323" y="429" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">N = 2 / 2</text>
+<line x1="323" y1="292.8" x2="518" y2="332.55" stroke="#285996" stroke-width="4"/>
+<text x="518" y="396" fill="#112f46" font-size="22" font-weight="600" text-anchor="middle">3.5</text>
+<text x="518" y="429" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">N = 2 / 2</text>
+<circle cx="128" cy="253.05" r="9" fill="#285996"/>
+<text x="128" y="237.05" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">2.13</text>
+<circle cx="323" cy="292.8" r="9" fill="#285996"/>
+<text x="323" y="323.8" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">1.98</text>
+<circle cx="518" cy="332.55" r="9" fill="#285996"/>
+<text x="518" y="363.55" fill="#285996" font-size="22" font-weight="700" text-anchor="middle">1.83</text>
+<line x1="128" y1="284.85" x2="323" y2="184.15" stroke="#007569" stroke-width="4"/>
+<line x1="323" y1="184.15" x2="518" y2="255.7" stroke="#007569" stroke-width="4"/>
+<rect x="120" y="276.85" width="16" height="16" rx="1" fill="#007569"/>
+<text x="128" y="315.85" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">2.01</text>
+<rect x="315" y="176.15" width="16" height="16" rx="1" fill="#007569"/>
+<text x="323" y="168.15" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">2.39</text>
+<rect x="510" y="247.7" width="16" height="16" rx="1" fill="#007569"/>
+<text x="518" y="239.7" fill="#007569" font-size="22" font-weight="700" text-anchor="middle">2.12</text>
+<rect x="22" y="452" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="486" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Togo et al.  ·  ToFiE</text>
+<text x="578" y="486" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">期刊附表 S1</text>
+</svg>

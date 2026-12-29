@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="438" viewBox="0 0 600 438" role="img" aria-labelledby="t d" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="t">Can we tell 3.1 from 3.2?</title><desc id="d">The ranges are 3.09 to 3.21 and 3.18 to 3.30.</desc>
+<rect x="0" y="0" width="600" height="438" rx="12" fill="#f8fbfc"/>
+<text x="22" y="39" fill="#112f46" font-size="27" font-weight="700" text-anchor="start">Can we tell 3.1 from 3.2?</text>
+<text x="22" y="75" fill="#425d70" font-size="21" font-weight="500" text-anchor="start">Estimated mean degree  ·  Shading marks overlap</text>
+<rect x="339.8" y="122" width="49.80000000000001" height="200" rx="3" fill="#f6dfbc"/>
+<text x="19" y="118" fill="#425d70" font-size="21" font-weight="600" text-anchor="start">True</text>
+<rect x="124.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="124.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.05</text>
+<rect x="207.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="207.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.10</text>
+<rect x="290.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="290.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.15</text>
+<rect x="373.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="373.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.20</text>
+<rect x="456.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="456.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.25</text>
+<rect x="539.0" y="137" width="1" height="186" rx="0" fill="#cfdee4"/>
+<text x="539.0" y="353" fill="#425d70" font-size="20" font-weight="500" text-anchor="middle">3.30</text>
+<text x="22" y="192" fill="#285996" font-size="25" font-weight="700" text-anchor="start">3.1</text>
+<rect x="190.4" y="178" width="199.20000000000002" height="12" rx="6" fill="#285996"/>
+<circle cx="190.4" cy="184" r="10" fill="#285996"/>
+<text x="190.4" y="163" fill="#285996" font-size="23" font-weight="700" text-anchor="middle">3.09</text>
+<circle cx="389.6" cy="184" r="10" fill="#285996"/>
+<text x="389.6" y="163" fill="#285996" font-size="23" font-weight="700" text-anchor="middle">3.21</text>
+<text x="22" y="294" fill="#007569" font-size="25" font-weight="700" text-anchor="start">3.2</text>
+<rect x="339.8" y="280" width="199.2" height="12" rx="6" fill="#007569"/>
+<circle cx="339.8" cy="286" r="10" fill="#007569"/>
+<text x="339.8" y="265" fill="#007569" font-size="23" font-weight="700" text-anchor="middle">3.18</text>
+<circle cx="539.0" cy="286" r="10" fill="#007569"/>
+<text x="539.0" y="265" fill="#007569" font-size="23" font-weight="700" text-anchor="middle">3.30</text>
+<rect x="22" y="386" width="556" height="1" rx="0" fill="#cfdee4"/>
+<text x="22" y="420" fill="#425d70" font-size="20" font-weight="500" text-anchor="start">Togo et al.  ·  ToFiE</text>
+<text x="578" y="420" fill="#425d70" font-size="20" font-weight="600" text-anchor="end">Journal  ·  §A4.1</text>
+</svg>
