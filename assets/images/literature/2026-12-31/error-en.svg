@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="465" viewBox="0 0 640 465" lang="en" font-family="-apple-system, BlinkMacSystemFont, Arial, PingFang SC, Microsoft YaHei, sans-serif"><title>Displacement error after 1,000 steps</title>
+<rect width="640" height="465" fill="#f8fbfc"/>
+<text x="24.0" y="42.0" font-size="29" fill="#102f48" font-weight="720" text-anchor="start">Displacement error after 1,000 steps</text>
+<text x="24.0" y="79.0" font-size="22" fill="#3d566b" font-weight="520" text-anchor="start">276 frames per test  ·  Mean ± SD (µm)</text>
+<line x1="24.0" y1="100" x2="616.0" y2="100" stroke="#cfdee5" stroke-width="1"/>
+<line x1="102.0" y1="145" x2="102.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="102.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">0</text>
+<line x1="152.0" y1="145" x2="152.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="152.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">10</text>
+<line x1="202.0" y1="145" x2="202.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="202.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">20</text>
+<line x1="252.0" y1="145" x2="252.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="252.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">30</text>
+<line x1="302.0" y1="145" x2="302.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="302.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">40</text>
+<line x1="352.0" y1="145" x2="352.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="352.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">50</text>
+<line x1="402.0" y1="145" x2="402.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="402.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">60</text>
+<line x1="452.0" y1="145" x2="452.0" y2="393" stroke="#cfdee5" stroke-width="1"/>
+<text x="452.0" y="133.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="middle">70</text>
+<text x="615.0" y="133.0" font-size="20" fill="#3d566b" font-weight="550" text-anchor="end">Mean ± SD</text>
+<text x="21.0" y="168.0" font-size="23" fill="#102f48" font-weight="650" text-anchor="start">Affine</text>
+<text x="24.0" y="211.0" font-size="22" fill="#235ba4" font-weight="670" text-anchor="start">GD</text>
+<line x1="107.5" y1="203" x2="395.5" y2="203" stroke="#235ba4" stroke-width="4"/>
+<line x1="107.5" y1="195" x2="107.5" y2="211" stroke="#235ba4" stroke-width="3"/>
+<line x1="395.5" y1="195" x2="395.5" y2="211" stroke="#235ba4" stroke-width="3"/>
+<circle cx="251.5" cy="203" r="9" fill="#235ba4"/>
+<text x="616.0" y="211.0" font-size="23" fill="#235ba4" font-weight="660" text-anchor="end">29.9 ± 28.8</text>
+<text x="24.0" y="254.0" font-size="22" fill="#007768" font-weight="670" text-anchor="start">ESC</text>
+<line x1="136.5" y1="246" x2="434.5" y2="246" stroke="#007768" stroke-width="4"/>
+<line x1="136.5" y1="238" x2="136.5" y2="254" stroke="#007768" stroke-width="3"/>
+<line x1="434.5" y1="238" x2="434.5" y2="254" stroke="#007768" stroke-width="3"/>
+<circle cx="285.5" cy="246" r="9" fill="#007768"/>
+<text x="616.0" y="254.0" font-size="23" fill="#007768" font-weight="660" text-anchor="end">36.7 ± 29.8</text>
+<text x="21.0" y="300.0" font-size="23" fill="#102f48" font-weight="650" text-anchor="start">B-spline</text>
+<text x="24.0" y="343.0" font-size="22" fill="#235ba4" font-weight="670" text-anchor="start">GD</text>
+<line x1="259.0" y1="335" x2="291.0" y2="335" stroke="#235ba4" stroke-width="4"/>
+<line x1="259.0" y1="327" x2="259.0" y2="343" stroke="#235ba4" stroke-width="3"/>
+<line x1="291.0" y1="327" x2="291.0" y2="343" stroke="#235ba4" stroke-width="3"/>
+<circle cx="275.0" cy="335" r="9" fill="#235ba4"/>
+<text x="616.0" y="343.0" font-size="23" fill="#235ba4" font-weight="660" text-anchor="end">34.6 ± 3.2</text>
+<text x="24.0" y="386.0" font-size="22" fill="#007768" font-weight="670" text-anchor="start">ESC</text>
+<line x1="292.5" y1="378" x2="326.5" y2="378" stroke="#007768" stroke-width="4"/>
+<line x1="292.5" y1="370" x2="292.5" y2="386" stroke="#007768" stroke-width="3"/>
+<line x1="326.5" y1="370" x2="326.5" y2="386" stroke="#007768" stroke-width="3"/>
+<circle cx="309.5" cy="378" r="9" fill="#007768"/>
+<text x="616.0" y="386.0" font-size="23" fill="#007768" font-weight="660" text-anchor="end">41.5 ± 3.4</text>
+<line x1="24.0" y1="416" x2="616.0" y2="416" stroke="#cfdee5" stroke-width="1"/>
+<text x="24.0" y="448.0" font-size="20" fill="#3d566b" font-weight="500" text-anchor="start">Yan et al. · arXiv v2</text>
+<text x="616.0" y="448.0" font-size="20" fill="#3d566b" font-weight="600" text-anchor="end">Fig. 5 · pp. 11, 13</text>
+</svg>
