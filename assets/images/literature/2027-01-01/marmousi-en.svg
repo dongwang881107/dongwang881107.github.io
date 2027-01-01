@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="947" viewBox="0 0 640 947" role="img" aria-labelledby="title" font-family="Arial, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="title">Marmousi · One stress test at a time</title>
+<rect x="0" y="0" width="640.00" height="947" rx="0" fill="#f8fbfd"/>
+<text x="24" y="43" font-size="29" fill="#102f4a" font-weight="700" text-anchor="start">Marmousi · One stress test at a time</text>
+<text x="24" y="81" font-size="21" fill="#415e75" font-weight="500" text-anchor="start">Bars show relative error on a shared scale.</text>
+<path d="M24,102 L616,102" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="139" font-size="24" fill="#102f4a" font-weight="700" text-anchor="start">Clean · 25 shots</text>
+<text x="505" y="139" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">Error ↓</text>
+<text x="615" y="139" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">SSIM ↑</text>
+<text x="229" y="139" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0</text>
+<path d="M229,151 L229,289" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="314" y="139" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.2</text>
+<path d="M314,151 L314,289" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="399" y="139" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.4</text>
+<path d="M399,151 L399,289" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="179" font-size="22" fill="#415e75" font-weight="700" text-anchor="start">FWI</text>
+<rect x="229" y="163" width="39.65" height="16" rx="3" fill="#415e75"/>
+<text x="505" y="179" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.0933</text>
+<text x="615" y="179" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.762</text>
+<text x="24" y="214" font-size="22" fill="#255fa3" font-weight="700" text-anchor="start">FWI + TV</text>
+<rect x="229" y="198" width="39.70" height="16" rx="3" fill="#255fa3"/>
+<text x="505" y="214" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.0934</text>
+<text x="615" y="214" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.786</text>
+<text x="24" y="249" font-size="22" fill="#b54a1a" font-weight="700" text-anchor="start">DIP</text>
+<rect x="229" y="233" width="32.51" height="16" rx="3" fill="#b54a1a"/>
+<text x="505" y="249" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.0765</text>
+<text x="615" y="249" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.779</text>
+<text x="24" y="284" font-size="22" fill="#006b62" font-weight="700" text-anchor="start">SFM</text>
+<rect x="229" y="268" width="28.98" height="16" rx="3" fill="#006b62"/>
+<text x="505" y="284" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.0682</text>
+<text x="615" y="284" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.791</text>
+<path d="M24,303 L616,303" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="331" font-size="24" fill="#102f4a" font-weight="700" text-anchor="start">Linear start</text>
+<text x="505" y="331" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">Error ↓</text>
+<text x="615" y="331" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">SSIM ↑</text>
+<text x="229" y="331" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0</text>
+<path d="M229,343 L229,481" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="314" y="331" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.2</text>
+<path d="M314,343 L314,481" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="399" y="331" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.4</text>
+<path d="M399,343 L399,481" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="371" font-size="22" fill="#415e75" font-weight="700" text-anchor="start">FWI</text>
+<rect x="229" y="355" width="179.94" height="16" rx="3" fill="#415e75"/>
+<text x="505" y="371" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.4234</text>
+<text x="615" y="371" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.494</text>
+<text x="24" y="406" font-size="22" fill="#255fa3" font-weight="700" text-anchor="start">FWI + TV</text>
+<rect x="229" y="390" width="117.56" height="16" rx="3" fill="#255fa3"/>
+<text x="505" y="406" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.2766</text>
+<text x="615" y="406" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.525</text>
+<text x="24" y="441" font-size="22" fill="#b54a1a" font-weight="700" text-anchor="start">DIP</text>
+<rect x="229" y="425" width="77.05" height="16" rx="3" fill="#b54a1a"/>
+<text x="505" y="441" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.1813</text>
+<text x="615" y="441" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.596</text>
+<text x="24" y="476" font-size="22" fill="#006b62" font-weight="700" text-anchor="start">SFM</text>
+<rect x="229" y="460" width="35.49" height="16" rx="3" fill="#006b62"/>
+<text x="505" y="476" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.0835</text>
+<text x="615" y="476" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.732</text>
+<path d="M24,495 L616,495" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="523" font-size="24" fill="#102f4a" font-weight="700" text-anchor="start">Noise · 3.5 dB</text>
+<text x="505" y="523" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">Error ↓</text>
+<text x="615" y="523" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">SSIM ↑</text>
+<text x="229" y="523" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0</text>
+<path d="M229,535 L229,673" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="314" y="523" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.2</text>
+<path d="M314,535 L314,673" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="399" y="523" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.4</text>
+<path d="M399,535 L399,673" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="563" font-size="22" fill="#415e75" font-weight="700" text-anchor="start">FWI</text>
+<rect x="229" y="547" width="94.31" height="16" rx="3" fill="#415e75"/>
+<text x="505" y="563" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.2219</text>
+<text x="615" y="563" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.299</text>
+<text x="24" y="598" font-size="22" fill="#255fa3" font-weight="700" text-anchor="start">FWI + TV</text>
+<rect x="229" y="582" width="55.16" height="16" rx="3" fill="#255fa3"/>
+<text x="505" y="598" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.1298</text>
+<text x="615" y="598" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.663</text>
+<text x="24" y="633" font-size="22" fill="#b54a1a" font-weight="700" text-anchor="start">DIP</text>
+<rect x="229" y="617" width="40.08" height="16" rx="3" fill="#b54a1a"/>
+<text x="505" y="633" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.0943</text>
+<text x="615" y="633" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.711</text>
+<text x="24" y="668" font-size="22" fill="#006b62" font-weight="700" text-anchor="start">SFM</text>
+<rect x="229" y="652" width="36.42" height="16" rx="3" fill="#006b62"/>
+<text x="505" y="668" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.0857</text>
+<text x="615" y="668" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.731</text>
+<path d="M24,687 L616,687" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="715" font-size="24" fill="#102f4a" font-weight="700" text-anchor="start">Sparse · 5 shots</text>
+<text x="505" y="715" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">Error ↓</text>
+<text x="615" y="715" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">SSIM ↑</text>
+<text x="229" y="715" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0</text>
+<path d="M229,727 L229,865" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="314" y="715" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.2</text>
+<path d="M314,727 L314,865" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="399" y="715" font-size="19" fill="#415e75" font-weight="500" text-anchor="middle">0.4</text>
+<path d="M399,727 L399,865" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="755" font-size="22" fill="#415e75" font-weight="700" text-anchor="start">FWI</text>
+<rect x="229" y="739" width="54.91" height="16" rx="3" fill="#415e75"/>
+<text x="505" y="755" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.1292</text>
+<text x="615" y="755" font-size="23" fill="#415e75" font-weight="700" text-anchor="end">0.639</text>
+<text x="24" y="790" font-size="22" fill="#255fa3" font-weight="700" text-anchor="start">FWI + TV</text>
+<rect x="229" y="774" width="53.08" height="16" rx="3" fill="#255fa3"/>
+<text x="505" y="790" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.1249</text>
+<text x="615" y="790" font-size="23" fill="#255fa3" font-weight="700" text-anchor="end">0.688</text>
+<text x="24" y="825" font-size="22" fill="#b54a1a" font-weight="700" text-anchor="start">DIP</text>
+<rect x="229" y="809" width="49.30" height="16" rx="3" fill="#b54a1a"/>
+<text x="505" y="825" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.1160</text>
+<text x="615" y="825" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="end">0.692</text>
+<text x="24" y="860" font-size="22" fill="#006b62" font-weight="700" text-anchor="start">SFM</text>
+<rect x="229" y="844" width="45.01" height="16" rx="3" fill="#006b62"/>
+<text x="505" y="860" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.1059</text>
+<text x="615" y="860" font-size="23" fill="#006b62" font-weight="700" text-anchor="end">0.712</text>
+<path d="M24,892 L616,892" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="926" font-size="19" fill="#415e75" font-weight="500" text-anchor="start">Huang &amp; Perdikaris · v1</text>
+<text x="615" y="926" font-size="19" fill="#415e75" font-weight="500" text-anchor="end">Tables 2, 5 · pp. 11, 17</text>
+</svg>
