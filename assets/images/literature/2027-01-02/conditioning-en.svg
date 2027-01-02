@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="410" viewBox="0 0 640 410" role="img" aria-labelledby="title" font-family="Arial, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="title">One reference plan, three inputs</title>
+<rect x="0" y="0" width="640.00" height="410" rx="0" fill="#f8fbfd"/>
+<text x="24" y="43" font-size="29" fill="#102f4a" font-weight="700" text-anchor="start">One reference plan, three inputs</text>
+<text x="24" y="81" font-size="21" fill="#415e75" font-weight="500" text-anchor="start">GDP-HMM  /  Smaller dose error to the left</text>
+<path d="M24,102 L616,102" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="141" font-size="22" fill="#102f4a" font-weight="700" text-anchor="start">Statistics</text>
+<text x="606" y="141" font-size="21" fill="#102f4a" font-weight="700" text-anchor="end">MAE (Gy)</text>
+<text x="220.0" y="141" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">1.5</text>
+<path d="M220.0,153 L220.0,330" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="285.75000000000006" y="141" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">1.6</text>
+<path d="M285.75000000000006,153 L285.75000000000006,330" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="351.5" y="141" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">1.7</text>
+<path d="M351.5,153 L351.5,330" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="417.25000000000006" y="141" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">1.8</text>
+<path d="M417.25000000000006,153 L417.25000000000006,330" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="483.0" y="141" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">1.9</text>
+<path d="M483.0,153 L483.0,330" stroke="#cbd9e3" stroke-width="1.5" />
+<path d="M352.1575000000001,160 L352.1575000000001,330" stroke="#415e75" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="24" y="198" font-size="23" fill="#415e75" font-weight="700" text-anchor="start">Omitted</text>
+<path d="M220,190 L483,190" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="352.16" cy="190" r="10" stroke="#ffffff" stroke-width="2" fill="#415e75"/>
+<text x="607" y="198" font-size="26" fill="#415e75" font-weight="700" text-anchor="end">1.701</text>
+<text x="24" y="256" font-size="23" fill="#006b62" font-weight="700" text-anchor="start">From reference</text>
+<path d="M220,248 L483,248" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="291.67" cy="248" r="10" stroke="#ffffff" stroke-width="2" fill="#006b62"/>
+<text x="607" y="256" font-size="26" fill="#006b62" font-weight="700" text-anchor="end">1.609</text>
+<text x="24" y="314" font-size="23" fill="#b54a1a" font-weight="700" text-anchor="start">Perturbed 10%</text>
+<path d="M220,306 L483,306" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="427.77" cy="306" r="10" stroke="#ffffff" stroke-width="2" fill="#b54a1a"/>
+<text x="607" y="314" font-size="26" fill="#b54a1a" font-weight="700" text-anchor="end">1.816</text>
+<path d="M24,355 L616,355" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="389" font-size="19" fill="#415e75" font-weight="500" text-anchor="start">Li et al. · LGT v1</text>
+<text x="615" y="389" font-size="19" fill="#415e75" font-weight="500" text-anchor="end">Table IX · p. 9</text>
+</svg>

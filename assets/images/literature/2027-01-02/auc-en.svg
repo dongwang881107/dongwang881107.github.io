@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="690" viewBox="0 0 640 690" role="img" aria-labelledby="title" font-family="Arial, PingFang SC, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="title">Does dose change risk ranking?</title>
+<rect x="0" y="0" width="640.00" height="690" rx="0" fill="#f8fbfd"/>
+<text x="24" y="43" font-size="29" fill="#102f4a" font-weight="700" text-anchor="start">Does dose change risk ranking?</text>
+<text x="24" y="81" font-size="21" fill="#415e75" font-weight="500" text-anchor="start">REQUITE  /  Both cohorts use the same AUC scale</text>
+<path d="M24,102 L616,102" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="144" font-size="25" fill="#102f4a" font-weight="700" text-anchor="start">Prostate</text>
+<text x="225.0" y="144" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.65</text>
+<path d="M225.0,156 L225.0,349" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="339.0" y="144" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.75</text>
+<path d="M339.0,156 L339.0,349" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="452.99999999999994" y="144" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.85</text>
+<path d="M452.99999999999994,156 L452.99999999999994,349" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="510.0" y="144" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.9</text>
+<path d="M510.0,156 L510.0,349" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="606" y="144" font-size="23" fill="#102f4a" font-weight="700" text-anchor="end">AUC</text>
+<text x="24" y="198" font-size="24" fill="#415e75" font-weight="700" text-anchor="start">LGT-Image</text>
+<path d="M225,191 L510,191" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="284.28" cy="191" r="10" stroke="#ffffff" stroke-width="2" fill="#415e75"/>
+<text x="607" y="198" font-size="25" fill="#415e75" font-weight="700" text-anchor="end">0.702</text>
+<text x="24" y="245" font-size="24" fill="#255fa3" font-weight="700" text-anchor="start">LGT−</text>
+<path d="M225,238 L510,238" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="401.70" cy="238" r="10" stroke="#ffffff" stroke-width="2" fill="#255fa3"/>
+<text x="607" y="245" font-size="25" fill="#255fa3" font-weight="700" text-anchor="end">0.805</text>
+<text x="24" y="292" font-size="24" fill="#006b62" font-weight="700" text-anchor="start">LGT</text>
+<path d="M225,285 L510,285" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="475.80" cy="285" r="10" stroke="#ffffff" stroke-width="2" fill="#006b62"/>
+<text x="607" y="292" font-size="25" fill="#006b62" font-weight="700" text-anchor="end">0.870</text>
+<text x="24" y="339" font-size="24" fill="#b54a1a" font-weight="700" text-anchor="start">LGT+</text>
+<path d="M225,332 L510,332" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="490.62" cy="332" r="10" stroke="#ffffff" stroke-width="2" fill="#b54a1a"/>
+<text x="607" y="339" font-size="25" fill="#b54a1a" font-weight="700" text-anchor="end">0.883</text>
+<path d="M24,370 L615,370" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="399" font-size="25" fill="#102f4a" font-weight="700" text-anchor="start">Lung</text>
+<text x="225.0" y="399" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.65</text>
+<path d="M225.0,411 L225.0,604" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="339.0" y="399" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.75</text>
+<path d="M339.0,411 L339.0,604" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="452.99999999999994" y="399" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.85</text>
+<path d="M452.99999999999994,411 L452.99999999999994,604" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="510.0" y="399" font-size="20" fill="#415e75" font-weight="500" text-anchor="middle">0.9</text>
+<path d="M510.0,411 L510.0,604" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="606" y="399" font-size="23" fill="#102f4a" font-weight="700" text-anchor="end">AUC</text>
+<text x="24" y="453" font-size="24" fill="#415e75" font-weight="700" text-anchor="start">LGT-Image</text>
+<path d="M225,446 L510,446" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="272.88" cy="446" r="10" stroke="#ffffff" stroke-width="2" fill="#415e75"/>
+<text x="607" y="453" font-size="25" fill="#415e75" font-weight="700" text-anchor="end">0.692</text>
+<text x="24" y="500" font-size="24" fill="#255fa3" font-weight="700" text-anchor="start">LGT−</text>
+<path d="M225,493 L510,493" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="297.96" cy="493" r="10" stroke="#ffffff" stroke-width="2" fill="#255fa3"/>
+<text x="607" y="500" font-size="25" fill="#255fa3" font-weight="700" text-anchor="end">0.714</text>
+<text x="24" y="547" font-size="24" fill="#006b62" font-weight="700" text-anchor="start">LGT</text>
+<path d="M225,540 L510,540" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="317.34" cy="540" r="10" stroke="#ffffff" stroke-width="2" fill="#006b62"/>
+<text x="607" y="547" font-size="25" fill="#006b62" font-weight="700" text-anchor="end">0.731</text>
+<text x="24" y="594" font-size="24" fill="#b54a1a" font-weight="700" text-anchor="start">LGT+</text>
+<path d="M225,587 L510,587" stroke="#cbd9e3" stroke-width="1.5" />
+<circle cx="310.50" cy="587" r="10" stroke="#ffffff" stroke-width="2" fill="#b54a1a"/>
+<text x="607" y="594" font-size="25" fill="#b54a1a" font-weight="700" text-anchor="end">0.725</text>
+<path d="M24,635 L616,635" stroke="#cbd9e3" stroke-width="1.5" />
+<text x="24" y="669" font-size="19" fill="#415e75" font-weight="500" text-anchor="start">Li et al. · LGT v1</text>
+<text x="615" y="669" font-size="19" fill="#415e75" font-weight="500" text-anchor="end">Tables III–IV · p. 7</text>
+</svg>
